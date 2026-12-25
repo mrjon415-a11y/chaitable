@@ -1,5 +1,5 @@
 "use strict";
-/* ChaiTable i18n — dictionary sirf yahan hai. app.js se pehle load hota hai (defer order). */
+/* Mehfil i18n — dictionary sirf yahan hai. app.js se pehle load hota hai (defer order). */
 const I18N = {
 roman:{
  skip:"Seedha tables par jao", offline:"Internet band hai — purani tables dikha rahe hain. Net aate hi nayi aa jayengi.",
@@ -31,7 +31,7 @@ roman:{
  createBtn:"Table banao, code lo", creating:"Table ban rahi hai…",
  hotelsTitle:"🏨 Hotel chuno, table banao",
  hotelsHint:"Jauharabad aur Khushab ke mashhoor hotel — jo pasand aaye, wahan apni chai table banao.",
- hotelNote:"Ye hotel sirf milne ki mashhoor jaghein hain, ChaiTable ke partner nahi hain. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.",
+ hotelNote:"Ye hotel sirf milne ki mashhoor jaghein hain, Mehfil ke partner nahi hain. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.",
  hereTable:"Yahan table banao", directions:"Rasta dekho",
  mapTitle:"🗺 Map par tables aur hotel", myLoc:"📍 Meri location lagao",
  myLocHint:"Location sirf tumhare phone mein rehti hai, kahin bheji nahi jati.",
@@ -54,7 +54,7 @@ roman:{
  safe8:"🚩 Ghalat table par Report dabao — 3 reports par table khud chhup jati hai.",
  faqTitle:"❓ Aam sawal", privacyTitle:"Privacy aur usool (Terms)",
  feedbackTitle:"⭐ Raaye do",
- feedbackHint:"ChaiTable naya hai. Kya acha laga, kya mushkil laga? Naam/number nahi manga jata.",
+ feedbackHint:"Mehfil naya hai. Kya acha laga, kya mushkil laga? Naam/number nahi manga jata.",
  ratingLabel:"Kitne star?", feedbackLabel:"Apni baat likho (chaaho to)",
  feedbackBtn:"Raaye bhejo", feedbackDone:"Shukriya! Raaye mil gayi.",
  footerLine:"Jauharabad · Khushab · Chai akelay kyun?",
@@ -94,7 +94,7 @@ roman:{
  errPast:"Waqt guzar chuka hai — aanay wala waqt rakho.",
  errPlace:"Jagah likho (kam az kam 3 harf).", errAge:"18+ wala khana tick karo.",
  errOffline:"Internet band hai — net aane par dobara karo.",
- close:"Band karo", shareText:"ChaiTable par meri chai table hai ☕",
+ close:"Band karo", shareText:"Mehfil par meri chai table hai ☕",
  shareJoin:"Join karna hai to link kholo, Join dabao, naam likho, apna code le lo. Login nahi hai, bill apna hoga.",
  codeWord:"Code", posterScan:"QR scan karo, table join karo",
  quickToday6:"Aaj shaam 6", quickToday7:"Aaj shaam 7", quickTom6:"Kal shaam 6", quickTom11:"Kal subah 11",
@@ -147,7 +147,7 @@ en:{
  createBtn:"Create table, get code", creating:"Creating table…",
  hotelsTitle:"🏨 Choose a hotel, create a table",
  hotelsHint:"Well-known hotels in Jauharabad and Khushab — pick one and create your chai table there.",
- hotelNote:"These hotels are only well-known meeting places, not ChaiTable partners. A table is not a hotel booking — order your own chai there and pay your own bill. If there is no space, go to a nearby hotel.",
+ hotelNote:"These hotels are only well-known meeting places, not Mehfil partners. A table is not a hotel booking — order your own chai there and pay your own bill. If there is no space, go to a nearby hotel.",
  hereTable:"Create table here", directions:"Directions",
  mapTitle:"🗺 Tables and hotels on the map", myLoc:"📍 Use my location",
  myLocHint:"Location stays on your phone, it is never sent anywhere.",
@@ -170,7 +170,7 @@ en:{
  safe8:"🚩 Report a bad table — 3 reports hide it automatically.",
  faqTitle:"❓ Common questions", privacyTitle:"Privacy and terms",
  feedbackTitle:"⭐ Give feedback",
- feedbackHint:"ChaiTable is new. What felt good, what felt hard? No name or number is asked.",
+ feedbackHint:"Mehfil is new. What felt good, what felt hard? No name or number is asked.",
  ratingLabel:"How many stars?", feedbackLabel:"Write your thoughts (optional)",
  feedbackBtn:"Send feedback", feedbackDone:"Thank you! Feedback received.",
  footerLine:"Jauharabad · Khushab · Why chai alone?",
@@ -210,7 +210,7 @@ en:{
  errPast:"That time has passed — choose an upcoming time.",
  errPlace:"Write the place (at least 3 letters).", errAge:"Tick the 18+ box.",
  errOffline:"You are offline — try again when internet returns.",
- close:"Close", shareText:"My chai table is on ChaiTable ☕",
+ close:"Close", shareText:"My chai table is on Mehfil ☕",
  shareJoin:"To join, open the link, tap Join, write your name and get your code. No login, everyone pays their own bill.",
  codeWord:"Code", posterScan:"Scan QR, join the table",
  quickToday6:"Today 6 PM", quickToday7:"Today 7 PM", quickTom6:"Tomorrow 6 PM", quickTom11:"Tomorrow 11 AM",
@@ -263,7 +263,7 @@ ur:{
  createBtn:"میز بناؤ، کوڈ لو", creating:"میز بن رہی ہے…",
  hotelsTitle:"🏨 ہوٹل چنو، میز بناؤ",
  hotelsHint:"جوہرآباد اور خوشاب کے مشہور ہوٹل — جو پسند آئے، وہاں اپنی چائے کی میز بناؤ۔",
- hotelNote:"یہ ہوٹل صرف ملنے کی مشہور جگہیں ہیں، چائے ٹیبل کے شراکت دار نہیں ہیں۔ میز ہوٹل کی بکنگ نہیں ہے — وہاں جا کر اپنی چائے کا بل خود دینا ہے، جگہ نہ ملے تو قریبی ہوٹل چلے جاؤ۔",
+ hotelNote:"یہ ہوٹل صرف ملنے کی مشہور جگہیں ہیں، محفل کے شراکت دار نہیں ہیں۔ میز ہوٹل کی بکنگ نہیں ہے — وہاں جا کر اپنی چائے کا بل خود دینا ہے، جگہ نہ ملے تو قریبی ہوٹل چلے جاؤ۔",
  hereTable:"یہاں میز بناؤ", directions:"راستہ دیکھو",
  mapTitle:"🗺 نقشے پر میزیں اور ہوٹل", myLoc:"📍 میری لوکیشن لگاؤ",
  myLocHint:"لوکیشن صرف تمہارے فون میں رہتی ہے، کہیں بھیجی نہیں جاتی۔",
@@ -286,7 +286,7 @@ ur:{
  safe8:"🚩 غلط میز پر رپورٹ دباؤ — تین رپورٹوں پر میز خود چھپ جاتی ہے۔",
  faqTitle:"❓ عام سوال", privacyTitle:"پرائیویسی اور اصول",
  feedbackTitle:"⭐ رائے دو",
- feedbackHint:"چائے ٹیبل نیا ہے۔ کیا اچھا لگا، کیا مشکل لگا؟ نام/نمبر نہیں مانگا جاتا۔",
+ feedbackHint:"محفل نیا ہے۔ کیا اچھا لگا، کیا مشکل لگا؟ نام/نمبر نہیں مانگا جاتا۔",
  ratingLabel:"کتنے ستارے؟", feedbackLabel:"اپنی بات لکھو (چاہو تو)",
  feedbackBtn:"رائے بھیجو", feedbackDone:"شکریہ! رائے مل گئی۔",
  footerLine:"جوہرآباد · خوشاب · چائے اکیلے کیوں؟",
@@ -326,7 +326,7 @@ ur:{
  errPast:"وقت گزر چکا ہے — آنے والا وقت رکھو۔",
  errPlace:"جگہ لکھو (کم از کم تین حرف)۔", errAge:"18 سال والا خانہ ٹک کرو۔",
  errOffline:"انٹرنیٹ بند ہے — نیٹ آنے پر دوبارہ کرو۔",
- close:"بند کرو", shareText:"چائے ٹیبل پر میری چائے کی میز ہے ☕",
+ close:"بند کرو", shareText:"محفل پر میری چائے کی میز ہے ☕",
  shareJoin:"جوائن کرنا ہے تو لنک کھولو، جوائن دباؤ، نام لکھو، اپنا کوڈ لے لو۔ لاگ ان نہیں ہے، بل اپنا ہوگا۔",
  codeWord:"کوڈ", posterScan:"کیو آر اسکین کرو، میز جوائن کرو",
  quickToday6:"آج شام 6", quickToday7:"آج شام 7", quickTom6:"کل شام 6", quickTom11:"کل صبح 11",
@@ -374,7 +374,7 @@ Object.assign(I18N.roman,{
  capacityLabel:"Kul seat (3–8)", accessLabel:"Accessibility (chaaho to)", accessPh:"Seedhi nahi hai / ground floor",
  venueInstrLabel:"Jagah ki hidayat (chaaho to)", venueInstrPh:"Family hall mein, counter ke paas wali table",
  guidelinesCheck:"Main community usool manta/manti hoon: public jagah, group table, bill apna, kisi ko tang nahi karna, ye dating nahi hai.",
- whyTitle:"ChaiTable kyun?",
+ whyTitle:"Mehfil kyun?",
  why1T:"Login lazmi nahi", why1:"Code se sab chalta hai. Account sirf chaho to — history aur notifications ke liye.",
  why2T:"Apne shehar ke log", why2:"Jauharabad aur Khushab ki asal jaghein, asal waqt, chhota group.",
  why3T:"Bill saaf, pehle din se", why3:"Har koi apna bill. Na host par bojh, na mehmaan par.",
@@ -389,7 +389,7 @@ Object.assign(I18N.roman,{
  venuesTitle:"Hotel / jaghein directory",
  hotelsTitle:"Hotel / jaghein directory",
  hotelsHint:"Jauharabad aur Khushab ke mashhoor hotel — jo pasand aaye, wahan apni chai table banao.",
- hotelNote:"Ye hotel sirf milne ki mashhoor jaghein hain, ChaiTable ke partner nahi hain — ijazat pending hai. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.",
+ hotelNote:"Ye hotel sirf milne ki mashhoor jaghein hain, Mehfil ke partner nahi hain — ijazat pending hai. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.",
  partnerBadge:"Partner (ijazat mili hui)", notPartnerBadge:"Partner nahi — ijazat pending",
  hoursLabel:"Waqt", hoursUnknown:"Hours confirm nahi", hoursLate:"Raat der tak khula (ja kar confirm karo)",
  facilitiesLabel:"Sahulat / accessibility", facilitiesUnknown:"Maloom nahi — ja kar confirm karo",
@@ -516,7 +516,7 @@ Object.assign(I18N.en,{
  capacityLabel:"Total seats (3–8)", accessLabel:"Accessibility (optional)", accessPh:"No stairs / ground floor",
  venueInstrLabel:"Venue instructions (optional)", venueInstrPh:"In the family hall, table near the counter",
  guidelinesCheck:"I accept the community guidelines: public place, group table, own bill, no harassment, this is not dating.",
- whyTitle:"Why ChaiTable?",
+ whyTitle:"Why Mehfil?",
  why1T:"No login required", why1:"Everything works with a code. An account is only if you want history and notifications.",
  why2T:"People from your city", why2:"Real places in Jauharabad and Khushab, real times, small groups.",
  why3T:"Clear bill, from day one", why3:"Everyone pays their own. No burden on host or guest.",
@@ -530,7 +530,7 @@ Object.assign(I18N.en,{
  noFilterResults:"No table matches these filters. Change the filters, or create your own table.",
  venuesTitle:"Hotel / venue directory", hotelsTitle:"Hotel / venue directory",
  hotelsHint:"Well-known hotels in Jauharabad and Khushab — pick one and create your chai table there.",
- hotelNote:"These hotels are only well-known meeting places, not ChaiTable partners — permission is pending. A table is not a hotel booking — order your own chai there and pay your own bill. If there is no space, go to a nearby hotel.",
+ hotelNote:"These hotels are only well-known meeting places, not Mehfil partners — permission is pending. A table is not a hotel booking — order your own chai there and pay your own bill. If there is no space, go to a nearby hotel.",
  partnerBadge:"Partner (permission given)", notPartnerBadge:"Not a partner — permission pending",
  hoursLabel:"Hours", hoursUnknown:"Hours not confirmed", hoursLate:"Open late (confirm when you go)",
  facilitiesLabel:"Facilities / accessibility", facilitiesUnknown:"Not known — confirm when you go",
@@ -657,7 +657,7 @@ Object.assign(I18N.ur,{
  capacityLabel:"کل سیٹ (3–8)", accessLabel:"رسائی (چاہو تو)", accessPh:"سیڑھی نہیں ہے / گراؤنڈ فلور",
  venueInstrLabel:"جگہ کی ہدایت (چاہو تو)", venueInstrPh:"فیملی ہال میں، کاؤنٹر کے پاس والی میز",
  guidelinesCheck:"میں کمیونٹی اصول مانتا/مانتی ہوں: عوامی جگہ، گروپ میز، بل اپنا، کسی کو تنگ نہیں کرنا، یہ ڈیٹنگ نہیں ہے۔",
- whyTitle:"چائے ٹیبل کیوں؟",
+ whyTitle:"محفل کیوں؟",
  why1T:"لاگ ان لازمی نہیں", why1:"کوڈ سے سب چلتا ہے۔ اکاؤنٹ صرف چاہو تو — تاریخ اور اطلاعات کے لیے۔",
  why2T:"اپنے شہر کے لوگ", why2:"جوہرآباد اور خوشاب کی اصل جگہیں، اصل وقت، چھوٹا گروپ۔",
  why3T:"بل صاف، پہلے دن سے", why3:"ہر کوئی اپنا بل۔ نہ میزبان پر بوجھ، نہ مہمان پر۔",
@@ -671,7 +671,7 @@ Object.assign(I18N.ur,{
  noFilterResults:"اس فلٹر پر کوئی میز نہیں ملی۔ فلٹر بدل کر دیکھو، یا اپنی میز بناؤ۔",
  venuesTitle:"ہوٹل / جگہوں کی فہرست", hotelsTitle:"ہوٹل / جگہوں کی فہرست",
  hotelsHint:"جوہرآباد اور خوشاب کے مشہور ہوٹل — جو پسند آئے، وہاں اپنی چائے کی میز بناؤ۔",
- hotelNote:"یہ ہوٹل صرف ملنے کی مشہور جگہیں ہیں، چائے ٹیبل کے شراکت دار نہیں ہیں — اجازت زیر التوا ہے۔ میز ہوٹل کی بکنگ نہیں ہے — وہاں جا کر اپنی چائے کا بل خود دینا ہے، جگہ نہ ملے تو قریبی ہوٹل چلے جاؤ۔",
+ hotelNote:"یہ ہوٹل صرف ملنے کی مشہور جگہیں ہیں، محفل کے شراکت دار نہیں ہیں — اجازت زیر التوا ہے۔ میز ہوٹل کی بکنگ نہیں ہے — وہاں جا کر اپنی چائے کا بل خود دینا ہے، جگہ نہ ملے تو قریبی ہوٹل چلے جاؤ۔",
  partnerBadge:"شراکت دار (اجازت مل گئی)", notPartnerBadge:"شراکت دار نہیں — اجازت زیر التوا",
  hoursLabel:"اوقات", hoursUnknown:"اوقات کی تصدیق نہیں", hoursLate:"رات دیر تک کھلا (جا کر تصدیق کرو)",
  facilitiesLabel:"سہولت / رسائی", facilitiesUnknown:"معلوم نہیں — جا کر تصدیق کرو",
@@ -804,7 +804,7 @@ Object.assign(I18N.roman,{
  photoErrFail:"Photo nahi gayi. Internet check karke dobara koshish karo.",
  tablePhotoLabel:"Table ki photo (chaaho to)",
  capacityLabelBase:"Kul seat",
- maintDefault:"ChaiTable abhi thodi der ke liye band hai — jald wapas aayega.",
+ maintDefault:"Mehfil abhi thodi der ke liye band hai — jald wapas aayega.",
  mapLoadFail:"Map nahi khula — internet check karo. Qareebi jaghein neeche list mein hain.",
  venueDetails:"Tafseel",
 });
@@ -818,7 +818,7 @@ Object.assign(I18N.en,{
  photoErrFail:"Photo did not upload. Check your internet and try again.",
  tablePhotoLabel:"Table photo (optional)",
  capacityLabelBase:"Total seats",
- maintDefault:"ChaiTable is briefly down for maintenance — back soon.",
+ maintDefault:"Mehfil is briefly down for maintenance — back soon.",
  mapLoadFail:"Map could not load — check your internet. Nearby places are listed below.",
  venueDetails:"Details",
 });
@@ -832,14 +832,14 @@ Object.assign(I18N.ur,{
  photoErrFail:"تصویر نہیں گئی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کرو۔",
  tablePhotoLabel:"میز کی تصویر (چاہو تو)",
  capacityLabelBase:"کل سیٹ",
- maintDefault:"چائے ٹیبل ابھی تھوڑی دیر کے لیے بند ہے — جلد واپس آئے گا۔",
+ maintDefault:"محفل ابھی تھوڑی دیر کے لیے بند ہے — جلد واپس آئے گا۔",
  mapLoadFail:"نقشہ نہیں کھلا — انٹرنیٹ دیکھو۔ قریبی جگہیں نیچے فہرست میں ہیں۔",
  venueDetails:"تفصیل",
 });
 
 /* ===== Audit P2/P3 fixes (2026-12-25): saaf labels + asal privacy ===== */
 Object.assign(I18N.roman,{
- pageTitle:"ChaiTable — Jauharabad · Khushab | Apni Table Dhundo. Apne Logon Se Milo.",
+ pageTitle:"Mehfil — Jauharabad · Khushab | Apni Table Dhundo. Apne Logon Se Milo.",
  pageDesc:"Jauharabad aur Khushab mein chai ki table join karo ya apni table banao. Login lazmi nahi, sirf code — account optional hai. Free hai, bill har koi apna, sirf public jagah.",
  capacityLabel:"Guest seat, host ke ilawa (3–8)", capacityLabelBase:"Guest seat (host ke ilawa)",
  capacityWord:"guest seat (host ilawa)",
@@ -861,7 +861,7 @@ Object.assign(I18N.roman,{
  ],
 });
 Object.assign(I18N.en,{
- pageTitle:"ChaiTable — Jauharabad · Khushab | Find Your Table. Meet Your Community.",
+ pageTitle:"Mehfil — Jauharabad · Khushab | Find Your Table. Meet Your Community.",
  pageDesc:"Join or create a chai table in Jauharabad and Khushab. No login required, just a code — account optional. Free, everyone pays their own bill, public places only.",
  capacityLabel:"Guest seats, besides the host (3–8)", capacityLabelBase:"Guest seats (besides host)",
  capacityWord:"guest seats (besides host)",
@@ -883,7 +883,7 @@ Object.assign(I18N.en,{
  ],
 });
 Object.assign(I18N.ur,{
- pageTitle:"چائے ٹیبل — جوہرآباد · خوشاب | اپنی ٹیبل ڈھونڈو، اپنے لوگوں سے ملو",
+ pageTitle:"محفل — جوہرآباد · خوشاب | اپنی ٹیبل ڈھونڈو، اپنے لوگوں سے ملو",
  pageDesc:"جوہرآباد اور خوشاب میں چائے کی ٹیبل جوائن کرو یا اپنی بناؤ۔ لاگ ان لازمی نہیں، صرف کوڈ — اکاؤنٹ اختیاری ہے۔ مفت ہے، بل ہر کوئی اپنا، صرف عوامی جگہ۔",
  capacityLabel:"مہمان سیٹ، میزبان کے علاوہ (3–8)", capacityLabelBase:"مہمان سیٹ (میزبان کے علاوہ)",
  capacityWord:"مہمان سیٹ (میزبان کے علاوہ)",
@@ -908,10 +908,10 @@ Object.assign(I18N.ur,{
 /* Slogan user choice 2026-12-25: Strangers Today, Friends Tomorrow */
 Object.assign(I18N.roman,{heroTitle:"Strangers Today, Friends Tomorrow",
  footerLine:"Jauharabad · Khushab · Strangers Today, Friends Tomorrow",
- pageTitle:"ChaiTable — Jauharabad · Khushab | Strangers Today, Friends Tomorrow"});
+ pageTitle:"Mehfil — Jauharabad · Khushab | Strangers Today, Friends Tomorrow"});
 Object.assign(I18N.en,{heroTitle:"Strangers Today, Friends Tomorrow",
  footerLine:"Jauharabad · Khushab · Strangers Today, Friends Tomorrow",
- pageTitle:"ChaiTable — Jauharabad · Khushab | Strangers Today, Friends Tomorrow"});
+ pageTitle:"Mehfil — Jauharabad · Khushab | Strangers Today, Friends Tomorrow"});
 Object.assign(I18N.ur,{heroTitle:"آج اجنبی، کل دوست۔",
  footerLine:"جوہرآباد · خوشاب · آج اجنبی، کل دوست",
- pageTitle:"چائے ٹیبل — جوہرآباد · خوشاب | آج اجنبی، کل دوست"});
+ pageTitle:"محفل — جوہرآباد · خوشاب | آج اجنبی، کل دوست"});

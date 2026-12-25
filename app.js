@@ -1,5 +1,5 @@
 "use strict";
-/* ChaiTable app — i18n.js (dictionary) aur api.js (API base/helpers) ke baad load hota hai. */
+/* Mehfil app — i18n.js (dictionary) aur api.js (API base/helpers) ke baad load hota hai. */
 const HOTELS = [
   {name:"Pak Continental Hotel & Restaurant", slug:"pak-continental-hotel-restaurant", city:"jauharabad", area:"DC Office ke qareeb", note:{roman:"Family hall, BBQ — group ke liye best",en:"Family hall, BBQ — best for groups",ur:"فیملی ہال، باربی کیو — گروپ کے لیے بہترین"}, lat:32.2935, lng:72.2760},
   {name:"Al Usmania Restaurant", slug:"al-usmania-restaurant", city:"jauharabad", area:"Mianwali Road, Punjab College ke qareeb", note:{roman:"Bara restaurant, family baith sakti hai",en:"Big restaurant, family seating",ur:"بڑا ریسٹورنٹ، فیملی بیٹھ سکتی ہے"}, lat:32.29468, lng:72.249742},
@@ -643,13 +643,13 @@ function icsEscape(v) {
 }
 function downloadIcs(x) {
   const dt = ts => new Date(ts).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ChaiTable//EN", "BEGIN:VEVENT",
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mehfil//EN", "BEGIN:VEVENT",
     "UID:" + x.code + "@chaitable", "DTSTAMP:" + dt(Date.now()),
     "DTSTART:" + dt(x.startsAt), "DTEND:" + dt(x.endsAt || x.startsAt + 3600000),
-    "SUMMARY:" + icsEscape("ChaiTable " + x.code + " — " + titleOf(x)),
+    "SUMMARY:" + icsEscape("Mehfil " + x.code + " — " + titleOf(x)),
     "LOCATION:" + icsEscape(venueOf(x) + ", " + (CITY_NAME[x.city] || x.city)),
     "DESCRIPTION:" + SITE + "?code=" + x.code,
-    "BEGIN:VALARM", "TRIGGER:-PT60M", "ACTION:DISPLAY", "DESCRIPTION:ChaiTable", "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:-PT60M", "ACTION:DISPLAY", "DESCRIPTION:Mehfil", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], {type: "text/calendar"}));
@@ -759,13 +759,13 @@ function openInvite(x) {
     catch { toast(SITE + "?code=" + x.code); }
   });
   const sh = $("#shareInvite");
-  if (sh) sh.addEventListener("click", () => navigator.share({title: "ChaiTable", text}).catch(() => {}));
+  if (sh) sh.addEventListener("click", () => navigator.share({title: "Mehfil", text}).catch(() => {}));
   $("#posterBtn").addEventListener("click", () => openPoster(x));
 }
 function openPoster(x) {
   openSheet(t("poster"), `
     <div class="poster">
-      <p class="pTitle">ChaiTable</p>
+      <p class="pTitle">Mehfil</p>
       <p>${esc(fmtWhen(x.startsAt))}<br>${esc(x.place)}, ${esc(CITY_NAME[x.city])}</p>
       <div id="qrBox" aria-label="QR"></div>
       <div class="pCode" dir="ltr">${esc(x.code)}</div>
@@ -1743,7 +1743,7 @@ function adminSettingsHtml() {
         <span>Maintenance banner on karo</span></label>
       <label for="admMaintText">Maintenance text (jaisa likhoge waisa site par dikhega)</label>
       <input id="admMaintText" maxlength="200" value="${esc(a.maintenanceText)}"
-        placeholder="ChaiTable thodi der band hai — jald wapas aayega">
+        placeholder="Mehfil thodi der band hai — jald wapas aayega">
       <div class="grid2">
         <div><label for="admThreshold">Report threshold (itni reports par table chhupe)</label>
           <input id="admThreshold" type="number" min="1" max="50" value="${esc(a.reportThreshold)}"></div>

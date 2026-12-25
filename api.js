@@ -1,5 +1,5 @@
 "use strict";
-/* ChaiTable API — base + fetch helpers. i18n.js ke baad, app.js se pehle (defer order).
+/* Mehfil API — base + fetch helpers. i18n.js ke baad, app.js se pehle (defer order).
    authToken yahan hai taake api() har jagah ek jaisa Authorization bheje. */
 const API = "https://chaitable-api.qazifiaz704.workers.dev";
 const SITE = "https://mrjon415-a11y.github.io/chaitable/";

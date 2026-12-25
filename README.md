@@ -1,4 +1,4 @@
-# ChaiTable — Jauharabad · Khushab
+# Mehfil — Jauharabad · Khushab
 
 Chai table join karo ya apni banao. Login lazmi nahi, sirf code — account optional hai.
 Live: https://mrjon415-a11y.github.io/chaitable/
