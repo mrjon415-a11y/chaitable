@@ -1,17 +1,25 @@
 "use strict";
-const API = "https://chaitable-api.qazifiaz704.workers.dev";
-const SITE = "https://mrjon415-a11y.github.io/chaitable/";
-
+/* ChaiTable app — i18n.js (dictionary) aur api.js (API base/helpers) ke baad load hota hai. */
 const HOTELS = [
-  {name:"Pak Continental Hotel & Restaurant", city:"jauharabad", area:"DC Office ke qareeb", note:{roman:"Family hall, BBQ — group ke liye best",en:"Family hall, BBQ — best for groups",ur:"فیملی ہال، باربی کیو — گروپ کے لیے بہترین"}, lat:32.2935, lng:72.2760},
-  {name:"Al Usmania Restaurant", city:"jauharabad", area:"Mianwali Road, Punjab College ke qareeb", note:{roman:"Bara restaurant, family baith sakti hai",en:"Big restaurant, family seating",ur:"بڑا ریسٹورنٹ، فیملی بیٹھ سکتی ہے"}, lat:32.29468, lng:72.249742},
-  {name:"Biryani House", city:"jauharabad", area:"Main Bazar Road", note:{roman:"Bazaar ke beech, sab ko mil jayega",en:"In the bazaar, easy to find",ur:"بازار کے بیچ، سب کو مل جائے گا"}, lat:32.287237, lng:72.280136},
-  {name:"Niazi Hotel", city:"jauharabad", area:"Jauharabad", note:{roman:"Purana mashhoor hotel",en:"Old, well-known hotel",ur:"پرانا مشہور ہوٹل"}, lat:32.283327, lng:72.287539},
-  {name:"UK Hotel", city:"jauharabad", area:"Civil Lines", note:{roman:"Civil Lines side, sukoon wali jagah",en:"Civil Lines side, quiet place",ur:"سول لائنز سائیڈ، سکون والی جگہ"}, lat:32.2960, lng:72.2700},
-  {name:"Style Restaurant", city:"jauharabad", area:"Jauharabad", note:{roman:"Roghni naan mashhoor hai",en:"Famous for roghni naan",ur:"روغنی نان مشہور ہے"}, lat:32.2900, lng:72.2820},
-  {name:"KBR Khushab", city:"khushab", area:"Jauharabad Road, Khushab", note:{roman:"Raat der tak khula, bara hall",en:"Open late, big hall",ur:"رات دیر تک کھلا، بڑا ہال"}, lat:32.2980, lng:72.3300},
-  {name:"New Al-Shams Restaurant", city:"khushab", area:"Khushab–Mianwali Road", note:{roman:"Road side mashhoor hotel, karak chai",en:"Well-known roadside hotel, strong chai",ur:"روڈ سائیڈ مشہور ہوٹل، کڑک چائے"}, lat:32.3000, lng:72.3400},
-  {name:"Khan Hotel", city:"khushab", area:"Sargodha–Mianwali Road, Khushab", note:{roman:"Main road par, asani se milega",en:"On the main road, easy to reach",ur:"مین روڈ پر، آسانی سے ملے گا"}, lat:32.2950, lng:72.3520},
+  {name:"Pak Continental Hotel & Restaurant", slug:"pak-continental-hotel-restaurant", city:"jauharabad", area:"DC Office ke qareeb", note:{roman:"Family hall, BBQ — group ke liye best",en:"Family hall, BBQ — best for groups",ur:"فیملی ہال، باربی کیو — گروپ کے لیے بہترین"}, lat:32.2935, lng:72.2760},
+  {name:"Al Usmania Restaurant", slug:"al-usmania-restaurant", city:"jauharabad", area:"Mianwali Road, Punjab College ke qareeb", note:{roman:"Bara restaurant, family baith sakti hai",en:"Big restaurant, family seating",ur:"بڑا ریسٹورنٹ، فیملی بیٹھ سکتی ہے"}, lat:32.29468, lng:72.249742},
+  {name:"Biryani House", slug:"biryani-house", city:"jauharabad", area:"Main Bazar Road", note:{roman:"Bazaar ke beech, sab ko mil jayega",en:"In the bazaar, easy to find",ur:"بازار کے بیچ، سب کو مل جائے گا"}, lat:32.287237, lng:72.280136},
+  {name:"Niazi Hotel", slug:"niazi-hotel", city:"jauharabad", area:"Jauharabad", note:{roman:"Purana mashhoor hotel",en:"Old, well-known hotel",ur:"پرانا مشہور ہوٹل"}, lat:32.283327, lng:72.287539},
+  {name:"UK Hotel", slug:"uk-hotel", city:"jauharabad", area:"Civil Lines", note:{roman:"Civil Lines side, sukoon wali jagah",en:"Civil Lines side, quiet place",ur:"سول لائنز سائیڈ، سکون والی جگہ"}, lat:32.2960, lng:72.2700},
+  {name:"Style Restaurant", slug:"style-restaurant", city:"jauharabad", area:"Jauharabad", note:{roman:"Roghni naan mashhoor hai",en:"Famous for roghni naan",ur:"روغنی نان مشہور ہے"}, lat:32.2900, lng:72.2820},
+  {name:"KBR Khushab", slug:"kbr-khushab", city:"khushab", area:"Jauharabad Road, Khushab", note:{roman:"Raat der tak khula, bara hall",en:"Open late, big hall",ur:"رات دیر تک کھلا، بڑا ہال"}, lat:32.2980, lng:72.3300},
+  {name:"New Al-Shams Restaurant (Mianwali Road)", slug:"new-al-shams-restaurant", city:"khushab", area:"Khushab–Mianwali Road", note:{roman:"Road side mashhoor hotel, karak chai",en:"Well-known roadside hotel, strong chai",ur:"روڈ سائیڈ مشہور ہوٹل، کڑک چائے"}, lat:32.3000, lng:72.3400},
+  {name:"Khan Hotel", slug:"khan-hotel", city:"khushab", area:"Sargodha–Mianwali Road, Khushab", note:{roman:"Main road par, asani se milega",en:"On the main road, easy to reach",ur:"مین روڈ پر، آسانی سے ملے گا"}, lat:32.2950, lng:72.3520},
+  /* Khushab naye 7 (user demand 2026-12-25, search listing se): partner nahi,
+     phone public nahi, hours listing ke mutabiq — jaane se pehle confirm.
+     Al-Shamas ke coordinates diye gaye thay, baaki pin area ke qareebi hain. */
+  {name:"Al-Shamas Hotel (Old Bus Stand)", slug:"al-shamas-hotel-old-bus-stand", city:"khushab", area:"Old Bus Stand ke samne, Khushab", note:{roman:"Family restaurant, continental khana (listing ke mutabiq)",en:"Family restaurant, continental food (per listing)",ur:"فیملی ریسٹورنٹ، کانٹی نینٹل کھانا (فہرست کے مطابق)"}, hours:{roman:"Listing ke mutabiq 11am–11pm, jaane se pehle confirm kar lo",en:"Per listing 11am–11pm — confirm before you go",ur:"فہرست کے مطابق 11am–11pm، جانے سے پہلے تصدیق کر لو"}, lat:32.297623, lng:72.349277},
+  {name:"Khan Biryani House", slug:"khan-biryani-house", city:"khushab", area:"Kalma Chowk, Khushab", note:{roman:"Biryani mashhoor hai",en:"Known for biryani",ur:"بریانی مشہور ہے"}, hours:{roman:"Listing ke mutabiq 10am–10pm, jaane se pehle confirm kar lo",en:"Per listing 10am–10pm — confirm before you go",ur:"فہرست کے مطابق 10am–10pm، جانے سے پہلے تصدیق کر لو"}, lat:32.2965, lng:72.3465},
+  {name:"Foodmine", slug:"foodmine", city:"khushab", area:"Karamabad CNG Station, Sargodha Road, Sabzi Mandi ke qareeb, Khushab", note:{roman:"Sargodha Road par khane ki jagah",en:"Eating place on Sargodha Road",ur:"سرگودھا روڈ پر کھانے کی جگہ"}, lat:32.2935, lng:72.3550},
+  {name:"Amin Dhodha House", slug:"amin-dhodha-house", city:"khushab", area:"Old Bus Stand, Allied Bank ke samne, Khushab", note:{roman:"Dhodha mithaas, chai ke saath",en:"Dhodha sweet, good with chai",ur:"ڈھوڈا مٹھاس، چائے کے ساتھ"}, lat:32.2970, lng:72.3485},
+  {name:"Jhal Chkiyan Taste", slug:"jhal-chkiyan-taste", city:"khushab", area:"78WW+949 area, Khushab", note:{roman:"Daal aur chicken broast",en:"Daal and chicken broast",ur:"دال اور چکن بروسٹ"}, hours:{roman:"Listing ke mutabiq 24 ghante khula, jaane se pehle confirm kar lo",en:"Per listing open 24 hours — confirm before you go",ur:"فہرست کے مطابق 24 گھنٹے کھلا، جانے سے پہلے تصدیق کر لو"}, lat:32.2920, lng:72.3380},
+  {name:"Jhaal Chakian Ki Mashoor Daal", slug:"jhaal-chakian-ki-mashoor-daal", city:"khushab", area:"Sargodha–Mianwali Road, Khushab", note:{roman:"Mashoor daal, karak chai",en:"Famous daal, strong chai",ur:"مشہور دال، کڑک چائے"}, hours:{roman:"Listing ke mutabiq 9am–5pm, Jumma band — jaane se pehle confirm kar lo",en:"Per listing 9am–5pm, closed Friday — confirm before you go",ur:"فہرست کے مطابق 9am–5pm، جمعہ بند — جانے سے پہلے تصدیق کر لو"}, lat:32.2910, lng:72.3360},
+  {name:"Haji Khurram Shahzad Lahori Dahi Bhally", slug:"haji-khurram-shahzad-lahori-dahi-bhally", city:"khushab", area:"Mianwali Road, Khushab", note:{roman:"Dahi bhallay aur chaat",en:"Dahi bhallay and chaat",ur:"دہی بھلے اور چاٹ"}, hours:{roman:"Listing ke mutabiq 9am–9pm, jaane se pehle confirm kar lo",en:"Per listing 9am–9pm — confirm before you go",ur:"فہرست کے مطابق 9am–9pm، جانے سے پہلے تصدیق کر لو"}, lat:32.2990, lng:72.3420},
 ];
 const AREAS = {
   jauharabad:["Main Bazaar","Satellite Town","Civil Lines / Officers Colony","Model Town","Ghalla Mandi","Railway Station","DHQ Hospital Road","Khushab Road","Mianwali Road","Stadium Road","Bus Stand"],
@@ -20,777 +28,7 @@ const AREAS = {
 const CITY_CENTER = {jauharabad:[32.291,72.279], khushab:[32.297,72.345]};
 const CITY_NAME = {jauharabad:"Jauharabad", khushab:"Khushab"};
 
-const I18N = {
-roman:{
- skip:"Seedha tables par jao", offline:"Internet band hai — purani tables dikha rahe hain. Net aate hi nayi aa jayengi.",
- brandSub:"Jauharabad · Khushab", install:"App lagao",
- tabTables:"Tables", tabHotels:"Hotel", tabMap:"Map", tabMine:"Meri tables", tabSafety:"Safety",
- heroTitle:"Chai akelay kyun?", heroSub:"Jauharabad aur Khushab mein chai ki table join karo, naye dost banao. Login nahi, sirf code.",
- trust1:"✓ Login nahi", trust2:"✓ Free hai", trust3:"✓ Bill har koi apna", trust4:"✓ Sirf public jagah",
- heroJoin:"Table join karo", heroCreate:"Apni table banao",
- lookupLabel:"🔢 Code hai? Yahan likho",
- lookupHint:"Table code, host code, ya apna seat code — kab aur kahan jana hai sab dikh jayega.",
- lookupBtn:"Dekho", lookupHint2:"Apna code kisi ajnabi ko mat do.",
- cityAll:"Dono shehar", womenOnly:"Sirf larkiyan",
- todayTables:"Aanay wali tables", sampleTitle:"Sample tables",
- sampleHint:"Abhi asal table koi nahi hai. Ye sirf namuna hai — pehli asal table tum banao.",
- createTitle:"➕ Apni table banao",
- createHint:"Sirf 3 sawal — kahan, kab, tumhara naam. Table code foran milega, doston ko WhatsApp par bhej do.",
- qCity:"Shehar?", qWhere:"1. Kahan?", placeHotel:"🏨 Hotel chuno", placeArea:"📍 Area chuno", placeCustom:"✍️ Apni jagah likho",
- hotelLabel:"Hotel", areaLabel:"Area", customLabel:"Apni jagah (hotel, dhaba, bazaar…)",
- landmarkLabel:"Pehchan / nishani (chaaho to)",
- placeSafety:"Sirf public jagah likho — hotel, dhaba, bazaar, park. Ghar ka address kabhi mat likho.",
- qWhen:"2. Kab?", dateLabel:"Din", timeLabel:"Waqt", qName:"3. Tumhara naam?",
- moreSettings:"Aur setting (chai/coffee, seat, private…)", drinkLabel:"Kya piyoge?",
- chai:"Chai", coffee:"Coffee", both:"Chai ya coffee", purposeLabel:"Maqsad?",
- pDosti:"Dosti / gupshup", pStudy:"Study", pKarobar:"Karobar", pCricket:"Cricket / khel", pSafar:"Safar ki baatein",
- seatsLabel:"Kitni seat khali hain?", publicLabel:"Table kis ko dikhe?",
- publicAll:"Sab ko dikhe", publicPrivate:"Sirf code walon ko",
- womenTable:"Sirf larkiyon ke liye table (women-only)",
- ageCheck:"Main 18+ hoon. Public jagah par milunga/milungi, bill apna dunga/dungi.",
- createBtn:"Table banao, code lo", creating:"Table ban rahi hai…",
- hotelsTitle:"🏨 Hotel chuno, table banao",
- hotelsHint:"Jauharabad aur Khushab ke mashhoor hotel — jo pasand aaye, wahan apni chai table banao.",
- hotelNote:"Ye hotel sirf milne ki mashhoor jaghein hain, ChaiTable ke partner nahi hain. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.",
- hereTable:"Yahan table banao", directions:"Rasta dekho",
- mapTitle:"🗺 Map par tables aur hotel", myLoc:"📍 Meri location lagao",
- myLocHint:"Location sirf tumhare phone mein rehti hai, kahin bheji nahi jati.",
- nearTitle:"Qareeb wali jaghein", kmAway:"km door", locFail:"Location nahi mili — area chun kar table dekho.",
- mineTitle:"Meri tables",
- mineHint:"Jo table banayi ya join ki, us ka waqt aur code yahan hai. Code isi phone mein yaad rehte hain — screenshot bhi le lo.",
- mineEmpty:"Abhi koi table nahi hai. Upar se table join karo ya apni banao, code yahan aa jayega.",
- howTitle:"🤝 Kaise kaam karta hai? Sirf 3 steps",
- step1T:"Table chuno", step1:" List ya map se table dekho — waqt, jagah, khali seat saaf likhi hai. Dost ne code bheja ho to upar code walay khanay mein likho.",
- step2T:"Naam likho, code lo", step2:" Join dabao, sirf naam likho — number nahi, login nahi. Foran apna alag seat code milega.",
- step3T:"Hotel par code batao", step3:" Host ko apna code batao, woh confirm karega to seat pakki. Bill har koi apna.",
- safetyTitle:"🛡 Safety ke usool",
- safe1:"🤝 Ye dating app nahi hai. Maqsad dost, study aur karobar hai.",
- safe2:"🔞 Sirf 18 saal se baray log.",
- safe3:"📍 Sirf public jagah — hotel, dhaba, bazaar. Ghar ka address kabhi nahi.",
- safe4:"👥 Table group ki hoti hai, akela scene nahi.",
- safe5:"🧾 Bill har koi apna dega.",
- safe6:"👩 Larkiyon ke liye women-only table ka option hai. Family hall / public jagah chuno.",
- safe7:"🔢 Apna code kisi ajnabi ko mat do. Number kisi ko nahi dikhta, manga hi nahi jata.",
- safe8:"🚩 Ghalat table par Report dabao — 3 reports par table khud chhup jati hai.",
- faqTitle:"❓ Aam sawal", privacyTitle:"Privacy aur usool (Terms)",
- feedbackTitle:"⭐ Raaye do",
- feedbackHint:"ChaiTable naya hai. Kya acha laga, kya mushkil laga? Naam/number nahi manga jata.",
- ratingLabel:"Kitne star?", feedbackLabel:"Apni baat likho (chaaho to)",
- feedbackBtn:"Raaye bhejo", feedbackDone:"Shukriya! Raaye mil gayi.",
- footerLine:"Jauharabad · Khushab · Chai akelay kyun?",
- footerNote:"Free hai. Hotel partner nahi hain, sirf milne ki jaghein hain. Bill har koi apna.",
- iosHint:"iPhone par app lagana hai to Share → “Add to Home Screen” dabao.",
- join:"Join karo", details:"Tafseel", invite:"Doston ko bulao", poster:"Poster / QR",
- report:"Report", host:"Host", seatsLeft:"seat khali", seatFull:"Seat bhar gayi — waitlist",
- waitlist:"waitlist mein", joinedPeople:"Aa rahe hain", nobodyYet:"Abhi koi join nahi hua — pehle tum bano",
- today:"Aaj", tomorrow:"Kal", inHours:"ghante mein", inMins:"minute mein", started:"Waqt ho gaya",
- emptyTitle:"Abhi koi asal table nahi hai",
- emptyText:"Pehli table tum banao — hotel chuno, waqt rakho, code doston ko bhej do.",
- emptyBtn:"Pehli table banao",
- errorTitle:"Tables nahi aa sakin", errorText:"Internet check karo, phir dobara koshish karo.", retry:"Dobara koshish karo",
- loading:"Tables aa rahi hain…", updated:"Taaza", sampleBadge:"SAMPLE",
- sampleJoin:"Ye sample hai — asal table banao to log asal mein aayenge.",
- joinTitle:"Table join karo", yourName:"Tumhara naam", joinBtn:"Join karo, code lo", joining:"Join ho raha hai…",
- seatCodeIs:"Tumhara seat code", seatSave:"Screenshot le lo. Hotel par host ko ye code batana hai.",
- waitlistPos:"Waitlist mein tumhara number", waitlistNote:"Seat khali hui to tumhari bari — code se check karte raho.",
- tableCodeIs:"Table ka code — doston ko ye bhejo", hostCodeIs:"Tumhara host code — ye kisi ko mat do",
- hostNote:"Is code se tum dekhoge kin ne join kiya, aur hotel par seat confirm karoge.",
- createdTitle:"🎉 Table ban gayi!", kabKahan:"Kab aur kahan jana hai",
- calendar:"📅 Calendar mein lagao", whatsappInvite:"WhatsApp par doston ko bhejo",
- copyLink:"Link copy karo", copied:"Copy ho gaya ✓",
- confirmSeat:"Seat confirm karo", confirmHint:"Aane walay ka seat code likho:",
- confirmBtn:"Confirm karo", endTable:"Table khatam karo", endConfirm:"Table khatam kar dun? Phir koi join nahi kar sakega.",
- cancelSeat:"Meri seat cancel karo", cancelConfirm:"Seat cancel kar dun? Jagah waitlist walay ko mil jayegi.",
- statusJoined:"Seat mil gayi — waqt par pohanch jao", statusConfirmed:"✓ Seat confirm hai — host ne pakki kar di",
- statusWaitlist:"Waitlist mein ho — seat khali hui to mil jayegi",
- statusEnded:"Ye table khatam ho gayi", statusHidden:"Ye table reports ki wajah se chhupa di gayi hai",
- yourTable:"Tumhari table", youJoined:"Tum join ho", removeMine:"List se hatao",
- reportTitle:"Report karo", reportHint:"Kya ghalat hai? 3 reports par table chhup jati hai.",
- reportBtn:"Report bhejo", reportDone:"Report mil gayi, shukriya.",
- errGeneric:"Kuch ghalat ho gaya. Dobara koshish karo.",
- errCode:"Ye code nahi mila. Code check karke dobara likho.",
- errRate:"Bohat zyada koshish ho gayi. Ek minute ruk kar dobara karo.",
- errName:"Naam likho (kam az kam 2 harf).", errDup:"Is naam se pehle hi join hai is table par.",
- errPast:"Waqt guzar chuka hai — aanay wala waqt rakho.",
- errPlace:"Jagah likho (kam az kam 3 harf).", errAge:"18+ wala khana tick karo.",
- errOffline:"Internet band hai — net aane par dobara karo.",
- close:"Band karo", shareText:"ChaiTable par meri chai table hai ☕",
- shareJoin:"Join karna hai to link kholo, Join dabao, naam likho, apna code le lo. Login nahi hai, bill apna hoga.",
- codeWord:"Code", posterScan:"QR scan karo, table join karo",
- quickToday6:"Aaj shaam 6", quickToday7:"Aaj shaam 7", quickTom6:"Kal shaam 6", quickTom11:"Kal subah 11",
- womenBadge:"👩 Sirf larkiyan", privateBadge:"🔒 Sirf code walon ko",
- purpose_dosti:"Dosti", purpose_study:"Study", purpose_karobar:"Karobar", purpose_cricket:"Cricket", purpose_safar:"Safar",
- drink_chai:"☕ Chai", drink_coffee:"☕ Coffee", drink_both:"☕ Chai / Coffee",
- faq:[
-  ["Login kyun nahi hai?","Account bilkul nahi banana. Sirf code hai: table ka code, join par tumhara seat code, banane walay ka host code. Na password, na number."],
-  ["Bill kon dega?","Har koi apna. Ye usool pehle din se saaf hai — na host par bojh, na join karne walay par."],
-  ["Larkiyon ke liye safe hai?","Women-only table ka option hai, table group ki hoti hai, milna sirf public jagah par hai, number kisi ko nahi dikhta. Phir bhi pehli dafa din ke waqt, bheed wali jagah chuno, ghar walon ko bata kar jao."],
-  ["Code bhool gaya to?","“Meri tables” mein tumhare code isi phone par yaad rehte hain. Screenshot le lena sab se pakka hai."],
-  ["Banda na aaye to?","Har join karne walay ka apna code hai. Host hotel par code confirm karta hai — jo confirm na ho, saaf pata chal jata hai woh aaya hi nahi."],
-  ["Hotel ko pata hai?","Hotel hamare partner nahi hain. Table sirf milne ka plan hai, hotel ki booking nahi. Wahan ja kar apni chai order karo, bill apna do."],
- ],
- privacy:[
-  "Kya save hota hai: tumhara likha naam, table ki jagah/waqt, aur code ka hash (asal code save nahi hota). Mobile number manga hi nahi jata.",
-  "Table ka code aur join karne walon ke naam sab ko dikhte hain (private table sirf code walon ko). Seat code aur host code kisi ko nahi dikhte.",
-  "Tables waqt guzarne ke 24 ghante baad khud saaf ho jati hain. Report ki gayi table 3 reports par chhup jati hai, admin dekh kar hata bhi sakta hai.",
-  "Usool: 18+ sirf, public jagah, group table, bill apna, ye dating app nahi hai. Ghalat istemal par table hata di jayegi.",
-  "Analytics sirf gin-ti hai (kitni tables bani, kitne join hue) — koi personal data ya IP save nahi hota.",
- ],
-},
-en:{
- skip:"Skip to tables", offline:"You are offline — showing saved tables. New ones will load when internet returns.",
- brandSub:"Jauharabad · Khushab", install:"Install app",
- tabTables:"Tables", tabHotels:"Hotels", tabMap:"Map", tabMine:"My tables", tabSafety:"Safety",
- heroTitle:"Why chai alone?", heroSub:"Join a chai table in Jauharabad and Khushab, make new friends. No login, just a code.",
- trust1:"✓ No login", trust2:"✓ Free", trust3:"✓ Everyone pays own bill", trust4:"✓ Public places only",
- heroJoin:"Join a table", heroCreate:"Create your table",
- lookupLabel:"🔢 Have a code? Enter it here",
- lookupHint:"Table code, host code, or your seat code — see when and where to go.",
- lookupBtn:"Show", lookupHint2:"Never share your own code with strangers.",
- cityAll:"Both cities", womenOnly:"Women only",
- todayTables:"Upcoming tables", sampleTitle:"Sample tables",
- sampleHint:"No real table yet. This is only a sample — create the first real table.",
- createTitle:"➕ Create your table",
- createHint:"Just 3 questions — where, when, your name. You get a table code instantly to send on WhatsApp.",
- qCity:"City?", qWhere:"1. Where?", placeHotel:"🏨 Choose hotel", placeArea:"📍 Choose area", placeCustom:"✍️ Write your place",
- hotelLabel:"Hotel", areaLabel:"Area", customLabel:"Your place (hotel, dhaba, bazaar…)",
- landmarkLabel:"Landmark (optional)",
- placeSafety:"Public places only — hotel, dhaba, bazaar, park. Never write a home address.",
- qWhen:"2. When?", dateLabel:"Day", timeLabel:"Time", qName:"3. Your name?",
- moreSettings:"More settings (chai/coffee, seats, private…)", drinkLabel:"What will you drink?",
- chai:"Chai", coffee:"Coffee", both:"Chai or coffee", purposeLabel:"Purpose?",
- pDosti:"Friendship / chat", pStudy:"Study", pKarobar:"Business", pCricket:"Cricket / sports", pSafar:"Travel talk",
- seatsLabel:"How many seats are open?", publicLabel:"Who can see this table?",
- publicAll:"Everyone", publicPrivate:"Only people with the code",
- womenTable:"Women-only table",
- ageCheck:"I am 18+. I will meet in a public place and pay my own bill.",
- createBtn:"Create table, get code", creating:"Creating table…",
- hotelsTitle:"🏨 Choose a hotel, create a table",
- hotelsHint:"Well-known hotels in Jauharabad and Khushab — pick one and create your chai table there.",
- hotelNote:"These hotels are only well-known meeting places, not ChaiTable partners. A table is not a hotel booking — order your own chai there and pay your own bill. If there is no space, go to a nearby hotel.",
- hereTable:"Create table here", directions:"Directions",
- mapTitle:"🗺 Tables and hotels on the map", myLoc:"📍 Use my location",
- myLocHint:"Location stays on your phone, it is never sent anywhere.",
- nearTitle:"Places near you", kmAway:"km away", locFail:"Location not found — choose an area to see tables.",
- mineTitle:"My tables",
- mineHint:"Tables you created or joined, with time and code. Codes are remembered on this phone — take a screenshot too.",
- mineEmpty:"No tables yet. Join or create one above and its code will appear here.",
- howTitle:"🤝 How it works — just 3 steps",
- step1T:"Choose a table", step1:" See time, place and open seats in the list or map. If a friend sent a code, enter it in the code box above.",
- step2T:"Write your name, get a code", step2:" Tap Join, write only your name — no number, no login. You instantly get your own seat code.",
- step3T:"Show your code at the hotel", step3:" Tell the host your code; when they confirm, your seat is fixed. Everyone pays their own bill.",
- safetyTitle:"🛡 Safety rules",
- safe1:"🤝 This is not a dating app. It is for friends, study and business.",
- safe2:"🔞 Adults 18+ only.",
- safe3:"📍 Public places only — hotel, dhaba, bazaar. Never a home address.",
- safe4:"👥 Tables are group tables, never one-to-one.",
- safe5:"🧾 Everyone pays their own bill.",
- safe6:"👩 Women-only table option available. Choose a family hall / public place.",
- safe7:"🔢 Never share your code with strangers. Phone numbers are never shown or asked.",
- safe8:"🚩 Report a bad table — 3 reports hide it automatically.",
- faqTitle:"❓ Common questions", privacyTitle:"Privacy and terms",
- feedbackTitle:"⭐ Give feedback",
- feedbackHint:"ChaiTable is new. What felt good, what felt hard? No name or number is asked.",
- ratingLabel:"How many stars?", feedbackLabel:"Write your thoughts (optional)",
- feedbackBtn:"Send feedback", feedbackDone:"Thank you! Feedback received.",
- footerLine:"Jauharabad · Khushab · Why chai alone?",
- footerNote:"Free. Hotels are not partners, only meeting places. Everyone pays their own bill.",
- iosHint:"On iPhone, tap Share → “Add to Home Screen” to install.",
- join:"Join", details:"Details", invite:"Invite friends", poster:"Poster / QR",
- report:"Report", host:"Host", seatsLeft:"seats open", seatFull:"Full — waitlist",
- waitlist:"on waitlist", joinedPeople:"Coming", nobodyYet:"Nobody joined yet — be the first",
- today:"Today", tomorrow:"Tomorrow", inHours:"hours to go", inMins:"minutes to go", started:"Time has come",
- emptyTitle:"No real table yet",
- emptyText:"Create the first table — choose a hotel, set a time, send the code to friends.",
- emptyBtn:"Create the first table",
- errorTitle:"Tables could not load", errorText:"Check your internet and try again.", retry:"Try again",
- loading:"Loading tables…", updated:"Updated", sampleBadge:"SAMPLE",
- sampleJoin:"This is a sample — create a real table and real people will come.",
- joinTitle:"Join this table", yourName:"Your name", joinBtn:"Join, get my code", joining:"Joining…",
- seatCodeIs:"Your seat code", seatSave:"Take a screenshot. Tell this code to the host at the hotel.",
- waitlistPos:"Your waitlist number", waitlistNote:"If a seat opens, it is yours — keep checking with your code.",
- tableCodeIs:"Table code — send this to friends", hostCodeIs:"Your host code — never share this",
- hostNote:"With this code you see who joined and confirm seats at the hotel.",
- createdTitle:"🎉 Table created!", kabKahan:"When and where to go",
- calendar:"📅 Add to calendar", whatsappInvite:"Send to friends on WhatsApp",
- copyLink:"Copy link", copied:"Copied ✓",
- confirmSeat:"Confirm a seat", confirmHint:"Enter the arriving person's seat code:",
- confirmBtn:"Confirm", endTable:"End this table", endConfirm:"End this table? Nobody will be able to join after that.",
- cancelSeat:"Cancel my seat", cancelConfirm:"Cancel your seat? The place will go to the waitlist.",
- statusJoined:"Seat booked — arrive on time", statusConfirmed:"✓ Seat confirmed by the host",
- statusWaitlist:"You are on the waitlist — a seat will be yours if one opens",
- statusEnded:"This table has ended", statusHidden:"This table was hidden after reports",
- yourTable:"Your table", youJoined:"You joined", removeMine:"Remove from list",
- reportTitle:"Report", reportHint:"What is wrong? 3 reports hide the table.",
- reportBtn:"Send report", reportDone:"Report received, thank you.",
- errGeneric:"Something went wrong. Please try again.",
- errCode:"Code not found. Check it and try again.",
- errRate:"Too many tries. Wait a minute and try again.",
- errName:"Write your name (at least 2 letters).", errDup:"This name has already joined this table.",
- errPast:"That time has passed — choose an upcoming time.",
- errPlace:"Write the place (at least 3 letters).", errAge:"Tick the 18+ box.",
- errOffline:"You are offline — try again when internet returns.",
- close:"Close", shareText:"My chai table is on ChaiTable ☕",
- shareJoin:"To join, open the link, tap Join, write your name and get your code. No login, everyone pays their own bill.",
- codeWord:"Code", posterScan:"Scan QR, join the table",
- quickToday6:"Today 6 PM", quickToday7:"Today 7 PM", quickTom6:"Tomorrow 6 PM", quickTom11:"Tomorrow 11 AM",
- womenBadge:"👩 Women only", privateBadge:"🔒 Code only",
- purpose_dosti:"Friendship", purpose_study:"Study", purpose_karobar:"Business", purpose_cricket:"Cricket", purpose_safar:"Travel",
- drink_chai:"☕ Chai", drink_coffee:"☕ Coffee", drink_both:"☕ Chai / Coffee",
- faq:[
-  ["Why no login?","No account at all. Only codes: the table code, your seat code when you join, and the host code. No password, no number."],
-  ["Who pays the bill?","Everyone pays their own. Clear from day one — no burden on host or guest."],
-  ["Is it safe for women?","There is a women-only option, tables are group tables, meetings are in public places, and numbers are never shown. Still, first time choose daytime and a busy place, and tell family where you are going."],
-  ["Forgot my code?","“My tables” remembers your codes on this phone. A screenshot is safest."],
-  ["What if someone does not come?","Everyone has their own code. The host confirms codes at the hotel — unconfirmed means they never arrived."],
-  ["Does the hotel know?","Hotels are not our partners. A table is only a meeting plan, not a booking. Order your chai there and pay your own bill."],
- ],
- privacy:[
-  "What is saved: the name you write, the table place/time, and a hash of codes (never the real code). Phone numbers are never asked.",
-  "Table codes and joiners' names are visible to everyone (private tables only with the code). Seat and host codes are never shown to others.",
-  "Tables are deleted automatically 24 hours after their time. A table is hidden after 3 reports and an admin can remove it.",
-  "Rules: 18+ only, public place, group table, own bill, not a dating app. Misuse gets the table removed.",
-  "Analytics is only counting (how many tables, how many joins) — no personal data or IP is stored.",
- ],
-},
-ur:{
- skip:"سیدھا میزوں پر جاؤ", offline:"انٹرنیٹ بند ہے — پرانی میزیں دکھا رہے ہیں۔ نیٹ آتے ہی نئی آ جائیں گی۔",
- brandSub:"جوہرآباد · خوشاب", install:"ایپ لگاؤ",
- tabTables:"میزیں", tabHotels:"ہوٹل", tabMap:"نقشہ", tabMine:"میری میزیں", tabSafety:"حفاظت",
- heroTitle:"چائے اکیلے کیوں؟", heroSub:"جوہرآباد اور خوشاب میں چائے کی میز جوائن کرو، نئے دوست بناؤ۔ لاگ ان نہیں، صرف کوڈ۔",
- trust1:"✓ لاگ ان نہیں", trust2:"✓ مفت ہے", trust3:"✓ بل ہر کوئی اپنا", trust4:"✓ صرف عوامی جگہ",
- heroJoin:"میز جوائن کرو", heroCreate:"اپنی میز بناؤ",
- lookupLabel:"🔢 کوڈ ہے؟ یہاں لکھو",
- lookupHint:"میز کا کوڈ، میزبان کا کوڈ، یا اپنا سیٹ کوڈ — کب اور کہاں جانا ہے سب دکھ جائے گا۔",
- lookupBtn:"دیکھو", lookupHint2:"اپنا کوڈ کسی اجنبی کو مت دو۔",
- cityAll:"دونوں شہر", womenOnly:"صرف لڑکیاں",
- todayTables:"آنے والی میزیں", sampleTitle:"نمونہ میزیں",
- sampleHint:"ابھی اصل میز کوئی نہیں ہے۔ یہ صرف نمونہ ہے — پہلی اصل میز تم بناؤ۔",
- createTitle:"➕ اپنی میز بناؤ",
- createHint:"صرف تین سوال — کہاں، کب، تمہارا نام۔ میز کا کوڈ فوراً ملے گا، دوستوں کو واٹس ایپ پر بھیج دو۔",
- qCity:"شہر؟", qWhere:"1۔ کہاں؟", placeHotel:"🏨 ہوٹل چنو", placeArea:"📍 علاقہ چنو", placeCustom:"✍️ اپنی جگہ لکھو",
- hotelLabel:"ہوٹل", areaLabel:"علاقہ", customLabel:"اپنی جگہ (ہوٹل، ڈھابہ، بازار…)",
- landmarkLabel:"پہچان / نشانی (چاہو تو)",
- placeSafety:"صرف عوامی جگہ لکھو — ہوٹل، ڈھابہ، بازار، پارک۔ گھر کا پتہ کبھی مت لکھو۔",
- qWhen:"2۔ کب؟", dateLabel:"دن", timeLabel:"وقت", qName:"3۔ تمہارا نام؟",
- moreSettings:"مزید سیٹنگ (چائے/کافی، سیٹ، پرائیویٹ…)", drinkLabel:"کیا پیو گے؟",
- chai:"چائے", coffee:"کافی", both:"چائے یا کافی", purposeLabel:"مقصد؟",
- pDosti:"دوستی / گپ شپ", pStudy:"پڑھائی", pKarobar:"کاروبار", pCricket:"کرکٹ / کھیل", pSafar:"سفر کی باتیں",
- seatsLabel:"کتنی سیٹ خالی ہیں؟", publicLabel:"میز کس کو دکھے؟",
- publicAll:"سب کو دکھے", publicPrivate:"صرف کوڈ والوں کو",
- womenTable:"صرف لڑکیوں کے لیے میز",
- ageCheck:"میں 18 سال سے بڑا/بڑی ہوں۔ عوامی جگہ پر ملوں گا/گی، بل اپنا دوں گا/گی۔",
- createBtn:"میز بناؤ، کوڈ لو", creating:"میز بن رہی ہے…",
- hotelsTitle:"🏨 ہوٹل چنو، میز بناؤ",
- hotelsHint:"جوہرآباد اور خوشاب کے مشہور ہوٹل — جو پسند آئے، وہاں اپنی چائے کی میز بناؤ۔",
- hotelNote:"یہ ہوٹل صرف ملنے کی مشہور جگہیں ہیں، چائے ٹیبل کے شراکت دار نہیں ہیں۔ میز ہوٹل کی بکنگ نہیں ہے — وہاں جا کر اپنی چائے کا بل خود دینا ہے، جگہ نہ ملے تو قریبی ہوٹل چلے جاؤ۔",
- hereTable:"یہاں میز بناؤ", directions:"راستہ دیکھو",
- mapTitle:"🗺 نقشے پر میزیں اور ہوٹل", myLoc:"📍 میری لوکیشن لگاؤ",
- myLocHint:"لوکیشن صرف تمہارے فون میں رہتی ہے، کہیں بھیجی نہیں جاتی۔",
- nearTitle:"قریب والی جگہیں", kmAway:"کلومیٹر دور", locFail:"لوکیشن نہیں ملی — علاقہ چن کر میزیں دیکھو۔",
- mineTitle:"میری میزیں",
- mineHint:"جو میز بنائی یا جوائن کی، اس کا وقت اور کوڈ یہاں ہے۔ کوڈ اسی فون میں یاد رہتے ہیں — اسکرین شاٹ بھی لے لو۔",
- mineEmpty:"ابھی کوئی میز نہیں ہے۔ اوپر سے میز جوائن کرو یا اپنی بناؤ، کوڈ یہاں آ جائے گا۔",
- howTitle:"🤝 کیسے کام کرتا ہے؟ صرف تین قدم",
- step1T:"میز چنو", step1:" فہرست یا نقشے سے میز دیکھو — وقت، جگہ، خالی سیٹ صاف لکھی ہے۔ دوست نے کوڈ بھیجا ہو تو اوپر کوڈ والے خانے میں لکھو۔",
- step2T:"نام لکھو، کوڈ لو", step2:" جوائن دباؤ، صرف نام لکھو — نمبر نہیں، لاگ ان نہیں۔ فوراً اپنا الگ سیٹ کوڈ ملے گا۔",
- step3T:"ہوٹل پر کوڈ بتاؤ", step3:" میزبان کو اپنا کوڈ بتاؤ، وہ تصدیق کرے گا تو سیٹ پکی۔ بل ہر کوئی اپنا۔",
- safetyTitle:"🛡 حفاظت کے اصول",
- safe1:"🤝 یہ ڈیٹنگ ایپ نہیں ہے۔ مقصد دوست، پڑھائی اور کاروبار ہے۔",
- safe2:"🔞 صرف 18 سال سے بڑے لوگ۔",
- safe3:"📍 صرف عوامی جگہ — ہوٹل، ڈھابہ، بازار۔ گھر کا پتہ کبھی نہیں۔",
- safe4:"👥 میز گروپ کی ہوتی ہے، اکیلا سین نہیں۔",
- safe5:"🧾 بل ہر کوئی اپنا دے گا۔",
- safe6:"👩 لڑکیوں کے لیے صرف لڑکیوں والی میز کا اختیار ہے۔ فیملی ہال / عوامی جگہ چنو۔",
- safe7:"🔢 اپنا کوڈ کسی اجنبی کو مت دو۔ نمبر کسی کو نہیں دکھتا، مانگا ہی نہیں جاتا۔",
- safe8:"🚩 غلط میز پر رپورٹ دباؤ — تین رپورٹوں پر میز خود چھپ جاتی ہے۔",
- faqTitle:"❓ عام سوال", privacyTitle:"پرائیویسی اور اصول",
- feedbackTitle:"⭐ رائے دو",
- feedbackHint:"چائے ٹیبل نیا ہے۔ کیا اچھا لگا، کیا مشکل لگا؟ نام/نمبر نہیں مانگا جاتا۔",
- ratingLabel:"کتنے ستارے؟", feedbackLabel:"اپنی بات لکھو (چاہو تو)",
- feedbackBtn:"رائے بھیجو", feedbackDone:"شکریہ! رائے مل گئی۔",
- footerLine:"جوہرآباد · خوشاب · چائے اکیلے کیوں؟",
- footerNote:"مفت ہے۔ ہوٹل شراکت دار نہیں ہیں، صرف ملنے کی جگہیں ہیں۔ بل ہر کوئی اپنا۔",
- iosHint:"آئی فون پر ایپ لگانا ہے تو شیئر → ”ہوم اسکرین پر شامل کرو“ دباؤ۔",
- join:"جوائن کرو", details:"تفصیل", invite:"دوستوں کو بلاؤ", poster:"پوسٹر / کیو آر",
- report:"رپورٹ", host:"میزبان", seatsLeft:"سیٹ خالی", seatFull:"سیٹ بھر گئی — انتظار کی فہرست",
- waitlist:"انتظار میں", joinedPeople:"آ رہے ہیں", nobodyYet:"ابھی کوئی جوائن نہیں ہوا — پہلے تم بنو",
- today:"آج", tomorrow:"کل", inHours:"گھنٹے میں", inMins:"منٹ میں", started:"وقت ہو گیا",
- emptyTitle:"ابھی کوئی اصل میز نہیں ہے",
- emptyText:"پہلی میز تم بناؤ — ہوٹل چنو، وقت رکھو، کوڈ دوستوں کو بھیج دو۔",
- emptyBtn:"پہلی میز بناؤ",
- errorTitle:"میزیں نہیں آ سکیں", errorText:"انٹرنیٹ دیکھو، پھر دوبارہ کوشش کرو۔", retry:"دوبارہ کوشش کرو",
- loading:"میزیں آ رہی ہیں…", updated:"تازہ", sampleBadge:"نمونہ",
- sampleJoin:"یہ نمونہ ہے — اصل میز بناؤ تو لوگ اصل میں آئیں گے۔",
- joinTitle:"میز جوائن کرو", yourName:"تمہارا نام", joinBtn:"جوائن کرو، کوڈ لو", joining:"جوائن ہو رہا ہے…",
- seatCodeIs:"تمہارا سیٹ کوڈ", seatSave:"اسکرین شاٹ لے لو۔ ہوٹل پر میزبان کو یہ کوڈ بتانا ہے۔",
- waitlistPos:"انتظار کی فہرست میں تمہارا نمبر", waitlistNote:"سیٹ خالی ہوئی تو تمہاری باری — کوڈ سے دیکھتے رہو۔",
- tableCodeIs:"میز کا کوڈ — دوستوں کو یہ بھیجو", hostCodeIs:"تمہارا میزبان کوڈ — یہ کسی کو مت دو",
- hostNote:"اس کوڈ سے تم دیکھو گے کن نے جوائن کیا، اور ہوٹل پر سیٹ کی تصدیق کرو گے۔",
- createdTitle:"🎉 میز بن گئی!", kabKahan:"کب اور کہاں جانا ہے",
- calendar:"📅 کیلنڈر میں لگاؤ", whatsappInvite:"واٹس ایپ پر دوستوں کو بھیجو",
- copyLink:"لنک کاپی کرو", copied:"کاپی ہو گیا ✓",
- confirmSeat:"سیٹ کی تصدیق کرو", confirmHint:"آنے والے کا سیٹ کوڈ لکھو:",
- confirmBtn:"تصدیق کرو", endTable:"میز ختم کرو", endConfirm:"میز ختم کر دوں؟ پھر کوئی جوائن نہیں کر سکے گا۔",
- cancelSeat:"میری سیٹ منسوخ کرو", cancelConfirm:"سیٹ منسوخ کر دوں؟ جگہ انتظار والے کو مل جائے گی۔",
- statusJoined:"سیٹ مل گئی — وقت پر پہنچ جاؤ", statusConfirmed:"✓ سیٹ کی تصدیق ہو گئی — میزبان نے پکی کر دی",
- statusWaitlist:"انتظار میں ہو — سیٹ خالی ہوئی تو مل جائے گی",
- statusEnded:"یہ میز ختم ہو گئی", statusHidden:"یہ میز رپورٹوں کی وجہ سے چھپا دی گئی ہے",
- yourTable:"تمہاری میز", youJoined:"تم جوائن ہو", removeMine:"فہرست سے ہٹاؤ",
- reportTitle:"رپورٹ کرو", reportHint:"کیا غلط ہے؟ تین رپورٹوں پر میز چھپ جاتی ہے۔",
- reportBtn:"رپورٹ بھیجو", reportDone:"رپورٹ مل گئی، شکریہ۔",
- errGeneric:"کچھ غلط ہو گیا۔ دوبارہ کوشش کرو۔",
- errCode:"یہ کوڈ نہیں ملا۔ کوڈ دیکھ کر دوبارہ لکھو۔",
- errRate:"بہت زیادہ کوشش ہو گئی۔ ایک منٹ رک کر دوبارہ کرو۔",
- errName:"نام لکھو (کم از کم دو حرف)۔", errDup:"اس نام سے پہلے ہی جوائن ہے اس میز پر۔",
- errPast:"وقت گزر چکا ہے — آنے والا وقت رکھو۔",
- errPlace:"جگہ لکھو (کم از کم تین حرف)۔", errAge:"18 سال والا خانہ ٹک کرو۔",
- errOffline:"انٹرنیٹ بند ہے — نیٹ آنے پر دوبارہ کرو۔",
- close:"بند کرو", shareText:"چائے ٹیبل پر میری چائے کی میز ہے ☕",
- shareJoin:"جوائن کرنا ہے تو لنک کھولو، جوائن دباؤ، نام لکھو، اپنا کوڈ لے لو۔ لاگ ان نہیں ہے، بل اپنا ہوگا۔",
- codeWord:"کوڈ", posterScan:"کیو آر اسکین کرو، میز جوائن کرو",
- quickToday6:"آج شام 6", quickToday7:"آج شام 7", quickTom6:"کل شام 6", quickTom11:"کل صبح 11",
- womenBadge:"👩 صرف لڑکیاں", privateBadge:"🔒 صرف کوڈ والوں کو",
- purpose_dosti:"دوستی", purpose_study:"پڑھائی", purpose_karobar:"کاروبار", purpose_cricket:"کرکٹ", purpose_safar:"سفر",
- drink_chai:"☕ چائے", drink_coffee:"☕ کافی", drink_both:"☕ چائے / کافی",
- faq:[
-  ["لاگ ان کیوں نہیں ہے؟","اکاؤنٹ بالکل نہیں بنانا۔ صرف کوڈ ہے: میز کا کوڈ، جوائن پر تمہارا سیٹ کوڈ، بنانے والے کا میزبان کوڈ۔ نہ پاس ورڈ، نہ نمبر۔"],
-  ["بل کون دے گا؟","ہر کوئی اپنا۔ یہ اصول پہلے دن سے صاف ہے — نہ میزبان پر بوجھ، نہ جوائن کرنے والے پر۔"],
-  ["لڑکیوں کے لیے محفوظ ہے؟","صرف لڑکیوں والی میز کا اختیار ہے، میز گروپ کی ہوتی ہے، ملنا صرف عوامی جگہ پر ہے، نمبر کسی کو نہیں دکھتا۔ پھر بھی پہلی دفعہ دن کے وقت، بھیڑ والی جگہ چنو، گھر والوں کو بتا کر جاؤ۔"],
-  ["کوڈ بھول گیا تو؟","”میری میزیں“ میں تمہارے کوڈ اسی فون پر یاد رہتے ہیں۔ اسکرین شاٹ لے لینا سب سے پکا ہے۔"],
-  ["بندہ نہ آئے تو؟","ہر جوائن کرنے والے کا اپنا کوڈ ہے۔ میزبان ہوٹل پر کوڈ کی تصدیق کرتا ہے — جو تصدیق نہ ہو، صاف پتا چل جاتا ہے وہ آیا ہی نہیں۔"],
-  ["ہوٹل کو پتا ہے؟","ہوٹل ہمارے شراکت دار نہیں ہیں۔ میز صرف ملنے کا منصوبہ ہے، ہوٹل کی بکنگ نہیں۔ وہاں جا کر اپنی چائے منگواؤ، بل اپنا دو۔"],
- ],
- privacy:[
-  "کیا محفوظ ہوتا ہے: تمہارا لکھا نام، میز کی جگہ/وقت، اور کوڈ کا ہیش (اصل کوڈ محفوظ نہیں ہوتا)۔ موبائل نمبر مانگا ہی نہیں جاتا۔",
-  "میز کا کوڈ اور جوائن کرنے والوں کے نام سب کو دکھتے ہیں (پرائیویٹ میز صرف کوڈ والوں کو)۔ سیٹ کوڈ اور میزبان کوڈ کسی کو نہیں دکھتے۔",
-  "میزیں وقت گزرنے کے 24 گھنٹے بعد خود صاف ہو جاتی ہیں۔ رپورٹ کی گئی میز تین رپورٹوں پر چھپ جاتی ہے، منتظم دیکھ کر ہٹا بھی سکتا ہے۔",
-  "اصول: صرف 18 سال سے بڑے، عوامی جگہ، گروپ میز، بل اپنا، یہ ڈیٹنگ ایپ نہیں ہے۔ غلط استعمال پر میز ہٹا دی جائے گی۔",
-  "تجزیہ صرف گنتی ہے (کتنی میزیں بنیں، کتنے جوائن ہوئے) — کوئی ذاتی معلومات یا آئی پی محفوظ نہیں ہوتا۔",
- ],
-},
-};
 
-/* ===== v2 i18n extension: nayi strings teeno zuban ===== */
-Object.assign(I18N.roman,{
- navHome:"Home", navExplore:"Explore", navHelp:"Madad",
- heroTitle:"Apni Table Dhundo. Apne Logon Se Milo.",
- heroSub:"Jauharabad aur Khushab mein chai, study, karobar ya doston ke liye table join karo — ya apni banao. Login lazmi nahi, sirf code. Account optional hai.",
- trust1:"✓ Login lazmi nahi", heroCityLabel:"Shehar chuno:",
- exploreTables:"Tables dekho", howItWorks:"Kaise kaam karta hai",
- lookupLabel:"Code hai? Yahan likho", featuredTitle:"Khaas tables",
- categoriesTitle:"Kis liye milna hai?", nearbyVenues:"Qareebi hotel / jaghein",
- venueStatusNote:"Ye jaghein partner nahi hain — ijazat pending hai. Sirf milne ki mashhoor jaghein hain, hotel booking nahi.",
- allVenues:"Saari jaghein dekho", createTitle:"Apni table banao",
- createHint:"Kahan, kab, tumhara naam — table code foran milega, doston ko WhatsApp par bhej do. Login lazmi nahi.",
- titleLabel:"Table ka title (chaaho to)", titlePh:"Shaam ki chai, cricket gupshup",
- categoryLabel:"Category", descLabel:"Tafseel (chaaho to)", descPh:"Kis baat par milna hai, kon aa sakta hai…",
- placeHotel:"Hotel chuno", placeArea:"Area chuno", placeCustom:"Apni jagah likho",
- hotelLabel:"Hotel (partner nahi — ijazat pending)",
- startLabel:"Shuru waqt", endLabel:"Khatam waqt",
- approvalLabel:"Join ka tareeqa",
- approvalInstant:"Foran confirm (default) — join karne walay ko seat foran mil jaye",
- approvalApproval:"Pehle meri ijazat — request pending aayegi, main approve karun to seat pakki",
- capacityLabel:"Kul seat (3–8)", accessLabel:"Accessibility (chaaho to)", accessPh:"Seedhi nahi hai / ground floor",
- venueInstrLabel:"Jagah ki hidayat (chaaho to)", venueInstrPh:"Family hall mein, counter ke paas wali table",
- guidelinesCheck:"Main community usool manta/manti hoon: public jagah, group table, bill apna, kisi ko tang nahi karna, ye dating nahi hai.",
- whyTitle:"ChaiTable kyun?",
- why1T:"Login lazmi nahi", why1:"Code se sab chalta hai. Account sirf chaho to — history aur notifications ke liye.",
- why2T:"Apne shehar ke log", why2:"Jauharabad aur Khushab ki asal jaghein, asal waqt, chhota group.",
- why3T:"Bill saaf, pehle din se", why3:"Har koi apna bill. Na host par bojh, na mehmaan par.",
- why4T:"Public aur group", why4:"Sirf public jagah, group table, women-only option. Dating app nahi hai.",
- safetyMore:"Poori safety aur madad", faqTitle:"Aam sawal", safetyTitle:"Safety ke usool",
- exploreTitle:"Tables explore karo", fCity:"Shehar", fSearch:"Area / jagah / title dhundo",
- fSearchPh:"Main Bazaar, KBR, study…", fDate:"Din", fTime:"Waqt", fAll:"Sab",
- tMorning:"Subah", tAfternoon:"Dopahar", tEvening:"Shaam", tNight:"Raat",
- fSort:"Tartib", sortUpcoming:"Pehle aanay wali", sortRecent:"Sab se nayi", sortSeats:"Zyada seat khali",
- fSeatsOnly:"Sirf seat khali wali", fClear:"Filter saaf karo",
- noFilterResults:"Is filter par koi table nahi mili. Filter badal kar dekho, ya apni table banao.",
- venuesTitle:"Hotel / jaghein directory",
- hotelsTitle:"Hotel / jaghein directory",
- hotelsHint:"Jauharabad aur Khushab ke mashhoor hotel — jo pasand aaye, wahan apni chai table banao.",
- hotelNote:"Ye hotel sirf milne ki mashhoor jaghein hain, ChaiTable ke partner nahi hain — ijazat pending hai. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.",
- partnerBadge:"Partner (ijazat mili hui)", notPartnerBadge:"Partner nahi — ijazat pending",
- hoursLabel:"Waqt", hoursUnknown:"Hours confirm nahi", hoursLate:"Raat der tak khula (ja kar confirm karo)",
- facilitiesLabel:"Sahulat / accessibility", facilitiesUnknown:"Maloom nahi — ja kar confirm karo",
- venueReport:"Is jagah ki report",
- venuePartnerTitle:"Hotel malik hain? Partner banein",
- venuePartnerHint:"Ijazat milne par hi jagah “Partner” likhi jayegi. Us se pehle nahi.",
- vrName:"Hotel / jagah ka naam", vrContact:"Rabta naam", vrPhone:"Phone / WhatsApp",
- vrPhoneNote:"Ye number sirf admin ko dikhega, public nahi hoga.",
- vrMessage:"Paighaam (chaaho to)", vrSubmit:"Request bhejo",
- vrDone:"Shukriya! Request mil gayi. Ijazat pakki honay par hi Partner likha jayega.",
- mapTitle:"Map par tables aur hotel", myLoc:"Meri location lagao",
- helpTitle:"Madad aur safety", emergencyTitle:"Khatra mehsoos ho to",
- em1:"Foran wahan se niklo, bheed wali public jagah jao. Khatra ho to police 15 par call karo.",
- em2:"Ghar walon ya dost ko pehle batao kahan, kab, kis table par ja rahe ho.",
- em3:"Host ko sirf apna seat code do — number, ghar ka address, paisay kabhi mat do.",
- em4:"Koi tang kare to table chhor do, phir yahan report aur block karo.",
- reportTitle:"Report karo", reportTarget:"Kis ki report hai?",
- rtTable:"Table", rtHost:"Host / banda", rtVenue:"Hotel / jagah",
- reportCategory:"Wajah ki qisam", reportTableCode:"Table code (agar hai)",
- reportVenueName:"Hotel / jagah ka naam (agar hai)", reportReason:"Tafseel likho",
- reportCodeNote:"Report code ye hai — status dekhne ke liye ye code rakho:",
- reportStatusLabel:"Report ka status dekho — report code likho",
- reportStatusIs:"Report status", blockedTitle:"Block kiye hue host",
- blockedHint:"Account ho to block server par save hota hai. Baghair account block sirf is device par rehta hai.",
- blockedEmpty:"Koi host block nahi hai.", unblock:"Block hatao",
- blockBtn:"Host block karo", blockDeviceDone:"Host is device par block ho gaya — us ki tables ab nahi dikhengi.",
- blockServerDone:"Host block ho gaya — us ki tables ab nahi dikhengi.",
- guidelinesTitle:"Community usool",
- guidelinesBody:["Public jagah, group table, bill har koi apna.","18+ sirf. Ye dating app nahi hai — dost, study, karobar, khel.","Kisi ko tang karna, number/address mangna, ya jhooti jagah likhna mana hai — table hat sakti hai, account band ho sakta hai.","Host ka faisla seat ke liye aakhri hai, lekin badtameezi par report karo.","Hotel partner nahi hain jab tak ijazat na mile — wahan apna bill khud do."],
- feedbackTitle:"Raaye do",
- "cat_chai-coffee":"Chai / Coffee", "cat_study":"Study", "cat_business":"Karobar",
- "cat_professional":"Professional", "cat_board-games":"Board games", "cat_cricket":"Cricket",
- "cat_book":"Kitab / parhna", "cat_friendship":"Dosti", "cat_other":"Aur kuch",
- "catAll":"Sab categories",
- "rep_harassment":"Tang karna / harassment", "rep_spam":"Spam", "rep_fake-listing":"Jhooti table",
- "rep_misleading-venue":"Jagah ghalat batayi", "rep_inappropriate":"Na-munasib baat",
- "rep_safety":"Safety ka khatra", "rep_other":"Aur wajah",
- st_pending:"Request pending — host ki ijazat baaki", st_joined:"Seat mil gayi",
- st_confirmed:"Seat confirm hai", st_waitlist:"Waitlist mein ho",
- st_offered:"Seat offer hui hai — claim karo warna kisi aur ko mil jayegi",
- st_rejected:"Host ne request qabool nahi ki", st_cancelled:"Cancel ho gayi",
- st_expired:"Waqt guzar gaya / offer khatam", st_open:"Booking khuli hai",
- st_full:"Seat bhar gayi", st_ended:"Table khatam", st_hidden:"Table chhupa di gayi",
- guestHost:"Guest host", accountHost:"Account host — email verification pending",
- approvalBadge:"Host ki ijazat pehle", instantBadge:"Foran confirm",
- capacityWord:"kul seat", seatsLeftWord:"seat khali",
- joinApprovalNote:"Is table par pehle request jayegi. Host approve kare to seat pakki hogi — tab tak pending samjho.",
- joinPendingTitle:"Request bhej di",
- joinPendingNote:"Request bhej di, host approve kare to seat pakki. Apna code ye hai — isi se status check karte raho.",
- claimSeat:"Seat claim karo", claimDone:"Seat tumhari pakki ho gayi.",
- offerExpired:"Offer ka waqt guzar gaya — seat kisi aur ko chali gayi hogi. Code se status dekho.",
- pendingRequests:"Pending requests", approveBtn:"Approve karo", rejectBtn:"Reject karo",
- allJoiners:"Saaray join karne walay", revokeInvite:"Invite code badlo (purana code band)",
- revokeDone:"Naya table code ban gaya. Purana invite code ab kaam nahi karega.",
- revokeConfirm:"Invite code badal dun? Purana table code/link band ho jayega, doston ko naya bhejna hoga.",
- loginBtn:"Login", registerBtn:"Account banao", profileTitle:"Mera account",
- accountOptionalNote:"Account optional hai, baghair account code se sab chalta hai. Email verification abhi pending hai — email service lagne par hoga, is liye verified badge nahi hai.",
- emailLabel:"Email", passwordLabel:"Password", displayNameLabel:"Naam (jo dikhega)",
- cityLabel:"Shehar", dobLabel:"Paidaish ki tareekh",
- dobNote:"Umar tumhari batayi hui hai, ID verification abhi nahi hai. 18+ lazmi hai.",
- introLabel:"Apne baaray mein (chaaho to)", notifPrefLabel:"Notifications inbox mein aayein",
- notifEmailNote:"Email notification abhi nahi hai, sirf yahan inbox mein aayegi (bell wala button).",
- notifTitle:"Notifications", notifEmpty:"Abhi koi notification nahi hai.",
- notifPrefGuest:"Is device par notification badge dikhao",
- markRead:"Parha hua mark karo", openTable:"Table kholo",
- logoutBtn:"Logout", deleteAccount:"Account delete karo",
- deleteNote:"Account delete karne ke liye password likho. Ye wapas nahi hoga.",
- deleteConfirm:"Pakka? Account delete ho jayega, wapas nahi aayega.",
- saveBtn:"Save karo", savedDone:"Save ho gaya.",
- emailPendingBadge:"Email verification pending", myTablesTitle:"Meri tables (account)",
- bookingHistory:"Booking history", noBookings:"Abhi koi booking nahi hai.",
- errBadTime:"Khatam waqt shuru waqt se baad rakho.",
- errGuidelines:"Community usool wala khana tick karo.",
- errProhibited:"Title/tafseel mein mana ki gayi baat hai. Badal kar dobara likho.",
- errSuspended:"Ye account band hai. Madad walay hisse se report karo.",
- errEmailTaken:"Is email par account pehle se hai. Login karo.",
- errUnder18:"Account ke liye 18+ hona lazmi hai. Baghair account code se table join kar sakte ho agar 18+ ho.",
- errWeakPassword:"Password kamzor hai — lamba password rakho (kam az kam 8 harf).",
- errBadCredentials:"Email ya password ghalat hai.",
- errTitleLong:"Title bohat lamba hai.",
- createdTitle:"Table ban gayi!", tableDetails:"Table ki tafseel",
- footerLine:"Jauharabad · Khushab · Apni Table Dhundo. Apne Logon Se Milo.",
- footerNote:"Free hai. Hotel partner nahi hain (ijazat pending), sirf milne ki jaghein hain. Bill har koi apna. Login lazmi nahi.",
- safe1:"Ye dating app nahi hai. Maqsad dost, study aur karobar hai.",
- safe2:"Sirf 18 saal se baray log.",
- safe3:"Sirf public jagah — hotel, dhaba, bazaar. Ghar ka address kabhi nahi.",
- safe4:"Table group ki hoti hai, akela scene nahi.",
- safe5:"Bill har koi apna dega.",
- safe6:"Larkiyon ke liye women-only table ka option hai. Family hall / public jagah chuno.",
- safe7:"Apna code kisi ajnabi ko mat do. Number kisi ko nahi dikhta, manga hi nahi jata.",
- safe8:"Ghalat table par Report dabao — report code milega, us se status dekh sakte ho.",
- womenBadge:"Sirf larkiyan", privateBadge:"Sirf code walon ko",
- drink_chai:"Chai", drink_coffee:"Coffee", drink_both:"Chai / Coffee",
- calendar:"Calendar mein lagao", howTitle:"Kaise kaam karta hai? Sirf 3 steps",
- step2:" Join dabao, sirf naam likho — number nahi, login lazmi nahi. Apna alag seat code milega. Kuch tables par host ki ijazat pehle chahiye hogi.",
- mineHint:"Jo table banayi ya join ki, us ka waqt, status aur code yahan hai. Code isi phone mein yaad rehte hain — screenshot bhi le lo.",
-});
-Object.assign(I18N.en,{
- navHome:"Home", navExplore:"Explore", navHelp:"Help",
- heroTitle:"Find Your Table. Meet Your Community.",
- heroSub:"Join a table in Jauharabad and Khushab for chai, study, business or friendship — or create your own. No login required, just a code. An account is optional.",
- trust1:"✓ No login required", heroCityLabel:"Choose city:",
- exploreTables:"Explore Tables", howItWorks:"How It Works",
- lookupLabel:"Have a code? Enter it here", featuredTitle:"Featured tables",
- categoriesTitle:"What do you want to meet for?", nearbyVenues:"Nearby hotels / venues",
- venueStatusNote:"These venues are not partners — permission is pending. They are only well-known meeting places, not a hotel booking.",
- allVenues:"See all venues", createTitle:"Create your table",
- createHint:"Where, when, your name — you get a table code instantly to send on WhatsApp. No login required.",
- titleLabel:"Table title (optional)", titlePh:"Evening chai, cricket chat",
- categoryLabel:"Category", descLabel:"Description (optional)", descPh:"What is this meetup about, who can come…",
- placeHotel:"Choose hotel", placeArea:"Choose area", placeCustom:"Write your place",
- hotelLabel:"Hotel (not a partner — permission pending)",
- startLabel:"Start time", endLabel:"End time",
- approvalLabel:"How joining works",
- approvalInstant:"Instant confirm (default) — joiners get a seat right away",
- approvalApproval:"My approval first — requests stay pending until I approve",
- capacityLabel:"Total seats (3–8)", accessLabel:"Accessibility (optional)", accessPh:"No stairs / ground floor",
- venueInstrLabel:"Venue instructions (optional)", venueInstrPh:"In the family hall, table near the counter",
- guidelinesCheck:"I accept the community guidelines: public place, group table, own bill, no harassment, this is not dating.",
- whyTitle:"Why ChaiTable?",
- why1T:"No login required", why1:"Everything works with a code. An account is only if you want history and notifications.",
- why2T:"People from your city", why2:"Real places in Jauharabad and Khushab, real times, small groups.",
- why3T:"Clear bill, from day one", why3:"Everyone pays their own. No burden on host or guest.",
- why4T:"Public and group", why4:"Public places only, group tables, women-only option. Not a dating app.",
- safetyMore:"Full safety and help", faqTitle:"Common questions", safetyTitle:"Safety rules",
- exploreTitle:"Explore tables", fCity:"City", fSearch:"Search area / venue / title",
- fSearchPh:"Main Bazaar, KBR, study…", fDate:"Day", fTime:"Time", fAll:"All",
- tMorning:"Morning", tAfternoon:"Afternoon", tEvening:"Evening", tNight:"Night",
- fSort:"Sort", sortUpcoming:"Soonest first", sortRecent:"Newest first", sortSeats:"Most seats open",
- fSeatsOnly:"Only tables with seats open", fClear:"Clear filters",
- noFilterResults:"No table matches these filters. Change the filters, or create your own table.",
- venuesTitle:"Hotel / venue directory", hotelsTitle:"Hotel / venue directory",
- hotelsHint:"Well-known hotels in Jauharabad and Khushab — pick one and create your chai table there.",
- hotelNote:"These hotels are only well-known meeting places, not ChaiTable partners — permission is pending. A table is not a hotel booking — order your own chai there and pay your own bill. If there is no space, go to a nearby hotel.",
- partnerBadge:"Partner (permission given)", notPartnerBadge:"Not a partner — permission pending",
- hoursLabel:"Hours", hoursUnknown:"Hours not confirmed", hoursLate:"Open late (confirm when you go)",
- facilitiesLabel:"Facilities / accessibility", facilitiesUnknown:"Not known — confirm when you go",
- venueReport:"Report this venue",
- venuePartnerTitle:"Own a hotel? Become a partner",
- venuePartnerHint:"A venue is only labelled “Partner” after permission is given. Not before.",
- vrName:"Hotel / venue name", vrContact:"Contact name", vrPhone:"Phone / WhatsApp",
- vrPhoneNote:"This number is only shown to the admin, never public.",
- vrMessage:"Message (optional)", vrSubmit:"Send request",
- vrDone:"Thank you! Request received. “Partner” will only be shown once permission is confirmed.",
- mapTitle:"Tables and hotels on the map", myLoc:"Use my location",
- helpTitle:"Help and safety", emergencyTitle:"If you feel unsafe",
- em1:"Leave at once and go to a busy public place. In danger, call police on 15.",
- em2:"Tell family or a friend beforehand where, when and which table you are going to.",
- em3:"Give the host only your seat code — never your number, home address or money.",
- em4:"If someone harasses you, leave the table, then report and block here.",
- reportTitle:"Report", reportTarget:"What are you reporting?",
- rtTable:"Table", rtHost:"Host / person", rtVenue:"Hotel / venue",
- reportCategory:"Reason type", reportTableCode:"Table code (if any)",
- reportVenueName:"Hotel / venue name (if any)", reportReason:"Write the details",
- reportCodeNote:"Your report code is below — keep it to check the status:",
- reportStatusLabel:"Check report status — enter your report code",
- reportStatusIs:"Report status", blockedTitle:"Blocked hosts",
- blockedHint:"With an account, blocks are saved on the server. Without an account, a block stays only on this device.",
- blockedEmpty:"No host is blocked.", unblock:"Unblock",
- blockBtn:"Block host", blockDeviceDone:"Host blocked on this device — their tables will no longer show.",
- blockServerDone:"Host blocked — their tables will no longer show.",
- guidelinesTitle:"Community guidelines",
- guidelinesBody:["Public place, group table, everyone pays their own bill.","18+ only. This is not a dating app — friendship, study, business, games.","Harassment, asking for numbers/addresses, or fake venues are not allowed — the table can be removed and the account closed.","The host's decision on seats is final, but report any bad behaviour.","Hotels are not partners until permission is given — pay your own bill there."],
- feedbackTitle:"Give feedback",
- "cat_chai-coffee":"Chai / Coffee", "cat_study":"Study", "cat_business":"Business",
- "cat_professional":"Professional", "cat_board-games":"Board games", "cat_cricket":"Cricket",
- "cat_book":"Book / reading", "cat_friendship":"Friendship", "cat_other":"Other",
- "catAll":"All categories",
- "rep_harassment":"Harassment", "rep_spam":"Spam", "rep_fake-listing":"Fake table",
- "rep_misleading-venue":"Misleading venue", "rep_inappropriate":"Inappropriate",
- "rep_safety":"Safety danger", "rep_other":"Other reason",
- st_pending:"Request pending — waiting for host approval", st_joined:"Seat booked",
- st_confirmed:"Seat confirmed", st_waitlist:"You are on the waitlist",
- st_offered:"A seat was offered to you — claim it or it goes to someone else",
- st_rejected:"The host did not accept your request", st_cancelled:"Cancelled",
- st_expired:"Expired", st_open:"Booking open",
- st_full:"Full", st_ended:"Table ended", st_hidden:"Table hidden",
- guestHost:"Guest host", accountHost:"Account host — email verification pending",
- approvalBadge:"Host approval first", instantBadge:"Instant confirm",
- capacityWord:"total seats", seatsLeftWord:"seats open",
- joinApprovalNote:"This table takes a request first. Your seat is only fixed when the host approves — until then it is pending.",
- joinPendingTitle:"Request sent",
- joinPendingNote:"Request sent. Your seat is fixed only when the host approves. Your code is below — use it to check status.",
- claimSeat:"Claim this seat", claimDone:"Your seat is now confirmed.",
- offerExpired:"The offer has expired — the seat may have gone to someone else. Check status with your code.",
- pendingRequests:"Pending requests", approveBtn:"Approve", rejectBtn:"Reject",
- allJoiners:"Everyone who joined", revokeInvite:"Change invite code (old code stops working)",
- revokeDone:"New table code created. The old invite code no longer works.",
- revokeConfirm:"Change the invite code? The old table code/link will stop working and friends will need the new one.",
- loginBtn:"Login", registerBtn:"Create account", profileTitle:"My account",
- accountOptionalNote:"An account is optional; everything works with a code without one. Email verification is still pending — it will happen when an email service is connected, so there is no verified badge.",
- emailLabel:"Email", passwordLabel:"Password", displayNameLabel:"Name (shown to others)",
- cityLabel:"City", dobLabel:"Date of birth",
- dobNote:"Your age is self-declared; there is no ID verification yet. 18+ is required.",
- introLabel:"About you (optional)", notifPrefLabel:"Notifications arrive in my inbox",
- notifEmailNote:"There is no email notification yet; notifications only arrive in the inbox here (bell button).",
- notifTitle:"Notifications", notifEmpty:"No notifications yet.",
- notifPrefGuest:"Show the notification badge on this device",
- markRead:"Mark as read", openTable:"Open table",
- logoutBtn:"Logout", deleteAccount:"Delete account",
- deleteNote:"Enter your password to delete the account. This cannot be undone.",
- deleteConfirm:"Are you sure? The account will be deleted and cannot be restored.",
- saveBtn:"Save", savedDone:"Saved.",
- emailPendingBadge:"Email verification pending", myTablesTitle:"My tables (account)",
- bookingHistory:"Booking history", noBookings:"No bookings yet.",
- errBadTime:"End time must be after start time.",
- errGuidelines:"Tick the community guidelines box.",
- errProhibited:"The title/description contains prohibited content. Please change it.",
- errSuspended:"This account is suspended. Use the Help section to report.",
- errEmailTaken:"An account with this email already exists. Please log in.",
- errUnder18:"You must be 18+ for an account.",
- errWeakPassword:"Password is too weak — use a longer password (at least 8 characters).",
- errBadCredentials:"Email or password is wrong.",
- errTitleLong:"Title is too long.",
- createdTitle:"Table created!", tableDetails:"Table details",
- footerLine:"Jauharabad · Khushab · Find Your Table. Meet Your Community.",
- footerNote:"Free. Hotels are not partners (permission pending), only meeting places. Everyone pays their own bill. No login required.",
- safe1:"This is not a dating app. It is for friends, study and business.",
- safe2:"Adults 18+ only.",
- safe3:"Public places only — hotel, dhaba, bazaar. Never a home address.",
- safe4:"Tables are group tables, never one-to-one.",
- safe5:"Everyone pays their own bill.",
- safe6:"Women-only table option available. Choose a family hall / public place.",
- safe7:"Never share your code with strangers. Phone numbers are never shown or asked.",
- safe8:"Report a bad table — you will get a report code to check its status.",
- womenBadge:"Women only", privateBadge:"Code only",
- drink_chai:"Chai", drink_coffee:"Coffee", drink_both:"Chai / Coffee",
- calendar:"Add to calendar", howTitle:"How it works — just 3 steps",
- step2:" Tap Join, write only your name — no number, no login required. You get your own seat code. Some tables need host approval first.",
- mineHint:"Tables you created or joined, with time, status and code. Codes are remembered on this phone — take a screenshot too.",
-});
-Object.assign(I18N.ur,{
- navHome:"ہوم", navExplore:"تلاش کرو", navHelp:"مدد",
- heroTitle:"اپنی میز تلاش کرو۔ اپنے لوگوں سے ملو۔",
- heroSub:"جوہرآباد اور خوشاب میں چائے، پڑھائی، کاروبار یا دوستی کے لیے میز جوائن کرو — یا اپنی بناؤ۔ لاگ ان لازمی نہیں، صرف کوڈ۔ اکاؤنٹ اختیاری ہے۔",
- trust1:"✓ لاگ ان لازمی نہیں", heroCityLabel:"شہر چنو:",
- exploreTables:"میزیں دیکھو", howItWorks:"کیسے کام کرتا ہے",
- lookupLabel:"کوڈ ہے؟ یہاں لکھو", featuredTitle:"خاص میزیں",
- categoriesTitle:"کس لیے ملنا ہے؟", nearbyVenues:"قریبی ہوٹل / جگہیں",
- venueStatusNote:"یہ جگہیں شراکت دار نہیں ہیں — اجازت زیر التوا ہے۔ صرف ملنے کی مشہور جگہیں ہیں، ہوٹل بکنگ نہیں۔",
- allVenues:"ساری جگہیں دیکھو", createTitle:"اپنی میز بناؤ",
- createHint:"کہاں، کب، تمہارا نام — میز کا کوڈ فوراً ملے گا، دوستوں کو واٹس ایپ پر بھیج دو۔ لاگ ان لازمی نہیں۔",
- titleLabel:"میز کا عنوان (چاہو تو)", titlePh:"شام کی چائے، کرکٹ گپ شپ",
- categoryLabel:"قسم", descLabel:"تفصیل (چاہو تو)", descPh:"کس بات پر ملنا ہے، کون آ سکتا ہے…",
- placeHotel:"ہوٹل چنو", placeArea:"علاقہ چنو", placeCustom:"اپنی جگہ لکھو",
- hotelLabel:"ہوٹل (شراکت دار نہیں — اجازت زیر التوا)",
- startLabel:"شروع وقت", endLabel:"ختم وقت",
- approvalLabel:"جوائن کا طریقہ",
- approvalInstant:"فوراً تصدیق (طے شدہ) — جوائن کرنے والے کو سیٹ فوراً مل جائے",
- approvalApproval:"پہلے میری اجازت — درخواست زیر التوا آئے گی، میں منظور کروں تو سیٹ پکی",
- capacityLabel:"کل سیٹ (3–8)", accessLabel:"رسائی (چاہو تو)", accessPh:"سیڑھی نہیں ہے / گراؤنڈ فلور",
- venueInstrLabel:"جگہ کی ہدایت (چاہو تو)", venueInstrPh:"فیملی ہال میں، کاؤنٹر کے پاس والی میز",
- guidelinesCheck:"میں کمیونٹی اصول مانتا/مانتی ہوں: عوامی جگہ، گروپ میز، بل اپنا، کسی کو تنگ نہیں کرنا، یہ ڈیٹنگ نہیں ہے۔",
- whyTitle:"چائے ٹیبل کیوں؟",
- why1T:"لاگ ان لازمی نہیں", why1:"کوڈ سے سب چلتا ہے۔ اکاؤنٹ صرف چاہو تو — تاریخ اور اطلاعات کے لیے۔",
- why2T:"اپنے شہر کے لوگ", why2:"جوہرآباد اور خوشاب کی اصل جگہیں، اصل وقت، چھوٹا گروپ۔",
- why3T:"بل صاف، پہلے دن سے", why3:"ہر کوئی اپنا بل۔ نہ میزبان پر بوجھ، نہ مہمان پر۔",
- why4T:"عوامی اور گروپ", why4:"صرف عوامی جگہ، گروپ میز، صرف لڑکیوں کا اختیار۔ ڈیٹنگ ایپ نہیں ہے۔",
- safetyMore:"پوری حفاظت اور مدد", faqTitle:"عام سوال", safetyTitle:"حفاظت کے اصول",
- exploreTitle:"میزیں تلاش کرو", fCity:"شہر", fSearch:"علاقہ / جگہ / عنوان تلاش کرو",
- fSearchPh:"مین بازار، کے بی آر، پڑھائی…", fDate:"دن", fTime:"وقت", fAll:"سب",
- tMorning:"صبح", tAfternoon:"دوپہر", tEvening:"شام", tNight:"رات",
- fSort:"ترتیب", sortUpcoming:"پہلے آنے والی", sortRecent:"سب سے نئی", sortSeats:"زیادہ سیٹ خالی",
- fSeatsOnly:"صرف سیٹ خالی والی", fClear:"فلٹر صاف کرو",
- noFilterResults:"اس فلٹر پر کوئی میز نہیں ملی۔ فلٹر بدل کر دیکھو، یا اپنی میز بناؤ۔",
- venuesTitle:"ہوٹل / جگہوں کی فہرست", hotelsTitle:"ہوٹل / جگہوں کی فہرست",
- hotelsHint:"جوہرآباد اور خوشاب کے مشہور ہوٹل — جو پسند آئے، وہاں اپنی چائے کی میز بناؤ۔",
- hotelNote:"یہ ہوٹل صرف ملنے کی مشہور جگہیں ہیں، چائے ٹیبل کے شراکت دار نہیں ہیں — اجازت زیر التوا ہے۔ میز ہوٹل کی بکنگ نہیں ہے — وہاں جا کر اپنی چائے کا بل خود دینا ہے، جگہ نہ ملے تو قریبی ہوٹل چلے جاؤ۔",
- partnerBadge:"شراکت دار (اجازت مل گئی)", notPartnerBadge:"شراکت دار نہیں — اجازت زیر التوا",
- hoursLabel:"اوقات", hoursUnknown:"اوقات کی تصدیق نہیں", hoursLate:"رات دیر تک کھلا (جا کر تصدیق کرو)",
- facilitiesLabel:"سہولت / رسائی", facilitiesUnknown:"معلوم نہیں — جا کر تصدیق کرو",
- venueReport:"اس جگہ کی رپورٹ",
- venuePartnerTitle:"ہوٹل مالک ہیں؟ شراکت دار بنیں",
- venuePartnerHint:"اجازت ملنے پر ہی جگہ ”شراکت دار“ لکھی جائے گی۔ اس سے پہلے نہیں۔",
- vrName:"ہوٹل / جگہ کا نام", vrContact:"رابطہ نام", vrPhone:"فون / واٹس ایپ",
- vrPhoneNote:"یہ نمبر صرف منتظم کو دکھے گا، عوامی نہیں ہوگا۔",
- vrMessage:"پیغام (چاہو تو)", vrSubmit:"درخواست بھیجو",
- vrDone:"شکریہ! درخواست مل گئی۔ اجازت پکی ہونے پر ہی شراکت دار لکھا جائے گا۔",
- mapTitle:"نقشے پر میزیں اور ہوٹل", myLoc:"میری لوکیشن لگاؤ",
- helpTitle:"مدد اور حفاظت", emergencyTitle:"خطرہ محسوس ہو تو",
- em1:"فوراً وہاں سے نکلو، بھیڑ والی عوامی جگہ جاؤ۔ خطرہ ہو تو پولیس 15 پر کال کرو۔",
- em2:"گھر والوں یا دوست کو پہلے بتاؤ کہاں، کب، کس میز پر جا رہے ہو۔",
- em3:"میزبان کو صرف اپنا سیٹ کوڈ دو — نمبر، گھر کا پتہ، پیسے کبھی مت دو۔",
- em4:"کوئی تنگ کرے تو میز چھوڑ دو، پھر یہاں رپورٹ اور بلاک کرو۔",
- reportTitle:"رپورٹ کرو", reportTarget:"کس کی رپورٹ ہے؟",
- rtTable:"میز", rtHost:"میزبان / بندہ", rtVenue:"ہوٹل / جگہ",
- reportCategory:"وجہ کی قسم", reportTableCode:"میز کا کوڈ (اگر ہے)",
- reportVenueName:"ہوٹل / جگہ کا نام (اگر ہے)", reportReason:"تفصیل لکھو",
- reportCodeNote:"رپورٹ کوڈ یہ ہے — حالت دیکھنے کے لیے یہ کوڈ رکھو:",
- reportStatusLabel:"رپورٹ کی حالت دیکھو — رپورٹ کوڈ لکھو",
- reportStatusIs:"رپورٹ کی حالت", blockedTitle:"بلاک کیے ہوئے میزبان",
- blockedHint:"اکاؤنٹ ہو تو بلاک سرور پر محفوظ ہوتا ہے۔ بغیر اکاؤنٹ بلاک صرف اس آلے پر رہتا ہے۔",
- blockedEmpty:"کوئی میزبان بلاک نہیں ہے۔", unblock:"بلاک ہٹاؤ",
- blockBtn:"میزبان بلاک کرو", blockDeviceDone:"میزبان اس آلے پر بلاک ہو گیا — اس کی میزیں اب نہیں دکھیں گی۔",
- blockServerDone:"میزبان بلاک ہو گیا — اس کی میزیں اب نہیں دکھیں گی۔",
- guidelinesTitle:"کمیونٹی اصول",
- guidelinesBody:["عوامی جگہ، گروپ میز، بل ہر کوئی اپنا۔","صرف 18 سال سے بڑے۔ یہ ڈیٹنگ ایپ نہیں ہے — دوستی، پڑھائی، کاروبار، کھیل۔","کسی کو تنگ کرنا، نمبر/پتہ مانگنا، یا جھوٹی جگہ لکھنا منع ہے — میز ہٹ سکتی ہے، اکاؤنٹ بند ہو سکتا ہے۔","میزبان کا فیصلہ سیٹ کے لیے آخری ہے، لیکن بدتمیزی پر رپورٹ کرو۔","ہوٹل شراکت دار نہیں ہیں جب تک اجازت نہ ملے — وہاں اپنا بل خود دو۔"],
- feedbackTitle:"رائے دو",
- "cat_chai-coffee":"چائے / کافی", "cat_study":"پڑھائی", "cat_business":"کاروبار",
- "cat_professional":"پیشہ ورانہ", "cat_board-games":"بورڈ گیمز", "cat_cricket":"کرکٹ",
- "cat_book":"کتاب / پڑھنا", "cat_friendship":"دوستی", "cat_other":"اور کچھ",
- "catAll":"سب قسمیں",
- "rep_harassment":"تنگ کرنا", "rep_spam":"اسپام", "rep_fake-listing":"جھوٹی میز",
- "rep_misleading-venue":"جگہ غلط بتائی", "rep_inappropriate":"نامناسب بات",
- "rep_safety":"حفاظت کا خطرہ", "rep_other":"اور وجہ",
- st_pending:"درخواست زیر التوا — میزبان کی اجازت باقی", st_joined:"سیٹ مل گئی",
- st_confirmed:"سیٹ کی تصدیق ہو گئی", st_waitlist:"انتظار میں ہو",
- st_offered:"سیٹ کی پیشکش ہوئی ہے — دعویٰ کرو ورنہ کسی اور کو مل جائے گی",
- st_rejected:"میزبان نے درخواست قبول نہیں کی", st_cancelled:"منسوخ ہو گئی",
- st_expired:"وقت گزر گیا", st_open:"بکنگ کھلی ہے",
- st_full:"سیٹ بھر گئی", st_ended:"میز ختم", st_hidden:"میز چھپا دی گئی",
- guestHost:"مہمان میزبان", accountHost:"اکاؤنٹ میزبان — ای میل تصدیق زیر التوا",
- approvalBadge:"میزبان کی اجازت پہلے", instantBadge:"فوراً تصدیق",
- capacityWord:"کل سیٹ", seatsLeftWord:"سیٹ خالی",
- joinApprovalNote:"اس میز پر پہلے درخواست جائے گی۔ میزبان منظور کرے تو سیٹ پکی ہوگی — تب تک زیر التوا سمجھو۔",
- joinPendingTitle:"درخواست بھیج دی",
- joinPendingNote:"درخواست بھیج دی، میزبان منظور کرے تو سیٹ پکی۔ اپنا کوڈ یہ ہے — اسی سے حالت دیکھتے رہو۔",
- claimSeat:"سیٹ کا دعویٰ کرو", claimDone:"سیٹ تمہاری پکی ہو گئی۔",
- offerExpired:"پیشکش کا وقت گزر گیا — سیٹ کسی اور کو چلی گئی ہوگی۔ کوڈ سے حالت دیکھو۔",
- pendingRequests:"زیر التوا درخواستیں", approveBtn:"منظور کرو", rejectBtn:"رد کرو",
- allJoiners:"سارے جوائن کرنے والے", revokeInvite:"دعوت کوڈ بدلو (پرانا کوڈ بند)",
- revokeDone:"نیا میز کوڈ بن گیا۔ پرانا دعوت کوڈ اب کام نہیں کرے گا۔",
- revokeConfirm:"دعوت کوڈ بدل دوں؟ پرانا میز کوڈ/لنک بند ہو جائے گا، دوستوں کو نیا بھیجنا ہوگا۔",
- loginBtn:"لاگ ان", registerBtn:"اکاؤنٹ بناؤ", profileTitle:"میرا اکاؤنٹ",
- accountOptionalNote:"اکاؤنٹ اختیاری ہے، بغیر اکاؤنٹ کوڈ سے سب چلتا ہے۔ ای میل تصدیق ابھی زیر التوا ہے — ای میل سروس لگنے پر ہوگا، اس لیے تصدیق شدہ نشان نہیں ہے۔",
- emailLabel:"ای میل", passwordLabel:"پاس ورڈ", displayNameLabel:"نام (جو دکھے گا)",
- cityLabel:"شہر", dobLabel:"پیدائش کی تاریخ",
- dobNote:"عمر تمہاری بتائی ہوئی ہے، شناختی تصدیق ابھی نہیں ہے۔ 18 سال سے بڑا ہونا لازمی ہے۔",
- introLabel:"اپنے بارے میں (چاہو تو)", notifPrefLabel:"اطلاعات ان باکس میں آئیں",
- notifEmailNote:"ای میل اطلاع ابھی نہیں ہے، صرف یہاں ان باکس میں آئے گی (گھنٹی والا بٹن)۔",
- notifTitle:"اطلاعات", notifEmpty:"ابھی کوئی اطلاع نہیں ہے۔",
- notifPrefGuest:"اس آلے پر اطلاع کا نشان دکھاؤ",
- markRead:"پڑھا ہوا نشان لگاؤ", openTable:"میز کھولو",
- logoutBtn:"لاگ آؤٹ", deleteAccount:"اکاؤنٹ حذف کرو",
- deleteNote:"اکاؤنٹ حذف کرنے کے لیے پاس ورڈ لکھو۔ یہ واپس نہیں ہوگا۔",
- deleteConfirm:"پکا؟ اکاؤنٹ حذف ہو جائے گا، واپس نہیں آئے گا۔",
- saveBtn:"محفوظ کرو", savedDone:"محفوظ ہو گیا۔",
- emailPendingBadge:"ای میل تصدیق زیر التوا", myTablesTitle:"میری میزیں (اکاؤنٹ)",
- bookingHistory:"بکنگ کی تاریخ", noBookings:"ابھی کوئی بکنگ نہیں ہے۔",
- errBadTime:"ختم وقت شروع وقت سے بعد رکھو۔",
- errGuidelines:"کمیونٹی اصول والا خانہ ٹک کرو۔",
- errProhibited:"عنوان/تفصیل میں منع کی گئی بات ہے۔ بدل کر دوبارہ لکھو۔",
- errSuspended:"یہ اکاؤنٹ بند ہے۔ مدد والے حصے سے رپورٹ کرو۔",
- errEmailTaken:"اس ای میل پر اکاؤنٹ پہلے سے ہے۔ لاگ ان کرو۔",
- errUnder18:"اکاؤنٹ کے لیے 18 سال سے بڑا ہونا لازمی ہے۔",
- errWeakPassword:"پاس ورڈ کمزور ہے — لمبا پاس ورڈ رکھو (کم از کم 8 حرف)۔",
- errBadCredentials:"ای میل یا پاس ورڈ غلط ہے۔",
- errTitleLong:"عنوان بہت لمبا ہے۔",
- createdTitle:"میز بن گئی!", tableDetails:"میز کی تفصیل",
- footerLine:"جوہرآباد · خوشاب · اپنی میز تلاش کرو۔ اپنے لوگوں سے ملو۔",
- footerNote:"مفت ہے۔ ہوٹل شراکت دار نہیں ہیں (اجازت زیر التوا)، صرف ملنے کی جگہیں ہیں۔ بل ہر کوئی اپنا۔ لاگ ان لازمی نہیں۔",
- safe1:"یہ ڈیٹنگ ایپ نہیں ہے۔ مقصد دوست، پڑھائی اور کاروبار ہے۔",
- safe2:"صرف 18 سال سے بڑے لوگ۔",
- safe3:"صرف عوامی جگہ — ہوٹل، ڈھابہ، بازار۔ گھر کا پتہ کبھی نہیں۔",
- safe4:"میز گروپ کی ہوتی ہے، اکیلا سین نہیں۔",
- safe5:"بل ہر کوئی اپنا دے گا۔",
- safe6:"لڑکیوں کے لیے صرف لڑکیوں والی میز کا اختیار ہے۔ فیملی ہال / عوامی جگہ چنو۔",
- safe7:"اپنا کوڈ کسی اجنبی کو مت دو۔ نمبر کسی کو نہیں دکھتا، مانگا ہی نہیں جاتا۔",
- safe8:"غلط میز پر رپورٹ دباؤ — رپورٹ کوڈ ملے گا، اس سے حالت دیکھ سکتے ہو۔",
- womenBadge:"صرف لڑکیاں", privateBadge:"صرف کوڈ والوں کو",
- drink_chai:"چائے", drink_coffee:"کافی", drink_both:"چائے / کافی",
- calendar:"کیلنڈر میں لگاؤ", howTitle:"کیسے کام کرتا ہے؟ صرف تین قدم",
- step2:" جوائن دباؤ، صرف نام لکھو — نمبر نہیں، لاگ ان لازمی نہیں۔ اپنا الگ سیٹ کوڈ ملے گا۔ کچھ میزوں پر میزبان کی اجازت پہلے چاہیے ہوگی۔",
- mineHint:"جو میز بنائی یا جوائن کی، اس کا وقت، حالت اور کوڈ یہاں ہے۔ کوڈ اسی فون میں یاد رہتے ہیں — اسکرین شاٹ بھی لے لو۔",
-});
-/* FAQ barhao: account / pending / waitlist sawal */
-I18N.roman.faq.push(
- ["Account lazmi hai?","Nahi. Login lazmi nahi — code se table banao, join karo, sab chalta hai. Account sirf chaho to hai, history aur notifications ke liye. Email verification abhi pending hai, is liye verified badge nahi hai."],
- ["Pending request kya hai?","Kuch tables par host pehle ijazat deta hai. Join karne par request pending jati hai, host approve kare to seat pakki. Apne seat code se status check karte raho."],
- ["Waitlist aur seat offer?","Seat bhar jaye to waitlist mein naam aata hai. Seat khali ho to offer milti hai — “Meri tables” ya apne code se claim karo, warna seat kisi aur ko chali jayegi."],
- ["Hotel partner hai?","Nahi, jab tak ijazat na mile hotel partner nahi likha jata. Directory mein saaf likha hai: Partner nahi — ijazat pending."]);
-I18N.en.faq.push(
- ["Is an account required?","No. No login is required — create and join tables with a code. An account is optional, for history and notifications. Email verification is still pending, so there is no verified badge."],
- ["What is a pending request?","On some tables the host approves first. Your request stays pending until the host approves; only then is the seat fixed. Check status with your seat code."],
- ["Waitlist and seat offers?","When a table is full you join the waitlist. If a seat opens you get an offer — claim it from “My tables” or with your code, or it goes to someone else."],
- ["Are hotels partners?","No. Until permission is given, a hotel is never labelled a partner. The directory clearly says: Not a partner — permission pending."]);
-I18N.ur.faq.push(
- ["اکاؤنٹ لازمی ہے؟","نہیں۔ لاگ ان لازمی نہیں — کوڈ سے میز بناؤ، جوائن کرو، سب چلتا ہے۔ اکاؤنٹ صرف چاہو تو ہے۔ ای میل تصدیق ابھی زیر التوا ہے، اس لیے تصدیق شدہ نشان نہیں ہے۔"],
- ["زیر التوا درخواست کیا ہے؟","کچھ میزوں پر میزبان پہلے اجازت دیتا ہے۔ درخواست زیر التوا جاتی ہے، میزبان منظور کرے تو سیٹ پکی۔ اپنے سیٹ کوڈ سے حالت دیکھتے رہو۔"],
- ["انتظار اور سیٹ کی پیشکش؟","سیٹ بھر جائے تو انتظار میں نام آتا ہے۔ سیٹ خالی ہو تو پیشکش ملتی ہے — ”میری میزیں“ یا اپنے کوڈ سے دعویٰ کرو، ورنہ سیٹ کسی اور کو چلی جائے گی۔"],
- ["ہوٹل شراکت دار ہے؟","نہیں، جب تک اجازت نہ ملے ہوٹل شراکت دار نہیں لکھا جاتا۔ فہرست میں صاف لکھا ہے: شراکت دار نہیں — اجازت زیر التوا۔"]);
 const CATEGORIES = ["chai-coffee","study","business","professional","board-games","cricket","book","friendship","other"];
 const REPORT_CATS = ["harassment","spam","fake-listing","misleading-venue","inappropriate","safety","other"];
 const CAT_ICON = {
@@ -813,11 +51,12 @@ let cityFilter = "all", womenFilter = false, hotelCity = "all", placeTab = "hote
 let heroCity = "all", partnerVenues = [], notifications = [], unreadCount = 0;
 let accountUser = null; try { accountUser = JSON.parse(localStorage.getItem("ct_user") || "null"); } catch {}
 let serverBlocked = [], adminData = null, adminTab = "tables", currentTab = "home";
-const authToken = () => localStorage.getItem("ct_token") || "";
-/* Token localStorage mein hai (optional account). XSS risk kam karne ke liye
-   har user/server string esc() se guzarti hai; token kabhi DOM mein nahi likha jata. */
 let myPos = null, map = null, mapMarkers = [], adminKeyMem = "", rating = 0;
 let createClientId = null;
+/* Phase 4: site settings (maintenance/categories/capacity) — default purana
+   behaviour hai; /api/settings na mile to site isi default par chalti hai. */
+let siteSettings = {maintenance: {on: false, text: ""}, categories: null, maxCapacity: 8};
+let adminSettings = null, tablePhoto = null, tablePhotoUploading = false;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.roman[k] || k;
@@ -826,26 +65,6 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 function toast(msg) {
   const el = $("#toast"); el.textContent = msg; el.hidden = false;
   clearTimeout(toast._t); toast._t = setTimeout(() => el.hidden = true, 3400);
-}
-async function api(path, opts = {}) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 15000);
-  try {
-    const res = await fetch(API + path, {
-      method: opts.method || "GET",
-      headers: {"Content-Type": "application/json",
-        ...(authToken() && !opts.noAuth ? {Authorization: "Bearer " + authToken()} : {}),
-        ...(opts.headers || {})},
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
-      signal: ctrl.signal,
-    });
-    const data = await res.json().catch(() => ({}));
-    return {status: res.status, data};
-  } finally { clearTimeout(timer); }
-}
-function event(type) {
-  try { fetch(API + "/api/event", {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({type}), keepalive: true}).catch(() => {}); } catch {}
 }
 function errMsg(status, code) {
   if (!navigator.onLine) return t("errOffline");
@@ -937,6 +156,122 @@ function addMine(entry) {
   list.unshift(entry); saveMine(list);
 }
 
+
+/* ---------- Phase 4: settings + photo helpers ---------- */
+function enabledCategories() {
+  if (!Array.isArray(siteSettings.categories)) return CATEGORIES.slice();
+  const off = new Set(siteSettings.categories.filter(c => c && c.enabled === false).map(c => c.id));
+  const list = CATEGORIES.filter(c => !off.has(c));
+  return list.length ? list : CATEGORIES.slice();
+}
+function updateCapacityOptions() {
+  const sel = $("#seatsSelect"); if (!sel) return;
+  const max = Math.max(3, Math.min(30, Number(siteSettings.maxCapacity) || 8));
+  const cur = Number(sel.value) || 4;
+  sel.innerHTML = Array.from({length: max - 2}, (_, i) => i + 3)
+    .map(n => `<option>${n}</option>`).join("");
+  sel.value = String(Math.min(Math.max(cur, 3), max));
+  const lab = $("#seatsLabel");
+  if (lab) lab.textContent = t("capacityLabelBase") + " (3–" + max + ")";
+}
+function applySettingsUI() {
+  const bar = $("#maintenanceBar");
+  if (bar) {
+    const m = siteSettings.maintenance || {};
+    bar.hidden = !m.on;
+    if (m.on) bar.textContent = m.text ? String(m.text) : t("maintDefault");
+  }
+  fillCategorySelects(); renderCategories(); updateCapacityOptions();
+}
+async function loadSettings() {
+  try {
+    const {status, data} = await api("/api/settings");
+    if (status !== 200 || !data.ok) return;
+    if (data.maintenance) siteSettings.maintenance =
+      {on: !!data.maintenance.on, text: String(data.maintenance.text || "")};
+    if (Array.isArray(data.categories)) siteSettings.categories = data.categories;
+    if (Number(data.maxCapacity) > 0) siteSettings.maxCapacity = Number(data.maxCapacity);
+    applySettingsUI();
+  } catch { /* settings na mile to purana default chale, site na toote */ }
+}
+function photoErrText(e) {
+  if (e && e.code === "type") return t("photoErrType");
+  if (e && e.code === "big") return t("photoErrBig");
+  return t("photoErrFail");
+}
+/* Client par resize/compress: max ~800px, decoded 200KB ke andar ki koshish.
+   JPG/PNG/WebP sirf; bohat bari asal file (>15MB) pehle hi rok do. */
+async function compressPhoto(file) {
+  const bad = code => { const e = new Error(code); e.code = code; return e; };
+  if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw bad("type");
+  if (file.size > 15 * 1024 * 1024) throw bad("big");
+  let bmp = null, img = null, objUrl = "";
+  try { bmp = await createImageBitmap(file); } catch {}
+  if (!bmp) {
+    objUrl = URL.createObjectURL(file);
+    img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(bad("type")); img.src = objUrl; });
+  }
+  const srcW = bmp ? bmp.width : img.naturalWidth, srcH = bmp ? bmp.height : img.naturalHeight;
+  if (!srcW || !srcH) { if (objUrl) URL.revokeObjectURL(objUrl); throw bad("type"); }
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  let maxDim = 800;
+  try {
+    while (maxDim >= 300) {
+      const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+      canvas.width = Math.max(1, Math.round(srcW * scale));
+      canvas.height = Math.max(1, Math.round(srcH * scale));
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bmp || img, 0, 0, canvas.width, canvas.height);
+      for (const q of [0.82, 0.7, 0.58, 0.46, 0.36]) {
+        const dataUrl = canvas.toDataURL("image/jpeg", q);
+        const bytes = Math.ceil((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
+        if (bytes <= 200 * 1024) return dataUrl;
+      }
+      maxDim = Math.round(maxDim * 0.72);
+    }
+  } finally {
+    if (bmp && bmp.close) bmp.close();
+    if (objUrl) URL.revokeObjectURL(objUrl);
+  }
+  throw bad("big");
+}
+async function uploadPhoto(file, purpose) {
+  const dataUrl = await compressPhoto(file);
+  const {status, data} = await api("/api/photo", {method: "POST", body: {dataUrl, purpose}});
+  if (!data.ok || !data.photoId) {
+    const e = new Error(data.error || ("http_" + status));
+    e.code = /too_large|too_big|size/.test(String(data.error || "")) ? "big"
+      : /type|format|image/.test(String(data.error || "")) ? "type" : "fail";
+    throw e;
+  }
+  return {photoId: data.photoId, url: data.url || "", dataUrl};
+}
+function deletePhotoQuiet(photoId) {
+  if (!photoId) return;
+  api("/api/photo/" + encodeURIComponent(photoId), {method: "DELETE", body: {}}).catch(() => {});
+}
+function initialsOf(name) {
+  const parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
+  return ((parts[0] || "?")[0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+}
+function avatarHtml(u) {
+  const url = photoUrl(u && u.photoUrl);
+  if (url) return `<img class="avatar" src="${esc(url)}" alt="" width="96" height="96" loading="lazy">`;
+  return `<div class="avatar avatarInitials" aria-hidden="true">${esc(initialsOf(u && u.displayName))}</div>`;
+}
+/* Card/detail media: photo ho to lazy image (aspect-ratio se CLS nahi),
+   na ho to maujud category illustration. */
+function tableMediaHtml(x) {
+  const url = photoUrl(x.imageUrl);
+  if (url) return `<img class="tcImg" src="${esc(url)}" alt="" width="800" height="350" loading="lazy">`;
+  const c = categoryOf(x);
+  return `<div class="tcIllustration" aria-hidden="true">
+    <svg viewBox="0 0 24 24">${CAT_ICON[c] || CAT_ICON.other}</svg>
+    <span>${esc(catLabel(c))}</span></div>`;
+}
+
 /* ---------- tables list ---------- */
 
 async function loadTables(showSkeleton) {
@@ -1011,6 +346,7 @@ function tableCard(x, sample) {
     : `<p class="tcMeta">${esc(t("nobodyYet"))}</p>`;
   const bs = bookingStatusOf(x);
   return `<article class="tableCard${sample ? " sample" : ""}">
+    ${tableMediaHtml(x)}
     <div class="tcTop">
       <div>
         <h3 class="tcTitle">${esc(titleOf(x))}</h3>
@@ -1163,7 +499,8 @@ function isPartnerVenue(h) {
 }
 function venueCard(h, small) {
   const partner = isPartnerVenue(h);
-  const hours = h.name.startsWith("KBR") ? t("hoursLate") : t("hoursUnknown");
+  const hours = h.hours ? (h.hours[lang] || h.hours.roman)
+    : h.name.startsWith("KBR") ? t("hoursLate") : t("hoursUnknown");
   return `<article class="hotelCard">
     <div class="venueArt">${VENUE_SVG}<div>
       <h3>${esc(h.name)}</h3>
@@ -1177,6 +514,7 @@ function venueCard(h, small) {
       <button type="button" class="btn btnGreen" data-hotel="${esc(h.name)}">${esc(t("hereTable"))}</button>
       <a class="btn btnSoft" target="_blank" rel="noopener"
          href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + CITY_NAME[h.city])}">${esc(t("directions"))}</a>
+      <a class="btn btnSoft" href="venues/${esc(h.slug)}.html">${esc(t("venueDetails"))}</a>
       ${small ? "" : `<button type="button" class="btn btnSoft" data-venue-report="${esc(h.name)}">${esc(t("venueReport"))}</button>`}
     </div></article>`;
 }
@@ -1211,7 +549,7 @@ function renderNearby() {
 }
 function renderCategories() {
   const wrap = $("#categoryCards"); if (!wrap) return;
-  wrap.innerHTML = CATEGORIES.map(c =>
+  wrap.innerHTML = enabledCategories().map(c =>
     `<button type="button" class="catCard" data-category-card="${esc(c)}">
        <svg viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[c] || CAT_ICON.other}</svg>
        <b>${esc(catLabel(c))}</b></button>`).join("");
@@ -1256,6 +594,7 @@ $("#sheet").addEventListener("keydown", e => {
 
 function kabKahan(x) {
   return `<div class="kabKahan">
+    ${tableMediaHtml(x)}
     <p class="hint" style="margin:0">${esc(t("kabKahan"))}</p>
     <h3 class="tcTitle">${esc(titleOf(x))}</h3>
     <div class="when">${esc(fmtRange(x))}</div>
@@ -1401,10 +740,20 @@ function openPoster(x) {
       <p>${esc(t("trust1"))} · ${esc(t("trust3"))}</p>
     </div>
     <p class="hint">${esc(t("seatSave"))}</p>`);
-  try {
-    if (window.QRCode) new QRCode($("#qrBox"), {text: SITE + "?code=" + x.code, width: 180, height: 180});
-    else $("#qrBox").textContent = x.code;
-  } catch { $("#qrBox").textContent = x.code; }
+  const drawQr = () => {
+    const box = $("#qrBox"); if (!box) return;
+    try {
+      if (window.QRCode) new QRCode(box, {text: SITE + "?code=" + x.code, width: 180, height: 180});
+      else box.textContent = x.code;
+    } catch { box.textContent = x.code; }
+  };
+  if (window.QRCode) drawQr();
+  else {
+    const js = document.createElement("script");
+    js.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+    js.onload = drawQr; js.onerror = drawQr;
+    document.head.appendChild(js);
+  }
 }
 
 function reportCategoryOptions(selected) {
@@ -1626,6 +975,46 @@ function renderQuickTimes() {
     setDateTime(new Date(Number(b.dataset.quick)))));
 }
 
+
+function resetTablePhotoUI() {
+  tablePhoto = null;
+  const input = $("#tablePhotoInput"), wrap = $("#tablePhotoPreviewWrap"),
+    img = $("#tablePhotoPreview"), st = $("#tablePhotoStatus"), err = $("#tablePhotoError");
+  if (input) input.value = "";
+  if (wrap) wrap.hidden = true;
+  if (img) img.removeAttribute("src");
+  if (st) st.textContent = "";
+  if (err) err.hidden = true;
+}
+function setupTablePhoto() {
+  const input = $("#tablePhotoInput"); if (!input) return;
+  const err = $("#tablePhotoError"), st = $("#tablePhotoStatus"),
+    wrap = $("#tablePhotoPreviewWrap"), img = $("#tablePhotoPreview");
+  input.addEventListener("change", async () => {
+    const file = input.files && input.files[0];
+    err.hidden = true;
+    if (!file) return;
+    tablePhotoUploading = true; input.disabled = true;
+    st.textContent = t("photoUploading");
+    try {
+      const up = await uploadPhoto(file, "table");
+      if (tablePhoto && tablePhoto.photoId !== up.photoId) deletePhotoQuiet(tablePhoto.photoId);
+      tablePhoto = up;
+      img.src = photoUrl(up.url) || up.dataUrl;
+      wrap.hidden = false;
+      st.textContent = t("photoSaved");
+    } catch (e) {
+      err.textContent = photoErrText(e); err.hidden = false;
+      st.textContent = ""; input.value = "";
+    } finally { tablePhotoUploading = false; input.disabled = false; }
+  });
+  const rm = $("#tablePhotoRemove");
+  if (rm) rm.addEventListener("click", () => {
+    if (tablePhoto) deletePhotoQuiet(tablePhoto.photoId);
+    resetTablePhotoUI();
+  });
+}
+
 async function submitCreate(e) {
   e.preventDefault();
   const err = $("#createError"), btn = $("#createBtn");
@@ -1645,6 +1034,7 @@ async function submitCreate(e) {
   if (place.length < 3) return show(t("errPlace"));
   if (hostName.length < 2) return show(t("errName"));
   if (title.length > 80) return show(t("errTitleLong"));
+  if (tablePhotoUploading) return show(t("photoUploading"));
   if (!$("#guidelinesCheck").checked) return show(t("errGuidelines"));
   if (!$("#ageCheck").checked) return show(t("errAge"));
   const startsAt = new Date($("#dateInput").value + "T" + $("#timeInput").value).getTime();
@@ -1666,9 +1056,12 @@ async function submitCreate(e) {
       seats: Number($("#seatsSelect").value), capacity: Number($("#seatsSelect").value),
       isPublic: $("#publicSelect").value === "public",
       womenOnly: $("#womenOnlyInput").checked, clientId: createClientId,
+      ...(tablePhoto ? {imageId: tablePhoto.photoId} : {}),
     }});
     if (!data.ok) { show(errMsg(status, data.error)); return; }
     const x = data.table;
+    if (x && !x.imageUrl && tablePhoto) x.imageUrl = tablePhoto.url;
+    resetTablePhotoUI();
     if (data.hostCode) addMine({kind: "host", code: data.hostCode, tableCode: x.code,
       name: hostName, place: venueOf(x), title: titleOf(x), startsAt: x.startsAt, status: "open"});
     createClientId = null;
@@ -1782,8 +1175,32 @@ function renderBlocked() {
 }
 
 /* ---------- map ---------- */
-function initMap() {
-  if (map || !window.L) { renderNear(); return; }
+/* Leaflet sirf Map tab khulne par load hota hai (page load halka rahe). */
+let leafletPromise = null;
+function ensureLeaflet() {
+  if (window.L) return Promise.resolve();
+  if (leafletPromise) return leafletPromise;
+  leafletPromise = new Promise((resolve, reject) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(css);
+    const js = document.createElement("script");
+    js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.onload = () => resolve();
+    js.onerror = () => { leafletPromise = null; reject(new Error("leaflet")); };
+    document.head.appendChild(js);
+  });
+  return leafletPromise;
+}
+async function initMap() {
+  renderNear();
+  if (map) { setTimeout(() => map.invalidateSize(), 200); renderMapPins(); return; }
+  try { await ensureLeaflet(); } catch {
+    const el = $("#map"); if (el) el.textContent = t("mapLoadFail");
+    return;
+  }
+  if (map) return;
   map = L.map("map").setView([32.294, 72.31], 12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {attribution: "© OpenStreetMap", maxZoom: 18}).addTo(map);
@@ -1859,18 +1276,19 @@ function switchTab(name) {
   window.scrollTo({top: 0});
 }
 function fillCategorySelects() {
+  const enabled = enabledCategories();
   const cat = $("#categorySelect");
   if (cat) {
     const cur = cat.value || "chai-coffee";
-    cat.innerHTML = CATEGORIES.map(c => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join("");
-    cat.value = CATEGORIES.includes(cur) ? cur : "chai-coffee";
+    cat.innerHTML = enabled.map(c => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join("");
+    cat.value = enabled.includes(cur) ? cur : enabled[0];
   }
   const f = $("#fCategory");
   if (f) {
     const cur = f.value || "all";
     f.innerHTML = `<option value="all">${esc(t("catAll"))}</option>` +
-      CATEGORIES.map(c => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join("");
-    f.value = cur === "all" || CATEGORIES.includes(cur) ? cur : "all";
+      enabled.map(c => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join("");
+    f.value = cur === "all" || enabled.includes(cur) ? cur : "all";
   }
   const hr = $("#hrCategory");
   if (hr) { const cur = hr.value; hr.innerHTML = reportCategoryOptions(cur); }
@@ -1894,7 +1312,7 @@ function applyLang() {
   const gb = $("#guidelinesBody");
   if (gb) gb.innerHTML = (I18N[lang].guidelinesBody || []).map(x => `<p>${esc(x)}</p>`).join("");
   $("#privacyBody").innerHTML = I18N[lang].privacy.map(x => `<p>${esc(x)}</p>`).join("");
-  fillCategorySelects(); updateAccountBtn();
+  fillCategorySelects(); updateAccountBtn(); updateCapacityOptions();
   renderQuickTimes(); renderCategories(); renderFeatured(); renderTables();
   renderHotels(); renderNearby(); renderNear(); renderBlocked();
   if (!$("#tab-mine").hidden) renderMine();
@@ -2002,8 +1420,16 @@ async function renderProfile() {
     <div class="tcBtns"><button type="button" class="btn btnSoft" data-profile-table="${esc(x.code)}">${esc(t("openTable"))}</button></div></div>`;
   wrap.innerHTML = `
     <section class="card">
-      <h3>${esc(u.displayName || "")}</h3>
-      <p class="tcMeta">${esc(u.email || "")} · ${esc(CITY_NAME[u.city] || u.city || "")}</p>
+      <div class="profileHead">${avatarHtml(u)}
+        <div><h3>${esc(u.displayName || "")}</h3>
+        <p class="tcMeta">${esc(u.email || "")} · ${esc(CITY_NAME[u.city] || u.city || "")}</p></div>
+      </div>
+      <label for="pfPhotoInput">${esc(t("profilePhotoLabel"))}</label>
+      <p class="hint">${esc(t("photoPublicNote"))}</p>
+      <input type="file" id="pfPhotoInput" accept="image/jpeg,image/png,image/webp">
+      <p class="hint" id="pfPhotoStatus" role="status"></p>
+      <p class="formError" id="pfPhotoError" role="alert" aria-live="assertive" hidden></p>
+      ${u.photoUrl ? `<button type="button" class="btn btnSoft" id="pfPhotoRemove">${esc(t("photoRemove"))}</button>` : ""}
       <p><span class="badge badgePending">${esc(u.emailVerified ? "Email verified" : t("emailPendingBadge"))}</span></p>
       <p class="hint">${esc(t("accountOptionalNote"))}</p>
       <form id="profileForm">
@@ -2048,6 +1474,40 @@ async function renderProfile() {
       </form></section>`;
   wrap.querySelectorAll("[data-profile-table]").forEach(b =>
     b.addEventListener("click", () => doLookup(b.dataset.profileTable)));
+  const pfPhoto = $("#pfPhotoInput");
+  if (pfPhoto) pfPhoto.addEventListener("change", async () => {
+    const file = pfPhoto.files && pfPhoto.files[0];
+    const er = $("#pfPhotoError"), st = $("#pfPhotoStatus");
+    er.hidden = true;
+    if (!file) return;
+    pfPhoto.disabled = true; st.textContent = t("photoUploading");
+    let up = null;
+    try {
+      up = await uploadPhoto(file, "profile");
+      const {status, data} = await api("/api/me", {method: "PATCH", body: {photoId: up.photoId}});
+      if (!data.ok) throw Object.assign(new Error(data.error || status), {code: "fail"});
+      setAccount(null, data.user || {...u, photoId: up.photoId, photoUrl: up.url});
+      toast(t("photoSaved")); renderProfile();
+    } catch (e) {
+      if (up) deletePhotoQuiet(up.photoId);
+      er.textContent = photoErrText(e); er.hidden = false; st.textContent = "";
+      pfPhoto.value = ""; pfPhoto.disabled = false;
+    }
+  });
+  const pfRemove = $("#pfPhotoRemove");
+  if (pfRemove) pfRemove.addEventListener("click", async () => {
+    pfRemove.disabled = true;
+    try {
+      const {status, data} = await api("/api/me", {method: "PATCH", body: {photoId: null}});
+      if (!data.ok) throw new Error(data.error || status);
+      if (u.photoId) deletePhotoQuiet(u.photoId);
+      setAccount(null, data.user || {...u, photoId: null, photoUrl: null});
+      toast(t("photoRemoved")); renderProfile();
+    } catch {
+      const er = $("#pfPhotoError");
+      er.textContent = t("photoErrFail"); er.hidden = false; pfRemove.disabled = false;
+    }
+  });
   $("#profileForm").addEventListener("submit", async e => {
     e.preventDefault();
     try {
@@ -2163,15 +1623,134 @@ async function loadAdmin() {
   }
   if (!data.ok) { body.innerHTML = `<p class="formError">Admin key ghalat hai (${status}).</p>`; return; }
   adminData = data;
+  adminSettings = null;
+  try {
+    const st = await api("/api/admin/settings",
+      {headers: {"x-admin-key": adminKeyMem}, noAuth: true});
+    if (st.data && st.data.ok) adminSettings = normalizeAdminSettings(st.data);
+  } catch { /* purana backend: settings section note dikhayega, baaki panel chalega */ }
   renderAdmin();
 }
+
+function normalizeAdminSettings(d) {
+  const m = d.maintenance || {};
+  return {
+    maintenanceOn: !!(m.on ?? d.maintenanceOn),
+    maintenanceText: String(m.text ?? d.maintenanceText ?? ""),
+    reportThreshold: Number(d.reportThreshold) || 3,
+    maxCapacity: Number(d.maxCapacity) || 8,
+    categories: Array.isArray(d.categories) && d.categories.length
+      ? d.categories
+      : CATEGORIES.map(id => ({id, enabled: true})),
+  };
+}
+function adminSettingsHtml() {
+  const backup = `<section class="card"><h3>Backup</h3>
+    <p class="hint">Saara data ek JSON file mein download karo. File mehfooz jagah rakho —
+    is mein users/tables ka data ho sakta hai, kisi ko mat bhejo.</p>
+    <button type="button" class="btn btnGreen" id="adminBackupBtn">Backup download karo (JSON)</button>
+    <p class="note">Restore yahan se nahi hota — restore DEPLOY doc ke tareeqay se karo,
+    taake galti se live data kharab na ho.</p></section>`;
+  if (!adminSettings) {
+    return `<section class="card"><h3>Settings</h3>
+      <p class="note">Settings endpoint abhi live nahi hai (backend deploy baaki hai).
+      Live honay par yahan categories on/off, maintenance, report threshold aur max capacity aayega.</p>
+      </section>` + backup;
+  }
+  const a = adminSettings;
+  const catRows = a.categories.map(c => `
+    <label class="check adminCatRow">
+      <input type="checkbox" data-admin-cat="${esc(c.id)}" ${c.enabled === false ? "" : "checked"}>
+      <span>${esc(catLabel(c.id))} <span class="tcMeta">(${esc(c.id)})</span></span>
+    </label>`).join("");
+  return `<section class="card"><h3>Categories on/off</h3>
+    <p class="hint">Off category create form aur explore filter se gayab ho jayegi.
+    Purani tables par category ka naam phir bhi dikhega.</p>
+    ${catRows}</section>
+  <section class="card"><h3>Site settings</h3>
+    <form id="adminSettingsForm">
+      <label class="check"><input type="checkbox" id="admMaintOn" ${a.maintenanceOn ? "checked" : ""}>
+        <span>Maintenance banner on karo</span></label>
+      <label for="admMaintText">Maintenance text (jaisa likhoge waisa site par dikhega)</label>
+      <input id="admMaintText" maxlength="200" value="${esc(a.maintenanceText)}"
+        placeholder="ChaiTable thodi der band hai — jald wapas aayega">
+      <div class="grid2">
+        <div><label for="admThreshold">Report threshold (itni reports par table chhupe)</label>
+          <input id="admThreshold" type="number" min="1" max="50" value="${esc(a.reportThreshold)}"></div>
+        <div><label for="admMaxCap">Max capacity (kul seat zyada se zyada)</label>
+          <input id="admMaxCap" type="number" min="3" max="30" value="${esc(a.maxCapacity)}"></div>
+      </div>
+      <p class="formError" id="admSettingsError" role="alert" hidden></p>
+      <button class="btn btnGreen" type="submit">Settings save karo</button>
+    </form></section>` + backup;
+}
+async function downloadAdminBackup() {
+  const btn = $("#adminBackupBtn");
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch(API + "/api/admin/backup",
+      {headers: {"x-admin-key": adminKeyMem}});
+    if (!res.ok) throw new Error("http_" + res.status);
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chaitable-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("Backup download ho gaya.");
+  } catch { toast("Backup nahi hua — admin key / backend check karo."); }
+  finally { if (btn) btn.disabled = false; }
+}
+function bindAdminSettings() {
+  $$("#adminBody [data-admin-cat]").forEach(cb => cb.addEventListener("change", async () => {
+    const id = cb.dataset.adminCat, enabled = cb.checked;
+    cb.disabled = true;
+    try {
+      const r = await api("/api/admin/categories", {method: "POST",
+        headers: {"x-admin-key": adminKeyMem}, noAuth: true, body: {id, enabled}});
+      if (!r.data.ok) throw new Error(r.data.error || r.status);
+      const row = adminSettings.categories.find(c => c.id === id);
+      if (row) row.enabled = enabled;
+      toast(catLabel(id) + (enabled ? " on ho gayi." : " off ho gayi."));
+      loadSettings();
+    } catch { cb.checked = !enabled; toast(errMsg(0)); }
+    finally { cb.disabled = false; }
+  }));
+  const form = $("#adminSettingsForm");
+  if (form) form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const payload = {
+      maintenanceOn: $("#admMaintOn").checked,
+      maintenanceText: $("#admMaintText").value.trim(),
+      reportThreshold: Number($("#admThreshold").value),
+      maxCapacity: Number($("#admMaxCap").value),
+    };
+    const er = $("#admSettingsError"); er.hidden = true;
+    if (!(payload.reportThreshold >= 1) || !(payload.maxCapacity >= 3)) {
+      er.textContent = "Report threshold kam az kam 1 aur max capacity kam az kam 3 rakho.";
+      er.hidden = false; return;
+    }
+    try {
+      const r = await api("/api/admin/settings", {method: "POST",
+        headers: {"x-admin-key": adminKeyMem}, noAuth: true, body: payload});
+      if (!r.data.ok) throw new Error(r.data.error || r.status);
+      adminSettings = {...adminSettings, ...payload};
+      toast("Settings save ho gayi.");
+      loadSettings();
+    } catch { er.textContent = errMsg(0); er.hidden = false; }
+  });
+  const bb = $("#adminBackupBtn");
+  if (bb) bb.addEventListener("click", downloadAdminBackup);
+}
+
 function renderAdmin() {
   const body = $("#adminBody"); const data = adminData; if (!data) return;
   const c = data.counts || {};
   const byStatus = c.bookingsByStatus || {};
   const box = (n, label) => `<div class="countBox"><b>${esc(n ?? 0)}</b>${esc(label)}</div>`;
   const tabs = [["tables","Tables"],["users","Users"],["bookings","Bookings"],
-    ["venues","Venue requests"],["reports","Reports"],["feedback","Feedback"],["audit","Audit log"]];
+    ["venues","Venue requests"],["reports","Reports"],["feedback","Feedback"],
+    ["settings","Settings / Backup"],["audit","Audit log"]];
   let section = "";
   if (adminTab === "tables") {
     section = (data.tables || []).map(x => `<div class="adminTable">
@@ -2228,6 +1807,8 @@ function renderAdmin() {
   } else if (adminTab === "feedback") {
     section = (data.feedback || []).map(f =>
       `<p class="tcMeta">${"★".repeat(Math.min(5, f.rating || 0))} ${esc(f.text || "")} <em>${esc(f.city || "")}</em> · ${f.created_at ? esc(new Date(f.created_at).toLocaleString()) : ""}</p>`).join("") || "<p>—</p>";
+  } else if (adminTab === "settings") {
+    section = adminSettingsHtml();
   } else if (adminTab === "audit") {
     section = (data.auditLog || []).map(a =>
       `<p class="tcMeta">${esc(a.createdAt || a.created_at ? new Date(a.createdAt || a.created_at).toLocaleString() : "")} ·
@@ -2272,6 +1853,7 @@ function renderAdmin() {
     const sel = document.getElementById("repStatus" + b.dataset.reportStatus);
     adminPost("/api/admin/report-status", {reportId: b.dataset.reportStatus, status: sel ? sel.value : "reviewing"});
   }));
+  bindAdminSettings();
 }
 
 /* ---------- init ---------- */
@@ -2441,6 +2023,8 @@ function init() {
   setDateTime(d);
   if (accountUser) $("#hostName").value = accountUser.displayName || "";
   applyLang();
+  loadSettings();
+  setupTablePhoto();
   loadTables(true);
   loadVenues();
   loadBlocks();
@@ -2453,7 +2037,13 @@ function init() {
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && Date.now() - lastFetch > 10000) loadTables(false);
   });
-  const codeParam = new URLSearchParams(location.search).get("code");
+  const params = new URLSearchParams(location.search);
+  const codeParam = params.get("code");
   if (codeParam) { $("#lookupCode").value = codeParam.toUpperCase(); doLookup(codeParam.toUpperCase()).catch(() => {}); }
+  const venueParam = params.get("venue");
+  if (venueParam) {
+    const h = HOTELS.find(x => x.slug === venueParam);
+    if (h) hotelTableGo(h);
+  }
 }
 document.addEventListener("DOMContentLoaded", init);

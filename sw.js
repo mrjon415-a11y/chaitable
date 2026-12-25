@@ -1,6 +1,11 @@
 /* ChaiTable service worker — app shell offline, API network-first */
-const VERSION = "chaitable-v3";
-const SHELL = ["./", "index.html", "app.css?v=3", "app.js?v=3", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const VERSION = "chaitable-v4";
+const SHELL = ["./", "index.html", "app.css?v=4", "i18n.js?v=4", "api.js?v=4", "app.js?v=4",
+  "manifest.webmanifest", "icon-192.png", "icon-512.png",
+  "venues/pak-continental-hotel-restaurant.html", "venues/al-usmania-restaurant.html", "venues/biryani-house.html", "venues/niazi-hotel.html", "venues/uk-hotel.html", "venues/style-restaurant.html", "venues/kbr-khushab.html", "venues/new-al-shams-restaurant.html", "venues/khan-hotel.html",
+  "venues/al-shamas-hotel-old-bus-stand.html", "venues/khan-biryani-house.html",
+  "venues/foodmine.html", "venues/amin-dhodha-house.html", "venues/jhal-chkiyan-taste.html",
+  "venues/jhaal-chakian-ki-mashoor-daal.html", "venues/haji-khurram-shahzad-lahori-dahi-bhally.html"];
 const API_HOST = "chaitable-api.qazifiaz704.workers.dev";
 
 self.addEventListener("install", e => {
@@ -27,7 +32,8 @@ self.addEventListener("fetch", e => {
   }
   // page navigation: network first, shell offline
   if (e.request.mode === "navigate") {
-    e.respondWith(fetch(e.request).catch(() => caches.match("index.html")));
+    e.respondWith(fetch(e.request).catch(async () =>
+      (await caches.match(e.request)) || caches.match("index.html")));
     return;
   }
   // static + CDN (Leaflet/QR): cache first, refresh in background

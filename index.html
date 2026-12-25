@@ -16,8 +16,7 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"ChaiTable","url":"https://mrjon415-a11y.github.io/chaitable/","inLanguage":["ur-Latn","en","ur"],"description":"Jauharabad aur Khushab mein chai table join karo ya banao. Login lazmi nahi, sirf code."},
@@ -28,6 +27,7 @@
 <body>
 <a class="skip" href="#main" data-i18n="skip">Seedha tables par jao</a>
 <div id="offlineBar" class="offline" role="status" hidden data-i18n="offline">Internet band hai — purani tables dikha rahe hain. Net aate hi nayi aa jayengi.</div>
+<div id="maintenanceBar" class="maintenance" role="status" hidden></div>
 
 <header class="top">
   <div class="brand">
@@ -179,6 +179,17 @@
           <label class="check"><input type="radio" name="approvalMode" value="approval">
             <span data-i18n="approvalApproval">Pehle meri ijazat — request pending aayegi, main approve karun to seat pakki</span></label>
         </fieldset>
+        <div class="photoField">
+          <label for="tablePhotoInput" data-i18n="tablePhotoLabel">Table ki photo (chaaho to)</label>
+          <p class="hint" data-i18n="photoPublicNote">Photo public dikhegi, chehra lazmi nahi — chai/hotel ki photo bhi chalegi.</p>
+          <input type="file" id="tablePhotoInput" accept="image/jpeg,image/png,image/webp">
+          <p class="hint" id="tablePhotoStatus" role="status"></p>
+          <p class="formError" id="tablePhotoError" role="alert" aria-live="assertive" hidden></p>
+          <div id="tablePhotoPreviewWrap" hidden>
+            <img id="tablePhotoPreview" class="photoPreview" alt="" width="800" height="350" loading="lazy">
+            <p><button type="button" class="btn btnSoft" id="tablePhotoRemove" data-i18n="photoRemove">Photo hatao</button></p>
+          </div>
+        </div>
         <details class="more">
           <summary data-i18n="moreSettings">Aur setting (chai/coffee, seat, private…)</summary>
           <div class="grid2">
@@ -188,7 +199,7 @@
                 <option value="coffee" data-i18n="coffee">Coffee</option>
                 <option value="both" data-i18n="both">Chai ya coffee</option>
               </select></div>
-            <div><label for="seatsSelect" data-i18n="capacityLabel">Kul seat (3–8)</label>
+            <div><label for="seatsSelect" id="seatsLabel">Kul seat (3–8)</label>
               <select id="seatsSelect"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
             <div><label for="publicSelect" data-i18n="publicLabel">Table kis ko dikhe?</label>
               <select id="publicSelect">
@@ -488,8 +499,8 @@
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="i18n.js?v=4" defer></script>
+<script src="api.js?v=4" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>
