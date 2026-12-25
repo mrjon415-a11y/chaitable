@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChaiTable — Jauharabad · Khushab | Chai table join karo, login nahi sirf code</title>
-<meta name="description" content="Jauharabad aur Khushab mein chai ki table join karo ya apni table banao. Login nahi, sirf code. Free hai, bill har koi apna, sirf public jagah.">
+<title>ChaiTable — Jauharabad · Khushab | Apni Table Dhundo. Apne Logon Se Milo.</title>
+<meta name="description" content="Jauharabad aur Khushab mein chai ki table join karo ya apni table banao. Login lazmi nahi, sirf code — account optional hai. Free hai, bill har koi apna, sirf public jagah.">
 <link rel="canonical" href="https://mrjon415-a11y.github.io/chaitable/">
 <meta name="theme-color" content="#14532d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ChaiTable — Jauharabad · Khushab">
-<meta property="og:description" content="Chai akelay kyun? Table join karo, dost banao. Login nahi, sirf code.">
+<meta property="og:description" content="Apni Table Dhundo. Apne Logon Se Milo. Login lazmi nahi, sirf code. Account optional hai.">
 <meta property="og:url" content="https://mrjon415-a11y.github.io/chaitable/">
 <meta property="og:image" content="https://mrjon415-a11y.github.io/chaitable/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -18,6 +18,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="app.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"ChaiTable","url":"https://mrjon415-a11y.github.io/chaitable/","inLanguage":["ur-Latn","en","ur"],"description":"Jauharabad aur Khushab mein chai table join karo ya banao. Login lazmi nahi, sirf code."},
+{"@type":"Organization","name":"ChaiTable","url":"https://mrjon415-a11y.github.io/chaitable/","logo":"https://mrjon415-a11y.github.io/chaitable/icon-512.png","areaServed":["Jauharabad","Khushab"]}
+]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Seedha tables par jao</a>
@@ -25,7 +31,7 @@
 
 <header class="top">
   <div class="brand">
-    <img src="icon-192.png" alt="" width="44" height="44">
+    <img src="icon-192.png" alt="ChaiTable logo" width="44" height="44">
     <div>
       <p class="brandName">ChaiTable</p>
       <p class="brandSub" data-i18n="brandSub">Jauharabad · Khushab</p>
@@ -37,40 +43,52 @@
       <button type="button" data-lang="en" aria-pressed="false">English</button>
       <button type="button" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
     </div>
-    <button type="button" id="installBtn" class="btn btnAmber" hidden data-i18n="install">App lagao</button>
+    <button type="button" id="bellBtn" class="iconBtn bellBtn" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+      <span id="bellBadge" class="bellBadge" hidden>0</span>
+    </button>
+    <button type="button" id="accountBtn" class="btn btnAmber accountBtn" data-i18n="loginBtn">Login</button>
+    <button type="button" id="installBtn" class="btn btnSoft" hidden data-i18n="install">App lagao</button>
   </div>
 </header>
 
 <nav class="tabs" aria-label="ChaiTable">
   <div role="tablist" aria-label="Sections">
-    <button role="tab" id="tabbtn-tables" aria-controls="tab-tables" aria-selected="true" data-tab="tables" data-i18n="tabTables">Tables</button>
-    <button role="tab" id="tabbtn-hotels" aria-controls="tab-hotels" aria-selected="false" tabindex="-1" data-tab="hotels" data-i18n="tabHotels">Hotel</button>
-    <button role="tab" id="tabbtn-map" aria-controls="tab-map" aria-selected="false" tabindex="-1" data-tab="map" data-i18n="tabMap">Map</button>
-    <button role="tab" id="tabbtn-mine" aria-controls="tab-mine" aria-selected="false" tabindex="-1" data-tab="mine" data-i18n="tabMine">Meri tables</button>
-    <button role="tab" id="tabbtn-safety" aria-controls="tab-safety" aria-selected="false" tabindex="-1" data-tab="safety" data-i18n="tabSafety">Safety</button>
+    <button role="tab" id="tabbtn-home" aria-controls="tab-home" aria-selected="true" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v11h14V10"/></svg><span data-i18n="navHome">Home</span></button>
+    <button role="tab" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1" data-tab="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="navExplore">Explore</span></button>
+    <button role="tab" id="tabbtn-map" aria-controls="tab-map" aria-selected="false" tabindex="-1" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span data-i18n="tabMap">Map</span></button>
+    <button role="tab" id="tabbtn-mine" aria-controls="tab-mine" aria-selected="false" tabindex="-1" data-tab="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span data-i18n="tabMine">Meri tables</span></button>
+    <button role="tab" id="tabbtn-help" aria-controls="tab-help" aria-selected="false" tabindex="-1" data-tab="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg><span data-i18n="navHelp">Madad</span></button>
   </div>
 </nav>
 
 <main id="main">
-  <!-- TABLES -->
-  <section id="tab-tables" role="tabpanel" aria-labelledby="tabbtn-tables">
+  <!-- HOME -->
+  <section id="tab-home" role="tabpanel" aria-labelledby="tabbtn-home">
     <div class="hero">
-      <h1 data-i18n="heroTitle">Chai akelay kyun?</h1>
-      <p data-i18n="heroSub">Jauharabad aur Khushab mein chai ki table join karo, naye dost banao. Login nahi, sirf code.</p>
+      <h1 data-i18n="heroTitle">Apni Table Dhundo. Apne Logon Se Milo.</h1>
+      <p data-i18n="heroSub">Jauharabad aur Khushab mein chai, study, karobar ya doston ke liye table join karo — ya apni banao. Login lazmi nahi, sirf code. Account optional hai.</p>
       <ul class="trust">
-        <li data-i18n="trust1">✓ Login nahi</li>
-        <li data-i18n="trust2">✓ Free hai</li>
-        <li data-i18n="trust3">✓ Bill har koi apna</li>
-        <li data-i18n="trust4">✓ Sirf public jagah</li>
+        <li data-i18n="trust1">Login lazmi nahi</li>
+        <li data-i18n="trust2">Free hai</li>
+        <li data-i18n="trust3">Bill har koi apna</li>
+        <li data-i18n="trust4">Sirf public jagah</li>
       </ul>
+      <div class="heroCity" role="group" aria-label="City / Shehar">
+        <span data-i18n="heroCityLabel">Shehar chuno:</span>
+        <button type="button" class="chip chipLight" data-hero-city="all" aria-pressed="true" data-i18n="cityAll">Dono shehar</button>
+        <button type="button" class="chip chipLight" data-hero-city="jauharabad" aria-pressed="false">Jauharabad</button>
+        <button type="button" class="chip chipLight" data-hero-city="khushab" aria-pressed="false">Khushab</button>
+      </div>
       <div class="heroBtns">
-        <a class="btn btnAmber big" href="#tablesList" data-i18n="heroJoin">Table join karo</a>
+        <button type="button" class="btn btnAmber big" id="heroExplore" data-i18n="exploreTables">Tables dekho</button>
+        <button type="button" class="btn btnGhost big" id="heroHow" data-i18n="howItWorks">Kaise kaam karta hai</button>
         <button type="button" class="btn btnGhost big" id="heroCreate" data-i18n="heroCreate">Apni table banao</button>
       </div>
     </div>
 
     <form id="lookupForm" class="card lookup">
-      <label for="lookupCode" data-i18n="lookupLabel">🔢 Code hai? Yahan likho</label>
+      <label for="lookupCode" data-i18n="lookupLabel">Code hai? Yahan likho</label>
       <p class="hint" data-i18n="lookupHint">Table code, host code, ya apna seat code — kab aur kahan jana hai sab dikh jayega.</p>
       <div class="row">
         <input id="lookupCode" name="code" autocomplete="off" autocapitalize="characters"
@@ -80,26 +98,34 @@
       <p class="hint" id="lookupHint2" data-i18n="lookupHint2">Apna code kisi ajnabi ko mat do.</p>
     </form>
 
-    <div class="filters" role="group" aria-label="Filter">
-      <button type="button" class="chip" data-city="all" aria-pressed="true" data-i18n="cityAll">Dono shehar</button>
-      <button type="button" class="chip" data-city="jauharabad" aria-pressed="false">Jauharabad</button>
-      <button type="button" class="chip" data-city="khushab" aria-pressed="false">Khushab</button>
-      <button type="button" class="chip" id="womenFilter" aria-pressed="false" data-i18n="womenOnly">Sirf larkiyan</button>
-      <span class="liveNote" id="liveNote" role="status"></span>
-    </div>
-
-    <h2 class="secTitle" data-i18n="todayTables">Aanay wali tables</h2>
-    <div id="tablesList" aria-live="polite"></div>
+    <h2 class="secTitle" data-i18n="featuredTitle">Khaas tables</h2>
+    <div id="featuredList" aria-live="polite"></div>
     <div id="sampleWrap" hidden>
       <h2 class="secTitle" data-i18n="sampleTitle">Sample tables</h2>
       <p class="hint" data-i18n="sampleHint">Abhi asal table koi nahi hai. Ye sirf namuna hai — pehli asal table tum banao.</p>
       <div id="sampleList"></div>
     </div>
 
+    <h2 class="secTitle" data-i18n="categoriesTitle">Kis liye milna hai?</h2>
+    <div id="categoryCards" class="catGrid"></div>
+
+    <h2 class="secTitle" data-i18n="nearbyVenues">Qareebi hotel / jaghein</h2>
+    <p class="hint" data-i18n="venueStatusNote">Ye jaghein partner nahi hain — ijazat pending hai. Sirf milne ki mashhoor jaghein hain, hotel booking nahi.</p>
+    <div id="nearbyVenues" class="venueGrid"></div>
+    <p><button type="button" class="btn btnSoft" id="allVenuesBtn" data-i18n="allVenues">Saari jaghein dekho</button></p>
+
     <section class="card" id="createCard" aria-labelledby="createTitle">
-      <h2 id="createTitle" data-i18n="createTitle">➕ Apni table banao</h2>
-      <p class="hint" data-i18n="createHint">Sirf 3 sawal — kahan, kab, tumhara naam. Table code foran milega, doston ko WhatsApp par bhej do.</p>
-      <form id="createForm">
+      <h2 id="createTitle" data-i18n="createTitle">Apni table banao</h2>
+      <p class="hint" data-i18n="createHint">Kahan, kab, tumhara naam — table code foran milega, doston ko WhatsApp par bhej do. Login lazmi nahi.</p>
+      <form id="createForm" novalidate>
+        <div class="grid2">
+          <div><label for="titleInput" data-i18n="titleLabel">Table ka title (chaaho to)</label>
+            <input id="titleInput" maxlength="80" data-i18n-ph="titlePh" placeholder="Shaam ki chai, cricket gupshup"></div>
+          <div><label for="categorySelect" data-i18n="categoryLabel">Category</label>
+            <select id="categorySelect"></select></div>
+        </div>
+        <label for="descInput" data-i18n="descLabel">Tafseel (chaaho to)</label>
+        <textarea id="descInput" maxlength="300" rows="2" data-i18n-ph="descPh" placeholder="Kis baat par milna hai, kon aa sakta hai…"></textarea>
         <fieldset>
           <legend data-i18n="qCity">Shehar?</legend>
           <div class="row wrap">
@@ -110,12 +136,12 @@
         <fieldset>
           <legend data-i18n="qWhere">1. Kahan?</legend>
           <div class="row wrap" role="group" aria-label="Place type">
-            <button type="button" class="chip" data-place-tab="hotel" aria-pressed="true" data-i18n="placeHotel">🏨 Hotel chuno</button>
-            <button type="button" class="chip" data-place-tab="area" aria-pressed="false" data-i18n="placeArea">📍 Area chuno</button>
-            <button type="button" class="chip" data-place-tab="custom" aria-pressed="false" data-i18n="placeCustom">✍️ Apni jagah likho</button>
+            <button type="button" class="chip" data-place-tab="hotel" aria-pressed="true" data-i18n="placeHotel">Hotel chuno</button>
+            <button type="button" class="chip" data-place-tab="area" aria-pressed="false" data-i18n="placeArea">Area chuno</button>
+            <button type="button" class="chip" data-place-tab="custom" aria-pressed="false" data-i18n="placeCustom">Apni jagah likho</button>
           </div>
           <div id="placeHotelWrap">
-            <label for="hotelSelect" data-i18n="hotelLabel">Hotel</label>
+            <label for="hotelSelect" data-i18n="hotelLabel">Hotel (partner nahi — ijazat pending)</label>
             <select id="hotelSelect"></select>
           </div>
           <div id="placeAreaWrap" hidden>
@@ -133,17 +159,26 @@
         <fieldset>
           <legend data-i18n="qWhen">2. Kab?</legend>
           <div class="row wrap" id="quickTimes"></div>
-          <div class="row">
-            <div class="grow"><label for="dateInput" data-i18n="dateLabel">Din</label>
+          <div class="grid3">
+            <div><label for="dateInput" data-i18n="dateLabel">Din</label>
             <input type="date" id="dateInput" required></div>
-            <div class="grow"><label for="timeInput" data-i18n="timeLabel">Waqt</label>
+            <div><label for="timeInput" data-i18n="startLabel">Shuru waqt</label>
             <input type="time" id="timeInput" required></div>
+            <div><label for="endTimeInput" data-i18n="endLabel">Khatam waqt</label>
+            <input type="time" id="endTimeInput" required></div>
           </div>
         </fieldset>
         <div>
           <label for="hostName" data-i18n="qName">3. Tumhara naam?</label>
           <input id="hostName" maxlength="40" autocomplete="name" required placeholder="Ali">
         </div>
+        <fieldset>
+          <legend data-i18n="approvalLabel">Join ka tareeqa</legend>
+          <label class="check"><input type="radio" name="approvalMode" value="instant" checked>
+            <span data-i18n="approvalInstant">Foran confirm (default) — join karne walay ko seat foran mil jaye</span></label>
+          <label class="check"><input type="radio" name="approvalMode" value="approval">
+            <span data-i18n="approvalApproval">Pehle meri ijazat — request pending aayegi, main approve karun to seat pakki</span></label>
+        </fieldset>
         <details class="more">
           <summary data-i18n="moreSettings">Aur setting (chai/coffee, seat, private…)</summary>
           <div class="grid2">
@@ -153,48 +188,152 @@
                 <option value="coffee" data-i18n="coffee">Coffee</option>
                 <option value="both" data-i18n="both">Chai ya coffee</option>
               </select></div>
-            <div><label for="purposeSelect" data-i18n="purposeLabel">Maqsad?</label>
-              <select id="purposeSelect">
-                <option value="dosti" data-i18n="pDosti">Dosti / gupshup</option>
-                <option value="study" data-i18n="pStudy">Study</option>
-                <option value="karobar" data-i18n="pKarobar">Karobar</option>
-                <option value="cricket" data-i18n="pCricket">Cricket / khel</option>
-                <option value="safar" data-i18n="pSafar">Safar ki baatein</option>
-              </select></div>
-            <div><label for="seatsSelect" data-i18n="seatsLabel">Kitni seat khali hain?</label>
-              <select id="seatsSelect"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+            <div><label for="seatsSelect" data-i18n="capacityLabel">Kul seat (3–8)</label>
+              <select id="seatsSelect"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
             <div><label for="publicSelect" data-i18n="publicLabel">Table kis ko dikhe?</label>
               <select id="publicSelect">
                 <option value="public" data-i18n="publicAll">Sab ko dikhe</option>
                 <option value="private" data-i18n="publicPrivate">Sirf code walon ko</option>
               </select></div>
+            <div><label for="accessInput" data-i18n="accessLabel">Accessibility (chaaho to)</label>
+              <input id="accessInput" maxlength="120" data-i18n-ph="accessPh" placeholder="Seedhi nahi hai / ground floor"></div>
           </div>
+          <label for="venueInstrInput" data-i18n="venueInstrLabel">Jagah ki hidayat (chaaho to)</label>
+          <input id="venueInstrInput" maxlength="160" data-i18n-ph="venueInstrPh" placeholder="Family hall mein, counter ke paas wali table">
           <label class="check"><input type="checkbox" id="womenOnlyInput"> <span data-i18n="womenTable">Sirf larkiyon ke liye table (women-only)</span></label>
         </details>
+        <label class="check"><input type="checkbox" id="guidelinesCheck" required>
+          <span data-i18n="guidelinesCheck">Main community usool manta/manti hoon: public jagah, group table, bill apna, kisi ko tang nahi karna, ye dating nahi hai.</span></label>
         <label class="check"><input type="checkbox" id="ageCheck" required> <span data-i18n="ageCheck">Main 18+ hoon. Public jagah par milunga/milungi, bill apna dunga/dungi.</span></label>
-        <p class="formError" id="createError" role="alert" hidden></p>
+        <p class="formError" id="createError" role="alert" aria-live="assertive" hidden></p>
         <button class="btn btnGreen big full" type="submit" id="createBtn" data-i18n="createBtn">Table banao, code lo</button>
       </form>
     </section>
+
+    <section id="howSection" aria-labelledby="howTitleHome">
+      <h2 class="secTitle" id="howTitleHome" data-i18n="howTitle">Kaise kaam karta hai? Sirf 3 steps</h2>
+      <ol class="steps">
+        <li><strong data-i18n="step1T">Table chuno</strong><span data-i18n="step1"> List ya map se table dekho — waqt, jagah, khali seat saaf likhi hai. Dost ne code bheja ho to upar code walay khanay mein likho.</span></li>
+        <li><strong data-i18n="step2T">Naam likho, code lo</strong><span data-i18n="step2"> Join dabao, sirf naam likho — number nahi, login lazmi nahi. Apna alag seat code milega. Kuch tables par host ki ijazat pehle chahiye hogi.</span></li>
+        <li><strong data-i18n="step3T">Hotel par code batao</strong><span data-i18n="step3"> Host ko apna code batao, woh confirm karega to seat pakki. Bill har koi apna.</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="whyTitle">
+      <h2 class="secTitle" id="whyTitle" data-i18n="whyTitle">ChaiTable kyun?</h2>
+      <div class="whyGrid">
+        <div class="card whyCard"><h3 data-i18n="why1T">Login lazmi nahi</h3><p data-i18n="why1">Code se sab chalta hai. Account sirf chaho to — history aur notifications ke liye.</p></div>
+        <div class="card whyCard"><h3 data-i18n="why2T">Apne shehar ke log</h3><p data-i18n="why2">Jauharabad aur Khushab ki asal jaghein, asal waqt, chhota group.</p></div>
+        <div class="card whyCard"><h3 data-i18n="why3T">Bill saaf, pehle din se</h3><p data-i18n="why3">Har koi apna bill. Na host par bojh, na mehmaan par.</p></div>
+        <div class="card whyCard"><h3 data-i18n="why4T">Public aur group</h3><p data-i18n="why4">Sirf public jagah, group table, women-only option. Dating app nahi hai.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="safetyShortTitle">
+      <h2 class="secTitle" id="safetyShortTitle" data-i18n="safetyTitle">Safety ke usool</h2>
+      <ul class="safetyList">
+        <li data-i18n="safe2">Sirf 18 saal se baray log.</li>
+        <li data-i18n="safe3">Sirf public jagah — hotel, dhaba, bazaar. Ghar ka address kabhi nahi.</li>
+        <li data-i18n="safe7">Apna code kisi ajnabi ko mat do. Number kisi ko nahi dikhta.</li>
+      </ul>
+      <p><button type="button" class="btn btnSoft" id="safetyMoreBtn" data-i18n="safetyMore">Poori safety aur madad</button></p>
+    </section>
+
+    <details class="more card">
+      <summary data-i18n="faqTitle">Aam sawal</summary>
+      <div class="faqBody"></div>
+    </details>
   </section>
 
-  <!-- HOTELS -->
-  <section id="tab-hotels" role="tabpanel" aria-labelledby="tabbtn-hotels" hidden>
-    <h2 class="secTitle" data-i18n="hotelsTitle">🏨 Hotel chuno, table banao</h2>
-    <p class="hint" data-i18n="hotelsHint">Jauharabad aur Khushab ke mashhoor hotel — jo pasand aaye, wahan apni chai table banao.</p>
-    <div class="filters" role="group" aria-label="Hotel city">
-      <button type="button" class="chip" data-hotel-city="jauharabad" aria-pressed="true">Jauharabad</button>
-      <button type="button" class="chip" data-hotel-city="khushab" aria-pressed="false">Khushab</button>
+  <!-- EXPLORE -->
+  <section id="tab-explore" role="tabpanel" aria-labelledby="tabbtn-explore" hidden>
+    <div class="secHead">
+      <h2 class="secTitle" data-i18n="exploreTitle">Tables explore karo</h2>
+      <button type="button" class="btn btnGreen" id="exploreCreate" data-i18n="heroCreate">Apni table banao</button>
     </div>
-    <div id="hotelList"></div>
-    <p class="note" data-i18n="hotelNote">Ye hotel sirf milne ki mashhoor jaghein hain, ChaiTable ke partner nahi hain. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.</p>
+    <form id="exploreFilters" class="card filterCard" aria-label="Filters">
+      <div class="grid3">
+        <div><label for="fCity" data-i18n="fCity">Shehar</label>
+          <select id="fCity">
+            <option value="all" data-i18n="cityAll">Dono shehar</option>
+            <option value="jauharabad">Jauharabad</option>
+            <option value="khushab">Khushab</option>
+          </select></div>
+        <div><label for="fSearch" data-i18n="fSearch">Area / jagah / title dhundo</label>
+          <input id="fSearch" type="search" data-i18n-ph="fSearchPh" placeholder="Main Bazaar, KBR, study…"></div>
+        <div><label for="fCategory" data-i18n="categoryLabel">Category</label>
+          <select id="fCategory"></select></div>
+        <div><label for="fDate" data-i18n="fDate">Din</label>
+          <select id="fDate">
+            <option value="all" data-i18n="fAll">Sab</option>
+            <option value="today" data-i18n="today">Aaj</option>
+            <option value="tomorrow" data-i18n="tomorrow">Kal</option>
+          </select></div>
+        <div><label for="fTime" data-i18n="fTime">Waqt</label>
+          <select id="fTime">
+            <option value="all" data-i18n="fAll">Sab</option>
+            <option value="morning" data-i18n="tMorning">Subah</option>
+            <option value="afternoon" data-i18n="tAfternoon">Dopahar</option>
+            <option value="evening" data-i18n="tEvening">Shaam</option>
+            <option value="night" data-i18n="tNight">Raat</option>
+          </select></div>
+        <div><label for="fSort" data-i18n="fSort">Tartib</label>
+          <select id="fSort">
+            <option value="upcoming" data-i18n="sortUpcoming">Pehle aanay wali</option>
+            <option value="recent" data-i18n="sortRecent">Sab se nayi</option>
+            <option value="seats" data-i18n="sortSeats">Zyada seat khali</option>
+          </select></div>
+      </div>
+      <div class="row wrap">
+        <label class="check"><input type="checkbox" id="fSeatsOnly"> <span data-i18n="fSeatsOnly">Sirf seat khali wali</span></label>
+        <label class="check"><input type="checkbox" id="fWomenOnly"> <span data-i18n="womenOnly">Sirf larkiyan</span></label>
+        <button type="button" class="btn btnSoft" id="fClear" data-i18n="fClear">Filter saaf karo</button>
+        <span class="liveNote" id="liveNote" role="status"></span>
+      </div>
+    </form>
+    <h2 class="secTitle" data-i18n="todayTables">Aanay wali tables</h2>
+    <div id="tablesList" aria-live="polite"></div>
+
+    <section id="venueDirectory" aria-labelledby="venuesTitle">
+      <h2 class="secTitle" id="venuesTitle" data-i18n="venuesTitle">Hotel / jaghein directory</h2>
+      <p class="hint" data-i18n="hotelsHint">Jauharabad aur Khushab ke mashhoor hotel — jo pasand aaye, wahan apni chai table banao.</p>
+      <div class="filters" role="group" aria-label="Hotel city">
+        <button type="button" class="chip" data-hotel-city="all" aria-pressed="true" data-i18n="cityAll">Dono shehar</button>
+        <button type="button" class="chip" data-hotel-city="jauharabad" aria-pressed="false">Jauharabad</button>
+        <button type="button" class="chip" data-hotel-city="khushab" aria-pressed="false">Khushab</button>
+      </div>
+      <div id="hotelList" class="venueGrid"></div>
+      <p class="note" data-i18n="hotelNote">Ye hotel sirf milne ki mashhoor jaghein hain, ChaiTable ke partner nahi hain — ijazat pending hai. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.</p>
+      <section class="card" aria-labelledby="venuePartnerTitle">
+        <h3 id="venuePartnerTitle" data-i18n="venuePartnerTitle">Hotel malik hain? Partner banein</h3>
+        <p class="hint" data-i18n="venuePartnerHint">Ijazat milne par hi jagah “Partner” likhi jayegi. Us se pehle nahi.</p>
+        <form id="venueRequestForm">
+          <div class="grid2">
+            <div><label for="vrName" data-i18n="vrName">Hotel / jagah ka naam</label>
+              <input id="vrName" maxlength="90" required></div>
+            <div><label for="vrCity" data-i18n="fCity">Shehar</label>
+              <select id="vrCity"><option value="jauharabad">Jauharabad</option><option value="khushab">Khushab</option></select></div>
+            <div><label for="vrContact" data-i18n="vrContact">Rabta naam</label>
+              <input id="vrContact" maxlength="60" required autocomplete="name"></div>
+            <div><label for="vrPhone" data-i18n="vrPhone">Phone / WhatsApp</label>
+              <input id="vrPhone" maxlength="30" required autocomplete="tel" inputmode="tel">
+              <p class="hint" data-i18n="vrPhoneNote">Ye number sirf admin ko dikhega, public nahi hoga.</p></div>
+          </div>
+          <label for="vrMessage" data-i18n="vrMessage">Paighaam (chaaho to)</label>
+          <textarea id="vrMessage" maxlength="400" rows="2"></textarea>
+          <p class="formError" id="vrError" role="alert" aria-live="assertive" hidden></p>
+          <button class="btn btnGreen" type="submit" data-i18n="vrSubmit">Request bhejo</button>
+          <p class="hint" id="vrDone" role="status" hidden data-i18n="vrDone">Shukriya! Request mil gayi. Ijazat pakki honay par hi Partner likha jayega.</p>
+        </form>
+      </section>
+    </section>
   </section>
 
   <!-- MAP -->
   <section id="tab-map" role="tabpanel" aria-labelledby="tabbtn-map" hidden>
-    <h2 class="secTitle" data-i18n="mapTitle">🗺 Map par tables aur hotel</h2>
+    <h2 class="secTitle" data-i18n="mapTitle">Map par tables aur hotel</h2>
     <div class="row wrap">
-      <button type="button" class="btn btnGreen" id="myLocBtn" data-i18n="myLoc">📍 Meri location lagao</button>
+      <button type="button" class="btn btnGreen" id="myLocBtn" data-i18n="myLoc">Meri location lagao</button>
       <span class="hint" data-i18n="myLocHint">Location sirf tumhare phone mein rehti hai, kahin bheji nahi jati.</span>
     </div>
     <div id="map" role="application" aria-label="Map"></div>
@@ -205,34 +344,95 @@
   <!-- MINE -->
   <section id="tab-mine" role="tabpanel" aria-labelledby="tabbtn-mine" hidden>
     <h2 class="secTitle" data-i18n="mineTitle">Meri tables</h2>
-    <p class="hint" data-i18n="mineHint">Jo table banayi ya join ki, us ka waqt aur code yahan hai. Code isi phone mein yaad rehte hain — screenshot bhi le lo.</p>
+    <p class="hint" data-i18n="mineHint">Jo table banayi ya join ki, us ka waqt, status aur code yahan hai. Code isi phone mein yaad rehte hain — screenshot bhi le lo.</p>
     <div id="mineList"></div>
   </section>
 
-  <!-- SAFETY -->
-  <section id="tab-safety" role="tabpanel" aria-labelledby="tabbtn-safety" hidden>
-    <h2 class="secTitle" data-i18n="howTitle">🤝 Kaise kaam karta hai? Sirf 3 steps</h2>
-    <ol class="steps">
-      <li><strong data-i18n="step1T">Table chuno</strong><span data-i18n="step1"> List ya map se table dekho — waqt, jagah, khali seat saaf likhi hai. Dost ne code bheja ho to upar code walay khanay mein likho.</span></li>
-      <li><strong data-i18n="step2T">Naam likho, code lo</strong><span data-i18n="step2"> Join dabao, sirf naam likho — number nahi, login nahi. Foran apna alag seat code milega.</span></li>
-      <li><strong data-i18n="step3T">Hotel par code batao</strong><span data-i18n="step3"> Host ko apna code batao, woh confirm karega to seat pakki. Bill har koi apna.</span></li>
-    </ol>
+  <!-- PROFILE (account, nav mein nahi) -->
+  <section id="tab-profile" aria-labelledby="profileTitle" hidden>
+    <h2 class="secTitle" id="profileTitle" data-i18n="profileTitle">Mera account</h2>
+    <div id="profileBody"></div>
+  </section>
 
-    <h2 class="secTitle" data-i18n="safetyTitle">🛡 Safety ke usool</h2>
+  <!-- HELP / SAFETY -->
+  <section id="tab-help" role="tabpanel" aria-labelledby="tabbtn-help" hidden>
+    <h2 class="secTitle" data-i18n="helpTitle">Madad aur safety</h2>
+
+    <section class="card" aria-labelledby="emergencyTitle">
+      <h3 id="emergencyTitle" data-i18n="emergencyTitle">Khatra mehsoos ho to</h3>
+      <ul class="safetyList">
+        <li data-i18n="em1">Foran wahan se niklo, bheed wali public jagah jao. Khatra ho to police 15 par call karo.</li>
+        <li data-i18n="em2">Ghar walon ya dost ko pehle batao kahan, kab, kis table par ja rahe ho.</li>
+        <li data-i18n="em3">Host ko sirf apna seat code do — number, ghar ka address, paisay kabhi mat do.</li>
+        <li data-i18n="em4">Koi tang kare to table chhor do, phir yahan report aur block karo.</li>
+      </ul>
+    </section>
+
+    <h3 class="secTitle small" data-i18n="safetyTitle">Safety ke usool</h3>
     <ul class="safetyList">
-      <li data-i18n="safe1">🤝 Ye dating app nahi hai. Maqsad dost, study aur karobar hai.</li>
-      <li data-i18n="safe2">🔞 Sirf 18 saal se baray log.</li>
-      <li data-i18n="safe3">📍 Sirf public jagah — hotel, dhaba, bazaar. Ghar ka address kabhi nahi.</li>
-      <li data-i18n="safe4">👥 Table group ki hoti hai, akela scene nahi.</li>
-      <li data-i18n="safe5">🧾 Bill har koi apna dega.</li>
-      <li data-i18n="safe6">👩 Larkiyon ke liye women-only table ka option hai. Family hall / public jagah chuno.</li>
-      <li data-i18n="safe7">🔢 Apna code kisi ajnabi ko mat do. Number kisi ko nahi dikhta, manga hi nahi jata.</li>
-      <li data-i18n="safe8">🚩 Ghalat table par Report dabao — 3 reports par table khud chhup jati hai.</li>
+      <li data-i18n="safe1">Ye dating app nahi hai. Maqsad dost, study aur karobar hai.</li>
+      <li data-i18n="safe2">Sirf 18 saal se baray log.</li>
+      <li data-i18n="safe3">Sirf public jagah — hotel, dhaba, bazaar. Ghar ka address kabhi nahi.</li>
+      <li data-i18n="safe4">Table group ki hoti hai, akela scene nahi.</li>
+      <li data-i18n="safe5">Bill har koi apna dega.</li>
+      <li data-i18n="safe6">Larkiyon ke liye women-only table ka option hai. Family hall / public jagah chuno.</li>
+      <li data-i18n="safe7">Apna code kisi ajnabi ko mat do. Number kisi ko nahi dikhta, manga hi nahi jata.</li>
+      <li data-i18n="safe8">Ghalat table par Report dabao — report code milega, us se status dekh sakte ho.</li>
     </ul>
 
+    <section class="card" aria-labelledby="reportFormTitle">
+      <h3 id="reportFormTitle" data-i18n="reportTitle">Report karo</h3>
+      <form id="helpReportForm">
+        <div class="grid2">
+          <div><label for="hrTarget" data-i18n="reportTarget">Kis ki report hai?</label>
+            <select id="hrTarget">
+              <option value="table" data-i18n="rtTable">Table</option>
+              <option value="host" data-i18n="rtHost">Host / banda</option>
+              <option value="venue" data-i18n="rtVenue">Hotel / jagah</option>
+            </select></div>
+          <div><label for="hrCategory" data-i18n="reportCategory">Wajah ki qisam</label>
+            <select id="hrCategory"></select></div>
+          <div><label for="hrTableCode" data-i18n="reportTableCode">Table code (agar hai)</label>
+            <input id="hrTableCode" maxlength="20" placeholder="JBD-1234" autocapitalize="characters"></div>
+          <div><label for="hrVenue" data-i18n="reportVenueName">Hotel / jagah ka naam (agar hai)</label>
+            <input id="hrVenue" maxlength="90"></div>
+        </div>
+        <label for="hrReason" data-i18n="reportReason">Tafseel likho</label>
+        <textarea id="hrReason" maxlength="400" rows="3" required></textarea>
+        <p class="formError" id="hrError" role="alert" aria-live="assertive" hidden></p>
+        <button class="btn btnDanger" type="submit" data-i18n="reportBtn">Report bhejo</button>
+        <p class="note" id="hrDone" role="status" hidden></p>
+      </form>
+      <form id="reportStatusForm">
+        <label for="rsCode" data-i18n="reportStatusLabel">Report ka status dekho — report code likho</label>
+        <div class="row">
+          <input id="rsCode" maxlength="30" autocapitalize="characters">
+          <button class="btn btnGreen" type="submit" data-i18n="lookupBtn">Dekho</button>
+        </div>
+        <p class="hint" id="rsResult" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="blockedTitle">
+      <h3 id="blockedTitle" data-i18n="blockedTitle">Block kiye hue host</h3>
+      <p class="hint" data-i18n="blockedHint">Account ho to block server par save hota hai. Baghair account block sirf is device par rehta hai.</p>
+      <div id="blockedList"></div>
+    </section>
+
+    <section class="card" aria-labelledby="notifPrefTitle">
+      <h3 id="notifPrefTitle" data-i18n="notifTitle">Notifications</h3>
+      <p class="hint" data-i18n="notifEmailNote">Email notification abhi nahi hai, sirf yahan inbox mein aayegi (bell wala button).</p>
+      <label class="check"><input type="checkbox" id="guestNotifPref" checked>
+        <span data-i18n="notifPrefGuest">Is device par notification badge dikhao</span></label>
+    </section>
+
     <details class="more card">
-      <summary data-i18n="faqTitle">❓ Aam sawal</summary>
-      <div id="faqBody"></div>
+      <summary data-i18n="guidelinesTitle">Community usool</summary>
+      <div id="guidelinesBody"></div>
+    </details>
+    <details class="more card">
+      <summary data-i18n="faqTitle">Aam sawal</summary>
+      <div class="faqBody"></div>
     </details>
     <details class="more card">
       <summary data-i18n="privacyTitle">Privacy aur usool (Terms)</summary>
@@ -240,7 +440,7 @@
     </details>
 
     <section class="card" aria-labelledby="feedbackTitle">
-      <h2 id="feedbackTitle" data-i18n="feedbackTitle">⭐ Raaye do</h2>
+      <h3 id="feedbackTitle" data-i18n="feedbackTitle">Raaye do</h3>
       <p class="hint" data-i18n="feedbackHint">ChaiTable naya hai. Kya acha laga, kya mushkil laga? Naam/number nahi manga jata.</p>
       <form id="feedbackForm">
         <fieldset class="stars">
@@ -258,6 +458,7 @@
   <!-- ADMIN -->
   <section id="adminPanel" hidden aria-labelledby="adminTitle">
     <h2 class="secTitle" id="adminTitle">Moderation panel</h2>
+    <p class="note">Abhi ek owner key hai, alag roles team banne par. Phone number sirf yahan admin ko dikhta hai, public nahi.</p>
     <form id="adminForm" class="card">
       <label for="adminKey">Admin key</label>
       <div class="row">
@@ -271,8 +472,9 @@
 </main>
 
 <footer>
-  <p><strong>ChaiTable</strong> — <span data-i18n="footerLine">Jauharabad · Khushab · Chai akelay kyun?</span></p>
-  <p class="hint" data-i18n="footerNote">Free hai. Hotel partner nahi hain, sirf milne ki jaghein hain. Bill har koi apna.</p>
+  <p><img src="icon-192.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle;border-radius:8px">
+     <strong>ChaiTable</strong> — <span data-i18n="footerLine">Jauharabad · Khushab · Apni Table Dhundo. Apne Logon Se Milo.</span></p>
+  <p class="hint" data-i18n="footerNote">Free hai. Hotel partner nahi hain (ijazat pending), sirf milne ki jaghein hain. Bill har koi apna. Login lazmi nahi.</p>
   <p class="hint" id="iosHint" hidden data-i18n="iosHint">iPhone par app lagana hai to Share → “Add to Home Screen” dabao.</p>
 </footer>
 
