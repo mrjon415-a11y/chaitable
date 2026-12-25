@@ -950,3 +950,8 @@ Object.assign(I18N.ur,{brandSub:"پاکستان", cityAll:"پورا پاکستا
  customCityLabel:"اپنا شہر لکھو",
  noHotelsCity:"اس شہر کی جگہیں ابھی فہرست میں نہیں — اپنی جگہ خود لکھو",
 });
+
+/* User line 2026-12-25: shuruaat Jauharabad Khushab se */
+Object.assign(I18N.roman,{brandSub:"Shuruaat Jauharabad · Khushab se — ab pura Pakistan"});
+Object.assign(I18N.en,{brandSub:"Started in Jauharabad · Khushab — now all Pakistan"});
+Object.assign(I18N.ur,{brandSub:"شروعات جوہرآباد · خوشاب سے — اب پورا پاکستان"});
