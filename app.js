@@ -73,6 +73,9 @@ function errMsg(status, code) {
   if (code === "time_past" || code === "time_too_far") return t("errPast");
   if (code === "bad_time_range") return t("errBadTime");
   if (code === "prohibited_content") return t("errProhibited");
+  if (code === "contact_not_allowed") return t("errContact");
+  if (code === "age_confirmation_required") return t("errAgeConfirm");
+  if (code === "women_only_confirmation_required") return t("errWomenConfirm");
   if (code === "account_suspended") return t("errSuspended");
   if (code === "email_taken") return t("errEmailTaken");
   if (code === "under_18") return t("errUnder18");
@@ -246,11 +249,17 @@ async function uploadPhoto(file, purpose) {
       : /type|format|image/.test(String(data.error || "")) ? "type" : "fail";
     throw e;
   }
-  return {photoId: data.photoId, url: data.url || "", dataUrl};
+  if (data.uploadToken) { try { sessionStorage.setItem("ct_photo_tok_" + data.photoId, data.uploadToken); } catch {} }
+  return {photoId: data.photoId, uploadToken: data.uploadToken || "", url: data.url || "", dataUrl};
 }
 function deletePhotoQuiet(photoId) {
   if (!photoId) return;
-  api("/api/photo/" + encodeURIComponent(photoId), {method: "DELETE", body: {}}).catch(() => {});
+  let tok = "";
+  try { tok = sessionStorage.getItem("ct_photo_tok_" + photoId) || ""; } catch {}
+  api("/api/photo/" + encodeURIComponent(photoId),
+    {method: "DELETE", body: {}, headers: tok ? {"x-upload-token": tok} : {}})
+    .then(({data}) => { if (data && data.ok) { try { sessionStorage.removeItem("ct_photo_tok_" + photoId); } catch {} } })
+    .catch(() => {});
 }
 function initialsOf(name) {
   const parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
@@ -645,6 +654,9 @@ function openJoin(x) {
     <form id="joinForm">
       <label for="joinName">${esc(t("yourName"))}</label>
       <input id="joinName" maxlength="40" autocomplete="name" required value="${esc(prefill)}">
+      ${x.womenOnly ? `<p class="note">${esc(t("womenJoinNote"))}</p>
+      <label class="check"><input type="checkbox" id="joinWomenConfirm"> <span>${esc(t("womenConfirm"))}</span></label>` : ""}
+      <label class="check"><input type="checkbox" id="joinAgeConfirm"> <span>${esc(t("ageConfirm"))}</span></label>
       <p class="formError" id="joinError" role="alert" aria-live="assertive" hidden></p>
       <button class="btn btnGreen big full" type="submit" id="joinBtn">${esc(t("joinBtn"))}</button>
     </form>
@@ -660,9 +672,11 @@ function openJoin(x) {
     const name = $("#joinName").value.trim();
     const err = $("#joinError"), btn = $("#joinBtn");
     if (name.length < 2) { err.textContent = t("errName"); err.hidden = false; return; }
+    if (!$("#joinAgeConfirm").checked) { err.textContent = t("errAgeConfirm"); err.hidden = false; return; }
+    if (x.womenOnly && !$("#joinWomenConfirm").checked) { err.textContent = t("errWomenConfirm"); err.hidden = false; return; }
     btn.disabled = true; btn.textContent = t("joining");
     try {
-      const {status, data} = await api("/api/tables/" + x.code + "/join", {method: "POST", body: {name}});
+      const {status, data} = await api("/api/tables/" + x.code + "/join", {method: "POST", body: {name, ageConfirmed: true, womenOnlyConfirmed: !!x.womenOnly}});
       if (!data.ok) { err.textContent = errMsg(status, data.error); err.hidden = false; btn.disabled = false; btn.textContent = t("joinBtn"); return; }
       const st = data.status || "joined";
       addMine({kind: "seat", code: data.seatCode, tableCode: x.code, name,
@@ -800,7 +814,7 @@ function openReport(target) {
       if (data.ok) {
         $("#reportResult").innerHTML = data.reportCode
           ? `<p class="note">${esc(t("reportCodeNote"))}<br><span class="bigCode" dir="ltr" style="display:block;font-size:1.4rem">${esc(data.reportCode)}</span>${esc(t("reportStatusIs"))}: ${esc(data.status || "pending")}</p>`
-          : `<p class="note">${esc(t("reportDone"))}</p>`;
+          : `<p class="note">${esc(data.duplicate ? t("reportDuplicate") : t("reportDone"))}</p>`;
         toast(t("reportDone")); loadTables(false);
       } else {
         const er = $("#reportError"); er.textContent = errMsg(status, data.error); er.hidden = false;
@@ -1056,7 +1070,7 @@ async function submitCreate(e) {
       seats: Number($("#seatsSelect").value), capacity: Number($("#seatsSelect").value),
       isPublic: $("#publicSelect").value === "public",
       womenOnly: $("#womenOnlyInput").checked, clientId: createClientId,
-      ...(tablePhoto ? {imageId: tablePhoto.photoId} : {}),
+      ...(tablePhoto ? {imageId: tablePhoto.photoId, imageUploadToken: tablePhoto.uploadToken || ""} : {}),
     }});
     if (!data.ok) { show(errMsg(status, data.error)); return; }
     const x = data.table;
@@ -1948,7 +1962,7 @@ function init() {
       if (data.ok) {
         done.innerHTML = data.reportCode
           ? `${esc(t("reportCodeNote"))} <strong dir="ltr">${esc(data.reportCode)}</strong> · ${esc(t("reportStatusIs"))}: ${esc(data.status || "pending")}`
-          : esc(t("reportDone"));
+          : esc(data.duplicate ? t("reportDuplicate") : t("reportDone"));
         done.hidden = false; e.target.reset(); fillCategorySelects();
       } else { err.textContent = errMsg(status, data.error); err.hidden = false; }
     } catch { err.textContent = errMsg(0); err.hidden = false; }

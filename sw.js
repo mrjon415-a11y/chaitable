@@ -1,6 +1,6 @@
 /* ChaiTable service worker — app shell offline, API network-first */
-const VERSION = "chaitable-v4";
-const SHELL = ["./", "index.html", "app.css?v=4", "i18n.js?v=4", "api.js?v=4", "app.js?v=4",
+const VERSION = "chaitable-v5";
+const SHELL = ["./", "index.html", "app.css?v=5", "i18n.js?v=5", "api.js?v=5", "app.js?v=5",
   "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "venues/pak-continental-hotel-restaurant.html", "venues/al-usmania-restaurant.html", "venues/biryani-house.html", "venues/niazi-hotel.html", "venues/uk-hotel.html", "venues/style-restaurant.html", "venues/kbr-khushab.html", "venues/new-al-shams-restaurant.html", "venues/khan-hotel.html",
   "venues/al-shamas-hotel-old-bus-stand.html", "venues/khan-biryani-house.html",
@@ -19,11 +19,19 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
-  // API: network first, cached tables as offline fallback
+  // API: SIRF public tables/settings offline cache. Private/auth data
+  // (/api/me, notifications, blocks...) KABHI cache nahi — shared phone par
+  // doosre user ko pehle user ka data mil sakta tha (audit SEC-01, P0).
   if (url.hostname === API_HOST) {
-    e.respondWith(fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(VERSION).then(c => c.put(e.request, copy));
+    const publicApi = ["/api/tables", "/api/settings"].includes(url.pathname)
+      && !e.request.headers.has("Authorization");
+    if (!publicApi) return; // network only, koi cache fallback nahi
+    e.respondWith(fetch(e.request).then(async res => {
+      if (res.ok) {
+        const copy = res.clone();
+        const c = await caches.open(VERSION);
+        await c.put(e.request, copy);
+      }
       return res;
       }).catch(async () => (await caches.match(e.request)) ||
       new Response(JSON.stringify({ok: false, error: "offline"}),
