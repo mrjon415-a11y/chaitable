@@ -1,6 +1,6 @@
 /* ChaiTable service worker — app shell offline, API network-first */
-const VERSION = "chaitable-v2";
-const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const VERSION = "chaitable-v3";
+const SHELL = ["./", "index.html", "app.css?v=3", "app.js?v=3", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const API_HOST = "chaitable-api.qazifiaz704.workers.dev";
 
 self.addEventListener("install", e => {
