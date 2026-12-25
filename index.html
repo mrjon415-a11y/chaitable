@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mehfil — Jauharabad · Khushab | Strangers Today, Friends Tomorrow</title>
-<meta name="description" content="Jauharabad aur Khushab mein chai ki table join karo ya apni table banao. Login lazmi nahi, sirf code — account optional hai. Free hai, bill har koi apna, sirf public jagah.">
+<title>Mehfil — Pakistan | Strangers Today, Friends Tomorrow</title>
+<meta name="description" content="Pure Pakistan mein chai ki table join karo ya apni table banao. Login lazmi nahi, sirf code — account optional hai. Free hai, bill har koi apna, sirf public jagah.">
 <link rel="canonical" href="https://mrjon415-a11y.github.io/chaitable/">
 <meta name="theme-color" content="#14532d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://chaitable-api.qazifiaz704.workers.dev; connect-src 'self' https://chaitable-api.qazifiaz704.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mehfil — Jauharabad · Khushab">
+<meta property="og:title" content="Mehfil — Pakistan">
 <meta property="og:description" content="Strangers Today, Friends Tomorrow. Login lazmi nahi, sirf code. Account optional hai.">
 <meta property="og:url" content="https://mrjon415-a11y.github.io/chaitable/">
 <meta property="og:image" content="https://mrjon415-a11y.github.io/chaitable/og.png">
@@ -20,11 +20,11 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="app.css?v=10">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","name":"Mehfil","url":"https://mrjon415-a11y.github.io/chaitable/","inLanguage":["ur-Latn","en","ur"],"description":"Jauharabad aur Khushab mein chai table join karo ya banao. Login lazmi nahi, sirf code."},
-{"@type":"Organization","name":"Mehfil","url":"https://mrjon415-a11y.github.io/chaitable/","logo":"https://mrjon415-a11y.github.io/chaitable/icon-512.png","areaServed":["Jauharabad","Khushab"]}
+{"@type":"WebSite","name":"Mehfil","url":"https://mrjon415-a11y.github.io/chaitable/","inLanguage":["ur-Latn","en","ur"],"description":"Pure Pakistan mein chai table join karo ya banao. Login lazmi nahi, sirf code."},
+{"@type":"Organization","name":"Mehfil","url":"https://mrjon415-a11y.github.io/chaitable/","logo":"https://mrjon415-a11y.github.io/chaitable/icon-512.png","areaServed":"Pakistan"}
 ]}
 </script>
 </head>
@@ -38,7 +38,7 @@
     <img src="icon-192.png" alt="Mehfil logo" width="44" height="44">
     <div>
       <p class="brandName">Mehfil</p>
-      <p class="brandSub" data-i18n="brandSub">Jauharabad · Khushab</p>
+      <p class="brandSub" data-i18n="brandSub">Pakistan</p>
     </div>
   </div>
   <div class="topActions">
@@ -72,7 +72,7 @@
   <section id="tab-home" role="tabpanel" aria-labelledby="tabbtn-home">
     <div class="hero">
       <h1 data-i18n="heroTitle">Strangers Today, Friends Tomorrow</h1>
-      <p data-i18n="heroSub">Jauharabad aur Khushab mein chai, study, karobar ya doston ke liye table join karo — ya apni banao. Login lazmi nahi, sirf code. Account optional hai.</p>
+      <p data-i18n="heroSub">Pure Pakistan mein chai, study, karobar ya doston ke liye table join karo — ya apni banao. Login lazmi nahi, sirf code. Account optional hai.</p>
       <ul class="trust">
         <li data-i18n="trust1">Login lazmi nahi</li>
         <li data-i18n="trust2">Free hai</li>
@@ -80,10 +80,8 @@
         <li data-i18n="trust4">Sirf public jagah</li>
       </ul>
       <div class="heroCity" role="group" aria-label="City / Shehar">
-        <span data-i18n="heroCityLabel">Shehar chuno:</span>
-        <button type="button" class="chip chipLight" data-hero-city="all" aria-pressed="true" data-i18n="cityAll">Dono shehar</button>
-        <button type="button" class="chip chipLight" data-hero-city="jauharabad" aria-pressed="false">Jauharabad</button>
-        <button type="button" class="chip chipLight" data-hero-city="khushab" aria-pressed="false">Khushab</button>
+        <label for="heroCitySelect" data-i18n="heroCityLabel">Shehar chuno:</label>
+        <select id="heroCitySelect" class="heroCitySelect"></select>
       </div>
       <div class="heroBtns">
         <button type="button" class="btn btnAmber big" id="heroExplore" data-i18n="exploreTables">Tables dekho</button>
@@ -133,9 +131,10 @@
         <textarea id="descInput" maxlength="300" rows="2" data-i18n-ph="descPh" placeholder="Kis baat par milna hai, kon aa sakta hai…"></textarea>
         <fieldset>
           <legend data-i18n="qCity">Shehar?</legend>
-          <div class="row wrap">
-            <label class="pill"><input type="radio" name="city" value="jauharabad" checked> Jauharabad</label>
-            <label class="pill"><input type="radio" name="city" value="khushab"> Khushab</label>
+          <select id="citySelect"></select>
+          <div id="customCityWrap" hidden>
+            <label for="customCity" data-i18n="customCityLabel">Apna shehar likho</label>
+            <input id="customCity" maxlength="30" placeholder="Misaal: Gujar Khan">
           </div>
         </fieldset>
         <fieldset>
@@ -239,7 +238,7 @@
       <h2 class="secTitle" id="whyTitle" data-i18n="whyTitle">Mehfil kyun?</h2>
       <div class="whyGrid">
         <div class="card whyCard"><h3 data-i18n="why1T">Login lazmi nahi</h3><p data-i18n="why1">Code se sab chalta hai. Account sirf chaho to — history aur notifications ke liye.</p></div>
-        <div class="card whyCard"><h3 data-i18n="why2T">Apne shehar ke log</h3><p data-i18n="why2">Jauharabad aur Khushab ki asal jaghein, asal waqt, chhota group.</p></div>
+        <div class="card whyCard"><h3 data-i18n="why2T">Apne shehar ke log</h3><p data-i18n="why2">Tumhare shehar ki asal jaghein, asal waqt, chhota group.</p></div>
         <div class="card whyCard"><h3 data-i18n="why3T">Bill saaf, pehle din se</h3><p data-i18n="why3">Har koi apna bill. Na host par bojh, na mehmaan par.</p></div>
         <div class="card whyCard"><h3 data-i18n="why4T">Public aur group</h3><p data-i18n="why4">Sirf public jagah, group table, women-only option. Dating app nahi hai.</p></div>
       </div>
@@ -270,11 +269,7 @@
     <form id="exploreFilters" class="card filterCard" aria-label="Filters">
       <div class="grid3">
         <div><label for="fCity" data-i18n="fCity">Shehar</label>
-          <select id="fCity">
-            <option value="all" data-i18n="cityAll">Dono shehar</option>
-            <option value="jauharabad">Jauharabad</option>
-            <option value="khushab">Khushab</option>
-          </select></div>
+<select id="fCity"></select></div>
         <div><label for="fSearch" data-i18n="fSearch">Area / jagah / title dhundo</label>
           <input id="fSearch" type="search" data-i18n-ph="fSearchPh" placeholder="Main Bazaar, KBR, study…"></div>
         <div><label for="fCategory" data-i18n="categoryLabel">Category</label>
@@ -312,11 +307,9 @@
 
     <section id="venueDirectory" aria-labelledby="venuesTitle">
       <h2 class="secTitle" id="venuesTitle" data-i18n="venuesTitle">Hotel / jaghein directory</h2>
-      <p class="hint" data-i18n="hotelsHint">Jauharabad aur Khushab ke mashhoor hotel — jo pasand aaye, wahan apni chai table banao.</p>
+      <p class="hint" data-i18n="hotelsHint">Mashhoor chai jaghein — jo pasand aaye, wahan apni table banao. Apne shehar ki jagah na ho to "Apni jagah likho" se khud add karo.</p>
       <div class="filters" role="group" aria-label="Hotel city">
-        <button type="button" class="chip" data-hotel-city="all" aria-pressed="true" data-i18n="cityAll">Dono shehar</button>
-        <button type="button" class="chip" data-hotel-city="jauharabad" aria-pressed="false">Jauharabad</button>
-        <button type="button" class="chip" data-hotel-city="khushab" aria-pressed="false">Khushab</button>
+        <button type="button" class="chip" data-hotel-city="all" aria-pressed="true" data-i18n="cityAll">Pura Pakistan</button>
       </div>
       <div id="hotelList" class="venueGrid"></div>
       <p class="note" data-i18n="hotelNote">Ye hotel sirf milne ki mashhoor jaghein hain, Mehfil ke partner nahi hain — ijazat pending hai. Table hotel ki booking nahi hai — wahan ja kar apni chai ka bill khud dena hai, jagah na mile to qareebi hotel chale jao.</p>
@@ -328,7 +321,7 @@
             <div><label for="vrName" data-i18n="vrName">Hotel / jagah ka naam</label>
               <input id="vrName" maxlength="90" required></div>
             <div><label for="vrCity" data-i18n="fCity">Shehar</label>
-              <select id="vrCity"><option value="jauharabad">Jauharabad</option><option value="khushab">Khushab</option></select></div>
+              <select id="vrCity"></select></div>
             <div><label for="vrContact" data-i18n="vrContact">Rabta naam</label>
               <input id="vrContact" maxlength="60" required autocomplete="name"></div>
             <div><label for="vrPhone" data-i18n="vrPhone">Phone / WhatsApp</label>
@@ -352,7 +345,7 @@
       <button type="button" class="btn btnGreen" id="myLocBtn" data-i18n="myLoc">Meri location lagao</button>
       <span class="hint" data-i18n="myLocHint">Location sirf tumhare phone mein rehti hai, kahin bheji nahi jati.</span>
     </div>
-    <div id="map" role="region" aria-label="Map — Jauharabad Khushab tables aur hotel"></div>
+    <div id="map" role="region" aria-label="Map — Pakistan tables aur jaghein"></div>
     <p class="hint" data-i18n="mapApproxNote">Hotel pin asal jagah ke qareeb hai; apni likhi jagah ka pin sirf area dikhata hai — exact jagah table ki tafseel mein dekho.</p>
     <h3 class="secTitle small" data-i18n="nearTitle">Qareeb wali jaghein</h3>
     <div id="nearList"></div>
@@ -490,7 +483,7 @@
 
 <footer>
   <p><img src="icon-192.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle;border-radius:8px">
-     <strong>Mehfil</strong> — <span data-i18n="footerLine">Jauharabad · Khushab · Strangers Today, Friends Tomorrow</span></p>
+     <strong>Mehfil</strong> — <span data-i18n="footerLine">Pakistan · Strangers Today, Friends Tomorrow</span></p>
   <p class="hint" data-i18n="footerNote">Free hai. Hotel partner nahi hain (ijazat pending), sirf milne ki jaghein hain. Bill har koi apna. Login lazmi nahi.</p>
   <p class="hint" id="iosHint" hidden data-i18n="iosHint">iPhone par app lagana hai to Share → “Add to Home Screen” dabao.</p>
 </footer>
@@ -505,8 +498,8 @@
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="i18n.js?v=8" defer></script>
-<script src="api.js?v=8" defer></script>
-<script src="app.js?v=8" defer></script>
+<script src="i18n.js?v=10" defer></script>
+<script src="api.js?v=10" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>

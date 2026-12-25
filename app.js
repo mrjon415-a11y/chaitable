@@ -20,13 +20,56 @@ const HOTELS = [
   {name:"Jhal Chkiyan Taste", slug:"jhal-chkiyan-taste", city:"khushab", area:"78WW+949 area, Khushab", note:{roman:"Daal aur chicken broast",en:"Daal and chicken broast",ur:"دال اور چکن بروسٹ"}, hours:{roman:"Listing ke mutabiq 24 ghante khula, jaane se pehle confirm kar lo",en:"Per listing open 24 hours — confirm before you go",ur:"فہرست کے مطابق 24 گھنٹے کھلا، جانے سے پہلے تصدیق کر لو"}, lat:32.2920, lng:72.3380},
   {name:"Jhaal Chakian Ki Mashoor Daal", slug:"jhaal-chakian-ki-mashoor-daal", city:"khushab", area:"Sargodha–Mianwali Road, Khushab", note:{roman:"Mashoor daal, karak chai",en:"Famous daal, strong chai",ur:"مشہور دال، کڑک چائے"}, hours:{roman:"Listing ke mutabiq 9am–5pm, Jumma band — jaane se pehle confirm kar lo",en:"Per listing 9am–5pm, closed Friday — confirm before you go",ur:"فہرست کے مطابق 9am–5pm، جمعہ بند — جانے سے پہلے تصدیق کر لو"}, lat:32.2910, lng:72.3360},
   {name:"Haji Khurram Shahzad Lahori Dahi Bhally", slug:"haji-khurram-shahzad-lahori-dahi-bhally", city:"khushab", area:"Mianwali Road, Khushab", note:{roman:"Dahi bhallay aur chaat",en:"Dahi bhallay and chaat",ur:"دہی بھلے اور چاٹ"}, hours:{roman:"Listing ke mutabiq 9am–9pm, jaane se pehle confirm kar lo",en:"Per listing 9am–9pm — confirm before you go",ur:"فہرست کے مطابق 9am–9pm، جانے سے پہلے تصدیق کر لو"}, lat:32.2990, lng:72.3420},
+  /* User ne khud bataye 2026-12-25: Quetta chai wale dono adday */
+  {name:"Quetta Khushab Cafe (New Adda)", slug:"quetta-khushab-cafe-new-adda", city:"khushab", area:"New Adda, Khushab", note:{roman:"Quetta wali karak doodh patti chai, adda par baithne ki jagah",en:"Quetta-style strong doodh patti chai at the adda",ur:"کوئٹہ والی کڑک دودھ پتی چائے، اڈے پر بیٹھنے کی جگہ"}, lat:32.2960, lng:72.3440},
+  {name:"Quetta Khushab Cafe (Purana Adda)", slug:"quetta-khushab-cafe-purana-adda", city:"khushab", area:"Purana Adda, Khushab", note:{roman:"Quetta wali karak doodh patti chai, purana adda",en:"Quetta-style strong doodh patti chai, old adda",ur:"کوئٹہ والی کڑک دودھ پتی چائے، پرانا اڈا"}, lat:32.2985, lng:72.3475},
 ];
 const AREAS = {
   jauharabad:["Main Bazaar","Satellite Town","Civil Lines / Officers Colony","Model Town","Ghalla Mandi","Railway Station","DHQ Hospital Road","Khushab Road","Mianwali Road","Stadium Road","Bus Stand"],
   khushab:["Main Bazaar Khushab","Station Road","Jauharabad Road","Sargodha Road","Canal Road","THQ Hospital Road","Stadium Side","Purana Khushab","Bus Stand Khushab"],
 };
-const CITY_CENTER = {jauharabad:[32.291,72.279], khushab:[32.297,72.345]};
-const CITY_NAME = {jauharabad:"Jauharabad", khushab:"Khushab"};
+const CITIES_PK = [
+  ["karachi","Karachi",24.861,67.001],
+  ["lahore","Lahore",31.55,74.344],
+  ["islamabad","Islamabad",33.729,73.093],
+  ["rawalpindi","Rawalpindi",33.598,73.044],
+  ["faisalabad","Faisalabad",31.45,73.135],
+  ["multan","Multan",30.158,71.524],
+  ["peshawar","Peshawar",34.016,71.579],
+  ["quetta","Quetta",30.18,66.975],
+  ["gujranwala","Gujranwala",32.188,74.194],
+  ["sialkot","Sialkot",32.494,74.522],
+  ["hyderabad","Hyderabad",25.396,68.357],
+  ["bahawalpur","Bahawalpur",29.395,71.684],
+  ["sargodha","Sargodha",32.084,72.669],
+  ["sukkur","Sukkur",27.705,68.858],
+  ["larkana","Larkana",27.558,68.212],
+  ["sheikhupura","Sheikhupura",31.713,73.978],
+  ["jhang","Jhang",31.278,72.318],
+  ["sahiwal","Sahiwal",30.668,73.111],
+  ["okara","Okara",30.813,73.453],
+  ["gujrat","Gujrat",32.574,74.078],
+  ["kasur","Kasur",31.117,74.451],
+  ["rahim-yar-khan","Rahim Yar Khan",28.421,70.298],
+  ["wah-cantt","Wah Cantt",33.771,72.751],
+  ["dera-ghazi-khan","Dera Ghazi Khan",30.056,70.64],
+  ["mirpur","Mirpur (AJK)",33.148,73.751],
+  ["abbottabad","Abbottabad",34.149,73.199],
+  ["mardan","Mardan",34.198,72.044],
+  ["mingora","Mingora / Swat",34.771,72.36],
+  ["jauharabad","Jauharabad",32.291,72.279],
+  ["khushab","Khushab",32.297,72.345],
+];
+const CITY_CENTER = Object.fromEntries(CITIES_PK.map(c => [c[0], [c[2], c[3]]]));
+const CITY_NAME = Object.fromEntries(CITIES_PK.map(c => [c[0], c[1]]));
+function cityName(slug) {
+  if (!slug) return "";
+  return CITY_NAME[slug] || String(slug).split("-").map(x => x ? x[0].toUpperCase() + x.slice(1) : x).join(" ");
+}
+function cityOptions(sel, allLabel) {
+  return (allLabel ? `<option value="all">${allLabel}</option>` : "") +
+    CITIES_PK.map(c => `<option value="${c[0]}" ${sel === c[0] ? "selected" : ""}>${c[1]}</option>`).join("");
+}
 
 
 const CATEGORIES = ["chai-coffee","study","business","professional","board-games","cricket","book","friendship","other"];
@@ -155,11 +198,11 @@ function deviceHostId() {
 }
 function directionsUrl(table) {
   const hotel = HOTELS.find(h => h.name === venueOf(table) && h.city === table.city);
-  const q = hotel ? `${hotel.name} ${CITY_NAME[table.city]}` : `${venueOf(table)} ${table.landmark || ""} ${CITY_NAME[table.city]}`;
+  const q = hotel ? `${hotel.name} ${cityName(table.city)}` : `${venueOf(table)} ${table.landmark || ""} ${cityName(table.city)}`;
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 }
 function inviteText(table) {
-  return `${t("shareText")}\n${titleOf(table)}\n${fmtRange(table)} — ${venueOf(table)}, ${CITY_NAME[table.city]}\n${t("codeWord")}: ${table.code}\n${API}/t/${table.code}\n${t("shareJoin")}`;
+  return `${t("shareText")}\n${titleOf(table)}\n${fmtRange(table)} — ${venueOf(table)}, ${cityName(table.city)}\n${t("codeWord")}: ${table.code}\n${API}/t/${table.code}\n${t("shareJoin")}`;
 }
 function mine() { try { return JSON.parse(safeStore.get("ct_mine") || "[]"); } catch { return []; } }
 function saveMine(list) { safeStore.set("ct_mine", JSON.stringify(list.slice(0, 30))); }
@@ -344,7 +387,7 @@ function filteredTables() {
     }
     if (f.q) {
       const hay = [titleOf(x), venueOf(x), x.area, x.landmark, x.description, x.hostName,
-        CITY_NAME[x.city], catLabel(categoryOf(x))].join(" ").toLowerCase();
+        cityName(x.city), catLabel(categoryOf(x))].join(" ").toLowerCase();
       if (!hay.includes(f.q)) return false;
     }
     return true;
@@ -370,7 +413,7 @@ function tableCard(x, sample) {
         <h3 class="tcTitle">${esc(titleOf(x))}</h3>
         <div class="tcWhen">${esc(fmtRange(x))}</div>
         <p class="tcPlace">${esc(venueOf(x))}${x.landmark ? " — " + esc(x.landmark) : ""}</p>
-        <p class="tcMeta">${esc(CITY_NAME[x.city] || x.city)}${x.area ? " · " + esc(x.area) : ""} · ${esc(t("host"))}: ${esc(x.hostName)} · ${esc(hostStatusLabel(x))}</p>
+        <p class="tcMeta">${esc(cityName(x.city))}${x.area ? " · " + esc(x.area) : ""} · ${esc(t("host"))}: ${esc(x.hostName)} · ${esc(hostStatusLabel(x))}</p>
         <p class="tcMeta">${esc(drinkLabel(x.drink || "chai"))} · ${cap} ${esc(t("capacityWord"))} · ${left} ${esc(t("seatsLeftWord"))}${x.waitlistCount ? " · " + x.waitlistCount + " " + esc(t("waitlist")) : ""}</p>
         ${x.description ? `<p class="tcDesc">${esc(x.description)}</p>` : ""}
         ${x.accessibility ? `<p class="tcMeta">${esc(t("accessLabel"))}: ${esc(x.accessibility)}</p>` : ""}
@@ -526,14 +569,14 @@ function venueCard(h, small) {
       <h3>${esc(h.name)}</h3>
       <span class="badge ${partner ? "badgePartner" : "badgeNotPartner"}">${esc(partner ? t("partnerBadge") : t("notPartnerBadge"))}</span>
     </div></div>
-    <p class="tcMeta">${esc(h.area)} · ${esc(CITY_NAME[h.city])}</p>
+    <p class="tcMeta">${esc(h.area)} · ${esc(cityName(h.city))}</p>
     <p class="tcMeta">${esc(h.note[lang] || h.note.roman)}</p>
     ${small ? "" : `<p class="tcMeta"><strong>${esc(t("hoursLabel"))}:</strong> ${esc(hours)}</p>
     <p class="tcMeta"><strong>${esc(t("facilitiesLabel"))}:</strong> ${esc(t("facilitiesUnknown"))}</p>`}
     <div class="tcBtns">
       <button type="button" class="btn btnGreen" data-hotel="${esc(h.name)}">${esc(t("hereTable"))}</button>
       <a class="btn btnSoft" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + CITY_NAME[h.city])}">${esc(t("directions"))}</a>
+         href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + cityName(h.city))}">${esc(t("directions"))}</a>
       <a class="btn btnSoft" href="venues/${esc(h.slug)}.html">${esc(t("venueDetails"))}</a>
       ${small ? "" : `<button type="button" class="btn btnSoft" data-venue-report="${esc(h.name)}">${esc(t("venueReport"))}</button>`}
     </div></article>`;
@@ -619,7 +662,7 @@ function kabKahan(x) {
     <p class="hint" style="margin:0">${esc(t("kabKahan"))}</p>
     <h3 class="tcTitle">${esc(titleOf(x))}</h3>
     <div class="when">${esc(fmtRange(x))}</div>
-    <div class="where">${esc(venueOf(x))}${x.landmark ? " — " + esc(x.landmark) : ""}, ${esc(CITY_NAME[x.city] || x.city)}${x.area ? " · " + esc(x.area) : ""}</div>
+    <div class="where">${esc(venueOf(x))}${x.landmark ? " — " + esc(x.landmark) : ""}, ${esc(cityName(x.city))}${x.area ? " · " + esc(x.area) : ""}</div>
     <p class="tcMeta">${esc(t("host"))}: ${esc(x.hostName)} · ${esc(hostStatusLabel(x))} · ${esc(catLabel(categoryOf(x)))} · ${esc(drinkLabel(x.drink || "chai"))} · ${capacityOf(x)} ${esc(t("capacityWord"))} · ${seatsLeftOf(x)} ${esc(t("seatsLeftWord"))} · <span class="badge badgeCode">${esc(x.code)}</span></p>
     ${x.description ? `<p class="tcDesc">${esc(x.description)}</p>` : ""}
     ${x.accessibility ? `<p class="tcMeta">${esc(t("accessLabel"))}: ${esc(x.accessibility)}</p>` : ""}
@@ -647,7 +690,7 @@ function downloadIcs(x) {
     "UID:" + x.code + "@chaitable", "DTSTAMP:" + dt(Date.now()),
     "DTSTART:" + dt(x.startsAt), "DTEND:" + dt(x.endsAt || x.startsAt + 3600000),
     "SUMMARY:" + icsEscape("Mehfil " + x.code + " — " + titleOf(x)),
-    "LOCATION:" + icsEscape(venueOf(x) + ", " + (CITY_NAME[x.city] || x.city)),
+    "LOCATION:" + icsEscape(venueOf(x) + ", " + (cityName(x.city))),
     "DESCRIPTION:" + SITE + "?code=" + x.code,
     "BEGIN:VALARM", "TRIGGER:-PT60M", "ACTION:DISPLAY", "DESCRIPTION:Mehfil", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
@@ -975,12 +1018,24 @@ async function doLookup(code) {
 }
 
 /* ---------- create ---------- */
-function currentCity() { return document.querySelector('input[name="city"]:checked').value; }
+function currentCity() {
+  const sel = $("#citySelect");
+  if (sel && sel.value === "other") {
+    const txt = ($("#customCity").value || "").trim().toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+    return txt || "pakistan";
+  }
+  return sel ? sel.value : "lahore";
+}
 function fillPlaceSelects() {
   const city = currentCity();
-  $("#hotelSelect").innerHTML = HOTELS.filter(h => h.city === city)
-    .map(h => `<option value="${esc(h.name)}">${esc(h.name)} — ${esc(h.area)}</option>`).join("");
-  $("#areaSelect").innerHTML = AREAS[city].map(a => `<option>${esc(a)}</option>`).join("");
+  const hotels = HOTELS.filter(h => h.city === city);
+  $("#hotelSelect").innerHTML = hotels.length
+    ? hotels.map(h => `<option value="${esc(h.name)}">${esc(h.name)} — ${esc(h.area)}</option>`).join("")
+    : `<option value="">${esc(t("noHotelsCity"))}</option>`;
+  const areas = AREAS[city] || ["Main Bazaar","Station Road","Bus Stand","Cantt / Civil Lines","University Road","Model Town","Old City","New City"];
+  $("#areaSelect").innerHTML = areas.map(a => `<option>${esc(a)}</option>`).join("");
+  const cc = $("#customCityWrap"); if (cc) cc.hidden = !($("#citySelect") && $("#citySelect").value === "other");
 }
 function setPlaceTab(tab) {
   placeTab = tab;
@@ -1274,7 +1329,7 @@ function renderMapPins() {
   });
   tables.forEach(x => {
     const hotel = HOTELS.find(h => h.name === venueOf(x) && h.city === x.city);
-    const c = hotel ? [hotel.lat, hotel.lng] : CITY_CENTER[x.city];
+    const c = hotel ? [hotel.lat, hotel.lng] : (CITY_CENTER[x.city] || [30.375, 69.345]);
     const jitter = hotel ? [0, 0] : [(x.code.charCodeAt(4) % 10 - 5) * 0.0012, (x.code.charCodeAt(5) % 10 - 5) * 0.0012];
     const m = L.marker([c[0] + jitter[0], c[1] + jitter[1]],
       {icon: tableIcon, title: titleOf(x) + " — " + venueOf(x), alt: titleOf(x), keyboard: true}).addTo(map)
@@ -1371,6 +1426,15 @@ function applyLang() {
   const gb = $("#guidelinesBody");
   if (gb) gb.innerHTML = (I18N[lang].guidelinesBody || []).map(x => `<p>${esc(x)}</p>`).join("");
   $("#privacyBody").innerHTML = I18N[lang].privacy.map(x => `<p>${esc(x)}</p>`).join("");
+  [["#citySelect","lahore",false],["#fCity","all",true],["#heroCitySelect","all",true],["#vrCity","lahore",false]]
+    .forEach(([sel, def, all]) => {
+      const el = $(sel); if (!el) return;
+      const cur = el.value || def;
+      el.innerHTML = cityOptions(cur, all ? t("cityAll") : "") +
+        (sel === "#citySelect" ? `<option value="other" ${cur === "other" ? "selected" : ""}>${esc(t("otherCity"))}</option>` : "");
+      el.value = [...el.options].some(o => o.value === cur) ? cur : def;
+    });
+  fillPlaceSelects();
   fillCategorySelects(); updateAccountBtn(); updateCapacityOptions();
   renderQuickTimes(); renderCategories(); renderFeatured(); renderTables();
   renderHotels(); renderNearby(); renderNear(); renderBlocked();
@@ -1419,7 +1483,7 @@ function openAccount(mode) {
       <input id="authPassword" type="password" autocomplete="${isReg ? "new-password" : "current-password"}" required>
       ${isReg ? `<div class="grid2">
         <div><label for="authCity">${esc(t("cityLabel"))}</label>
-          <select id="authCity"><option value="jauharabad">Jauharabad</option><option value="khushab">Khushab</option></select></div>
+          <select id="authCity">${cityOptions("lahore")}</select></div>
         <div><label for="authDob">${esc(t("dobLabel"))}</label>
           <input id="authDob" type="date" required></div>
       </div>
@@ -1474,14 +1538,14 @@ async function renderProfile() {
   const myTables = (me && me.myTables) || [];
   const bookings = (me && me.myBookings) || [];
   const tableLine = x => `<div class="adminTable"><strong>${esc(titleOf(x))}</strong>
-    <p class="tcMeta">${esc(fmtRange(x))} · ${esc(venueOf(x))}, ${esc(CITY_NAME[x.city] || x.city)} ·
+    <p class="tcMeta">${esc(fmtRange(x))} · ${esc(venueOf(x))}, ${esc(cityName(x.city))} ·
     <span class="badge badgeCode">${esc(x.code)}</span> ${statusBadge(bookingStatusOf(x))}</p>
     <div class="tcBtns"><button type="button" class="btn btnSoft" data-profile-table="${esc(x.code)}">${esc(t("openTable"))}</button></div></div>`;
   wrap.innerHTML = `
     <section class="card">
       <div class="profileHead">${avatarHtml(u)}
         <div><h3>${esc(u.displayName || "")}</h3>
-        <p class="tcMeta">${esc(u.email || "")} · ${esc(CITY_NAME[u.city] || u.city || "")}</p></div>
+        <p class="tcMeta">${esc(u.email || "")} · ${esc(cityName(u.city))}</p></div>
       </div>
       <label for="pfPhotoInput">${esc(t("profilePhotoLabel"))}</label>
       <p class="hint">${esc(t("photoPublicNote"))}</p>
@@ -1496,10 +1560,7 @@ async function renderProfile() {
           <div><label for="pfName">${esc(t("displayNameLabel"))}</label>
             <input id="pfName" maxlength="40" value="${esc(u.displayName || "")}"></div>
           <div><label for="pfCity">${esc(t("cityLabel"))}</label>
-            <select id="pfCity">
-              <option value="jauharabad" ${u.city === "jauharabad" ? "selected" : ""}>Jauharabad</option>
-              <option value="khushab" ${u.city === "khushab" ? "selected" : ""}>Khushab</option>
-            </select></div>
+            <select id="pfCity">${cityOptions(u.city || "lahore")}</select></div>
         </div>
         <label for="pfIntro">${esc(t("introLabel"))}</label>
         <textarea id="pfIntro" maxlength="200" rows="2">${esc(u.intro || "")}</textarea>
@@ -1825,7 +1886,7 @@ function renderAdmin() {
   if (adminTab === "tables") {
     section = (data.tables || []).map(x => `<div class="adminTable">
       <strong>${esc(titleOf(x))}</strong><br>
-      <span class="badge badgeCode">${esc(x.code)}</span> ${esc(fmtRange(x))} — ${esc(venueOf(x))}, ${esc(CITY_NAME[x.city] || x.city)}
+      <span class="badge badgeCode">${esc(x.code)}</span> ${esc(fmtRange(x))} — ${esc(venueOf(x))}, ${esc(cityName(x.city))}
       · Host ${esc(x.hostName)} (${esc(hostStatusLabel(x))}) · Join ${(x.joiners || []).length}/${capacityOf(x)}
       ${bookingStatusOf(x) === "hidden" ? "· <b>CHHUPI</b>" : ""}${bookingStatusOf(x) === "ended" ? "· khatam" : ""}
       ${x.isPublic ? "" : "· private"} · Reports ${x.reportCount ?? 0} ${statusBadge(bookingStatusOf(x))}
@@ -1837,7 +1898,7 @@ function renderAdmin() {
       </div></div>`).join("") || "<p>Koi table nahi.</p>";
   } else if (adminTab === "users") {
     section = (data.users || []).map(u => `<div class="adminTable">
-      <strong>${esc(u.displayName || "")}</strong> · ${esc(u.email || "")} · ${esc(CITY_NAME[u.city] || u.city || "")}
+      <strong>${esc(u.displayName || "")}</strong> · ${esc(u.email || "")} · ${esc(cityName(u.city))}
       ${u.suspended ? "· <b>SUSPENDED</b>" : ""} ${u.emailVerified ? "· email verified" : "· email verification pending"}
       <div class="tcBtns">
         <button type="button" class="btn ${u.suspended ? "btnSoft" : "btnDanger"}"
@@ -1853,7 +1914,7 @@ function renderAdmin() {
     }).join("") || "<p>Koi booking nahi (ya purana backend).</p>";
   } else if (adminTab === "venues") {
     section = (data.venueRequests || []).map(v => `<div class="adminTable">
-      <strong>${esc(v.venueName || "")}</strong> · ${esc(CITY_NAME[v.city] || v.city || "")} · ${esc(v.status || "pending")}
+      <strong>${esc(v.venueName || "")}</strong> · ${esc(cityName(v.city))} · ${esc(v.status || "pending")}
       <p class="tcMeta">Rabta: ${esc(v.contactName || "")} · Phone (sirf admin): ${esc(v.phone || "")}</p>
       <p class="tcMeta">${esc(v.message || "")}</p>
       <div class="tcBtns">
@@ -1942,16 +2003,16 @@ function init() {
   $$(".langSwitch button").forEach(b => b.addEventListener("click", () => {
     lang = b.dataset.lang; safeStore.set("ct_lang", lang); applyLang();
   }));
-  $$("[data-hero-city]").forEach(b => b.addEventListener("click", () => {
-    heroCity = b.dataset.heroCity;
-    $$("[data-hero-city]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const heroSel = $("#heroCitySelect");
+  if (heroSel) heroSel.addEventListener("change", () => {
+    heroCity = heroSel.value;
     const f = $("#fCity"); if (f) f.value = heroCity;
     if (heroCity !== "all") {
-      const radio = document.querySelector(`input[name="city"][value="${heroCity}"]`);
-      if (radio) { radio.checked = true; fillPlaceSelects(); }
+      const cs = $("#citySelect");
+      if (cs && [...cs.options].some(o => o.value === heroCity)) { cs.value = heroCity; fillPlaceSelects(); }
     }
     renderFeatured(); renderNearby(); renderTables();
-  }));
+  });
   $("#heroExplore").addEventListener("click", () => switchTab("explore"));
   $("#heroHow").addEventListener("click", () =>
     $("#howSection").scrollIntoView({behavior: "smooth"}));
@@ -1980,7 +2041,10 @@ function init() {
     renderHotels();
   }));
   $$("[data-place-tab]").forEach(b => b.addEventListener("click", () => setPlaceTab(b.dataset.placeTab)));
-  $$('input[name="city"]').forEach(r => r.addEventListener("change", fillPlaceSelects));
+  const csEl = $("#citySelect");
+  if (csEl) csEl.addEventListener("change", fillPlaceSelects);
+  const ccEl = $("#customCity");
+  if (ccEl) ccEl.addEventListener("input", fillPlaceSelects);
   $("#createForm").addEventListener("submit", submitCreate);
   $("#lookupForm").addEventListener("submit", async e => {
     e.preventDefault();

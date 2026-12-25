@@ -1,11 +1,11 @@
 /* Mehfil service worker — app shell offline, API network-first */
-const VERSION = "chaitable-v8";
+const VERSION = "chaitable-v10";
 const SHELL = ["./", "index.html", "app.css?v=8", "i18n.js?v=8", "api.js?v=8", "app.js?v=8",
   "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "venues/pak-continental-hotel-restaurant.html", "venues/al-usmania-restaurant.html", "venues/biryani-house.html", "venues/niazi-hotel.html", "venues/uk-hotel.html", "venues/style-restaurant.html", "venues/kbr-khushab.html", "venues/new-al-shams-restaurant.html", "venues/khan-hotel.html",
   "venues/al-shamas-hotel-old-bus-stand.html", "venues/khan-biryani-house.html",
   "venues/foodmine.html", "venues/amin-dhodha-house.html", "venues/jhal-chkiyan-taste.html",
-  "venues/jhaal-chakian-ki-mashoor-daal.html", "venues/haji-khurram-shahzad-lahori-dahi-bhally.html"];
+  "venues/jhaal-chakian-ki-mashoor-daal.html", "venues/haji-khurram-shahzad-lahori-dahi-bhally.html", "venues/quetta-khushab-cafe-new-adda.html", "venues/quetta-khushab-cafe-purana-adda.html"];
 const API_HOST = "chaitable-api.qazifiaz704.workers.dev";
 
 self.addEventListener("install", e => {
