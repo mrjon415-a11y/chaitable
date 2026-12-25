@@ -1,6 +1,6 @@
 /* ChaiTable service worker — app shell offline, API network-first */
-const VERSION = "chaitable-v6";
-const SHELL = ["./", "index.html", "app.css?v=6", "i18n.js?v=6", "api.js?v=6", "app.js?v=6",
+const VERSION = "chaitable-v7";
+const SHELL = ["./", "index.html", "app.css?v=7", "i18n.js?v=7", "api.js?v=7", "app.js?v=7",
   "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "venues/pak-continental-hotel-restaurant.html", "venues/al-usmania-restaurant.html", "venues/biryani-house.html", "venues/niazi-hotel.html", "venues/uk-hotel.html", "venues/style-restaurant.html", "venues/kbr-khushab.html", "venues/new-al-shams-restaurant.html", "venues/khan-hotel.html",
   "venues/al-shamas-hotel-old-bus-stand.html", "venues/khan-biryani-house.html",

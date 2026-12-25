@@ -904,3 +904,14 @@ Object.assign(I18N.ur,{
   "اصول: صرف 18+، عوامی جگہ، گروپ ٹیبل، بل اپنا، یہ ڈیٹنگ ایپ نہیں ہے۔ غلط استعمال پر ٹیبل ہٹ سکتی ہے، اکاؤنٹ بند ہو سکتا ہے۔",
  ],
 });
+
+/* Slogan user choice 2026-12-25: Strangers Today, Friends Tomorrow */
+Object.assign(I18N.roman,{heroTitle:"Strangers Today, Friends Tomorrow",
+ footerLine:"Jauharabad · Khushab · Strangers Today, Friends Tomorrow",
+ pageTitle:"ChaiTable — Jauharabad · Khushab | Strangers Today, Friends Tomorrow"});
+Object.assign(I18N.en,{heroTitle:"Strangers Today, Friends Tomorrow",
+ footerLine:"Jauharabad · Khushab · Strangers Today, Friends Tomorrow",
+ pageTitle:"ChaiTable — Jauharabad · Khushab | Strangers Today, Friends Tomorrow"});
+Object.assign(I18N.ur,{heroTitle:"آج اجنبی، کل دوست۔",
+ footerLine:"جوہرآباد · خوشاب · آج اجنبی، کل دوست",
+ pageTitle:"چائے ٹیبل — جوہرآباد · خوشاب | آج اجنبی، کل دوست"});
