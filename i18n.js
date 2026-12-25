@@ -955,3 +955,10 @@ Object.assign(I18N.ur,{brandSub:"پاکستان", cityAll:"پورا پاکستا
 Object.assign(I18N.roman,{brandSub:"Shuruaat Jauharabad · Khushab se — ab pura Pakistan"});
 Object.assign(I18N.en,{brandSub:"Started in Jauharabad · Khushab — now all Pakistan"});
 Object.assign(I18N.ur,{brandSub:"شروعات جوہرآباد · خوشاب سے — اب پورا پاکستان"});
+
+Object.assign(I18N.roman,{khaasJagheinTitle:"Khaas jaghein — Jauharabad · Khushab",
+ khaasJagheinHint:"Shuruaat yahin se hui: Khushab ke Quetta Cafe (New Adda aur Purana Adda), KBR Khushab, aur Jauharabad ki mashhoor jagah. Yahan apni table banao."});
+Object.assign(I18N.en,{khaasJagheinTitle:"Featured places — Jauharabad · Khushab",
+ khaasJagheinHint:"Where it started: Khushab's Quetta Cafe (New Adda and Purana Adda), KBR Khushab, and a well-known Jauharabad place. Create your table here."});
+Object.assign(I18N.ur,{khaasJagheinTitle:"خاص جگہیں — جوہرآباد · خوشاب",
+ khaasJagheinHint:"شروعات یہیں سے ہوئی: خوشاب کے کوئٹہ کیفے (نیا اڈا اور پرانا اڈا)، KBR خوشاب، اور جوہرآباد کی مشہور جگہ۔ یہاں اپنی ٹیبل بناؤ۔"});

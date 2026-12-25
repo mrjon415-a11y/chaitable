@@ -490,12 +490,24 @@ function renderFeatured() {
     .sort((a, b) => a.startsAt - b.startsAt).slice(0, 3);
   wrap.innerHTML = featured.length ? featured.map(x => tableCard(x, false)).join("") : emptyTablesHtml();
   bindCardButtons(wrap); bindEmptyCreate(wrap);
+  renderKhaasJaghein();
   const showSample = tablesLoaded && tables.length === 0;
   $("#sampleWrap").hidden = !showSample;
   if (showSample) {
     $("#sampleList").innerHTML = sampleTables().map(x => tableCard(x, true)).join("");
     bindCardButtons($("#sampleList"));
   }
+}
+/* Khaas jaghein: shuruaat wale shehron ki mashhoor chai jaghein (user 2026-12-25) */
+function renderKhaasJaghein() {
+  const wrap = $("#khaasJaghein"); if (!wrap) return;
+  const slugs = ["quetta-khushab-cafe-new-adda", "quetta-khushab-cafe-purana-adda",
+                 "kbr-khushab", "pak-continental-hotel-restaurant"];
+  const list = slugs.map(sl => HOTELS.find(h => h.slug === sl)).filter(Boolean);
+  wrap.innerHTML = `<h3 class="secTitle">${esc(t("khaasJagheinTitle"))}</h3>
+    <p class="hint">${esc(t("khaasJagheinHint"))}</p>
+    <div class="venueGrid">${list.map(h => venueCard(h, true)).join("")}</div>`;
+  bindVenueButtons(wrap);
 }
 function renderTables() {
   const wrap = $("#tablesList"); if (!wrap) return;
@@ -592,8 +604,7 @@ function bindVenueButtons(root) {
 }
 function hotelTableGo(h) {
   switchTab("home");
-  const radio = document.querySelector(`input[name="city"][value="${h.city}"]`);
-  if (radio) radio.checked = true;
+  const cs = $("#citySelect"); if (cs) cs.value = h.city;
   fillPlaceSelects(); setPlaceTab("hotel");
   $("#hotelSelect").value = h.name;
   setTimeout(() => $("#createCard").scrollIntoView({behavior: "smooth"}), 60);

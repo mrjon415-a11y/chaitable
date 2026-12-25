@@ -1,5 +1,5 @@
 /* Mehfil service worker — app shell offline, API network-first */
-const VERSION = "chaitable-v11";
+const VERSION = "chaitable-v12";
 const SHELL = ["./", "index.html", "app.css?v=8", "i18n.js?v=8", "api.js?v=8", "app.js?v=8",
   "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "venues/pak-continental-hotel-restaurant.html", "venues/al-usmania-restaurant.html", "venues/biryani-house.html", "venues/niazi-hotel.html", "venues/uk-hotel.html", "venues/style-restaurant.html", "venues/kbr-khushab.html", "venues/new-al-shams-restaurant.html", "venues/khan-hotel.html",
