@@ -1,0 +1,3 @@
+Contact: https://github.com/mrjon415-a11y/chaitable/issues
+Preferred-Languages: ur, en
+Canonical: https://mrjon415-a11y.github.io/chaitable/.well-known/security.txt
