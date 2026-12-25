@@ -44,12 +44,12 @@ const CAT_ICON = {
 const VENUE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h2M8 11h2M8 15h2M12 7h0M12 11h0"/></svg>';
 
 
-let lang = localStorage.getItem("ct_lang") || "roman";
+let lang = new URLSearchParams(location.search).get("lang") || safeStore.get("ct_lang") || "roman";
 if (!I18N[lang]) lang = "roman";
 let tables = [], tablesLoaded = false, tablesError = false, lastFetch = 0;
 let cityFilter = "all", womenFilter = false, hotelCity = "all", placeTab = "hotel";
 let heroCity = "all", partnerVenues = [], notifications = [], unreadCount = 0;
-let accountUser = null; try { accountUser = JSON.parse(localStorage.getItem("ct_user") || "null"); } catch {}
+let accountUser = null; try { accountUser = JSON.parse(safeStore.get("ct_user") || "null"); } catch {}
 let serverBlocked = [], adminData = null, adminTab = "tables", currentTab = "home";
 let myPos = null, map = null, mapMarkers = [], adminKeyMem = "", rating = 0;
 let createClientId = null;
@@ -139,21 +139,30 @@ function fmtClock(ts) {
   h = h % 12 || 12;
   return h + ":" + String(d.getMinutes()).padStart(2, "0") + " " + ampm;
 }
-function localBlocked() { try { return JSON.parse(localStorage.getItem("ct_blocked_hosts") || "[]"); } catch { return []; } }
+function localBlocked() { try { return JSON.parse(safeStore.get("ct_blocked_hosts") || "[]"); } catch { return []; } }
 function blockedSet() {
   return new Set([...localBlocked(), ...serverBlocked].map(n => String(n).trim().toLowerCase()));
 }
-function isBlocked(x) { return blockedSet().has(String(x.hostName || "").trim().toLowerCase()); }
+function isBlocked(x) {
+  const set = blockedSet();
+  return (x.hostKey && set.has(String(x.hostKey).toLowerCase())) ||
+    set.has(String(x.hostName || "").trim().toLowerCase());
+}
+function deviceHostId() {
+  let id = safeStore.get("ct_host_id");
+  if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : "h" + Date.now() + Math.random()); safeStore.set("ct_host_id", id); }
+  return id;
+}
 function directionsUrl(table) {
   const hotel = HOTELS.find(h => h.name === venueOf(table) && h.city === table.city);
   const q = hotel ? `${hotel.name} ${CITY_NAME[table.city]}` : `${venueOf(table)} ${table.landmark || ""} ${CITY_NAME[table.city]}`;
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 }
 function inviteText(table) {
-  return `${t("shareText")}\n${titleOf(table)}\n${fmtRange(table)} — ${venueOf(table)}, ${CITY_NAME[table.city]}\n${t("codeWord")}: ${table.code}\n${SITE}?code=${table.code}\n${t("shareJoin")}`;
+  return `${t("shareText")}\n${titleOf(table)}\n${fmtRange(table)} — ${venueOf(table)}, ${CITY_NAME[table.city]}\n${t("codeWord")}: ${table.code}\n${API}/t/${table.code}\n${t("shareJoin")}`;
 }
-function mine() { try { return JSON.parse(localStorage.getItem("ct_mine") || "[]"); } catch { return []; } }
-function saveMine(list) { localStorage.setItem("ct_mine", JSON.stringify(list.slice(0, 30))); }
+function mine() { try { return JSON.parse(safeStore.get("ct_mine") || "[]"); } catch { return []; } }
+function saveMine(list) { safeStore.set("ct_mine", JSON.stringify(list.slice(0, 30))); }
 function addMine(entry) {
   const list = mine().filter(x => !(x.kind === entry.kind && x.code === entry.code));
   list.unshift(entry); saveMine(list);
@@ -293,12 +302,12 @@ async function loadTables(showSkeleton) {
     const {status, data} = await api("/api/tables");
     if (status !== 200 || !data.ok) throw new Error("bad");
     tables = data.tables || []; tablesLoaded = true; tablesError = false; lastFetch = Date.now();
-    localStorage.setItem("ct_cache", JSON.stringify({at: lastFetch, tables}));
+    safeStore.set("ct_cache", JSON.stringify({at: lastFetch, tables}));
   } catch {
     tablesError = true;
     if (!tablesLoaded) {
       try {
-        const c = JSON.parse(localStorage.getItem("ct_cache") || "null");
+        const c = JSON.parse(safeStore.get("ct_cache") || "null");
         if (c && c.tables) { tables = c.tables; tablesLoaded = true; }
       } catch {}
     }
@@ -386,7 +395,7 @@ function tableCard(x, sample) {
       <button type="button" class="btn btnSoft" data-invite="${esc(x.code)}" ${sample ? 'data-sample="1"' : ""}>${esc(t("invite"))}</button>
       <a class="btn btnSoft" href="${directionsUrl(x)}" target="_blank" rel="noopener">${esc(t("directions"))}</a>
       ${sample ? "" : `<button type="button" class="btn btnSoft" data-report="${esc(x.code)}">${esc(t("report"))}</button>
-      <button type="button" class="btn btnSoft" data-block="${esc(x.code)}" data-block-host="${esc(x.hostName)}">${esc(t("blockBtn"))}</button>`}
+      <button type="button" class="btn btnSoft" data-block="${esc(x.code)}" data-block-host="${esc(x.hostName)}" data-block-key="${esc(x.hostKey || "")}">${esc(t("blockBtn"))}</button>`}
     </div>
   </article>`;
 }
@@ -481,19 +490,21 @@ function bindCardButtons(root) {
   root.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () =>
     openReport({targetType: "table", tableCode: b.dataset.report})));
   root.querySelectorAll("[data-block]").forEach(b => b.addEventListener("click", () =>
-    blockHost(b.dataset.block, b.dataset.blockHost)));
+    blockHost(b.dataset.block, b.dataset.blockHost, b.dataset.blockKey)));
 }
-async function blockHost(tableCode, hostName) {
+async function blockHost(tableCode, hostName, hostKey) {
+  const key = hostKey || hostName;
   if (authToken()) {
     try {
       const {data} = await api("/api/block", {method: "POST", body: {tableCode}});
       if (!data.ok) { toast(t("errGeneric")); return; }
+      if (key && !serverBlocked.includes(key)) serverBlocked.push(key);
       if (hostName && !serverBlocked.includes(hostName)) serverBlocked.push(hostName);
       toast(t("blockServerDone"));
     } catch { toast(errMsg(0)); return; }
   } else {
     const list = localBlocked();
-    if (hostName && !list.includes(hostName)) { list.push(hostName); localStorage.setItem("ct_blocked_hosts", JSON.stringify(list)); }
+    if (key && !list.includes(key)) { list.push(key); safeStore.set("ct_blocked_hosts", JSON.stringify(list)); }
     toast(t("blockDeviceDone"));
   }
   renderTables(); renderFeatured(); renderBlocked();
@@ -585,7 +596,8 @@ function openSheet(title, html) {
   $("#sheetBody").innerHTML = html;
   const d = $("#sheet");
   if (!d.open) d.showModal();
-  const first = d.querySelector("input,button:not(#sheetClose),a.btn") || $("#sheetClose");
+  const first = d.querySelector("#sheetBody input:not([type=checkbox]):not([type=hidden]):not([type=file]), #sheetBody textarea, #sheetBody select")
+    || d.querySelector("#sheetBody button:not(#sheetClose)") || $("#sheetClose");
   setTimeout(() => first.focus({preventScroll:true}), 30);
 }
 function closeSheet() { const d = $("#sheet"); if (d.open) d.close(); }
@@ -625,13 +637,17 @@ function bindCal(root, x) {
   const b = root.querySelector("[data-cal]");
   if (b) b.addEventListener("click", () => downloadIcs(x));
 }
+function icsEscape(v) {
+  return String(v ?? "").replace(/\\/g, "\\\\").replace(/\r\n|\n|\r/g, "\\n")
+    .replace(/,/g, "\\,").replace(/;/g, "\\;");
+}
 function downloadIcs(x) {
   const dt = ts => new Date(ts).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ChaiTable//EN", "BEGIN:VEVENT",
     "UID:" + x.code + "@chaitable", "DTSTAMP:" + dt(Date.now()),
     "DTSTART:" + dt(x.startsAt), "DTEND:" + dt(x.endsAt || x.startsAt + 3600000),
-    "SUMMARY:ChaiTable " + x.code + " — " + titleOf(x),
-    "LOCATION:" + venueOf(x) + ", " + (CITY_NAME[x.city] || x.city),
+    "SUMMARY:" + icsEscape("ChaiTable " + x.code + " — " + titleOf(x)),
+    "LOCATION:" + icsEscape(venueOf(x) + ", " + (CITY_NAME[x.city] || x.city)),
     "DESCRIPTION:" + SITE + "?code=" + x.code,
     "BEGIN:VALARM", "TRIGGER:-PT60M", "ACTION:DISPLAY", "DESCRIPTION:ChaiTable", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
@@ -666,7 +682,7 @@ function openJoin(x) {
     </div>`);
   bindCal($("#sheetBody"), x);
   $("#joinReport").addEventListener("click", () => openReport({targetType: "table", tableCode: x.code}));
-  $("#joinBlock").addEventListener("click", async () => { await blockHost(x.code, x.hostName); closeSheet(); });
+  $("#joinBlock").addEventListener("click", async () => { await blockHost(x.code, x.hostName, x.hostKey); closeSheet(); });
   $("#joinForm").addEventListener("submit", async e => {
     e.preventDefault();
     const name = $("#joinName").value.trim();
@@ -733,14 +749,17 @@ function openInvite(x) {
       <a class="btn btnGreen" target="_blank" rel="noopener"
          href="https://wa.me/?text=${encodeURIComponent(text)}">${esc(t("whatsappInvite"))}</a>
       <button type="button" class="btn btnSoft" id="copyInvite">${esc(t("copyLink"))}</button>
+      ${navigator.share ? `<button type="button" class="btn btnSoft" id="shareInvite">${esc(t("shareBtn"))}</button>` : ""}
       <button type="button" class="btn btnAmber" id="posterBtn">${esc(t("poster"))}</button>
     </div>
-    <p class="hint" dir="ltr" style="overflow-wrap:anywhere">${esc(SITE + "?code=" + x.code)}</p>`);
+    <p class="hint" dir="ltr" style="overflow-wrap:anywhere">${esc(API + "/t/" + x.code)}</p>`);
   bindCal($("#sheetBody"), x);
   $("#copyInvite").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(text); toast(t("copied")); }
     catch { toast(SITE + "?code=" + x.code); }
   });
+  const sh = $("#shareInvite");
+  if (sh) sh.addEventListener("click", () => navigator.share({title: "ChaiTable", text}).catch(() => {}));
   $("#posterBtn").addEventListener("click", () => openPoster(x));
 }
 function openPoster(x) {
@@ -765,6 +784,8 @@ function openPoster(x) {
   else {
     const js = document.createElement("script");
     js.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+    js.integrity = "sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU";
+    js.crossOrigin = "anonymous";
     js.onload = drawQr; js.onerror = drawQr;
     document.head.appendChild(js);
   }
@@ -845,7 +866,7 @@ async function doLookup(code) {
     const j = $("#lkJoin"); if (j) j.addEventListener("click", () => openJoin(x));
     const i = $("#lkInvite"); if (i) i.addEventListener("click", () => openInvite(x));
     const r = $("#lkReport"); if (r) r.addEventListener("click", () => openReport({targetType: "table", tableCode: x.code}));
-    const bl = $("#lkBlock"); if (bl) bl.addEventListener("click", async () => { await blockHost(x.code, x.hostName); closeSheet(); });
+    const bl = $("#lkBlock"); if (bl) bl.addEventListener("click", async () => { await blockHost(x.code, x.hostName, x.hostKey); closeSheet(); });
   } else if (data.kind === "seat") {
     const st = data.myStatus || "joined";
     const ended = bookingStatusOf(x) === "ended";
@@ -1052,7 +1073,8 @@ async function submitCreate(e) {
   if (!$("#guidelinesCheck").checked) return show(t("errGuidelines"));
   if (!$("#ageCheck").checked) return show(t("errAge"));
   const startsAt = new Date($("#dateInput").value + "T" + $("#timeInput").value).getTime();
-  const endsAt = new Date($("#dateInput").value + "T" + $("#endTimeInput").value).getTime();
+  let endsAt = new Date($("#dateInput").value + "T" + $("#endTimeInput").value).getTime();
+  if (Number.isFinite(endsAt) && endsAt <= startsAt) endsAt += 24 * 3600 * 1000; // raat 11 -> 1 baje (agla din)
   if (!Number.isFinite(startsAt) || startsAt < Date.now() - 5 * 60000) return show(t("errPast"));
   if (!Number.isFinite(endsAt) || endsAt <= startsAt) return show(t("errBadTime"));
   const approvalMode = (document.querySelector('input[name="approvalMode"]:checked') || {}).value || "instant";
@@ -1069,7 +1091,7 @@ async function submitCreate(e) {
       drink: $("#drinkSelect").value, purpose: purposeMap[category] || "dosti",
       seats: Number($("#seatsSelect").value), capacity: Number($("#seatsSelect").value),
       isPublic: $("#publicSelect").value === "public",
-      womenOnly: $("#womenOnlyInput").checked, clientId: createClientId,
+      womenOnly: $("#womenOnlyInput").checked, clientId: createClientId, hostKey: deviceHostId(),
       ...(tablePhoto ? {imageId: tablePhoto.photoId, imageUploadToken: tablePhoto.uploadToken || ""} : {}),
     }});
     if (!data.ok) { show(errMsg(status, data.error)); return; }
@@ -1146,8 +1168,7 @@ async function renderMine() {
           (pending ? ` · ${pending} ${esc(t("st_pending"))}` : "") + `</span>`;
       } else {
         const st = data.myStatus || "joined";
-        el.innerHTML = statusBadge(bookingStatusOf(data.table) === "ended" ? "ended" : st) +
-          ` <span>${esc(t("st_" + st) !== "st_" + st ? t("st_" + st) : st)}</span>`;
+        el.innerHTML = statusBadge(bookingStatusOf(data.table) === "ended" ? "ended" : st);
         if (btns && st === "offered") {
           const b = document.createElement("button");
           b.type = "button"; b.className = "btn btnGreen"; b.textContent = t("claimSeat");
@@ -1179,7 +1200,7 @@ function renderBlocked() {
     : `<p class="hint">${esc(t("blockedEmpty"))}</p>`;
   wrap.querySelectorAll("[data-unblock]").forEach(b => b.addEventListener("click", async () => {
     const name = b.dataset.unblock;
-    localStorage.setItem("ct_blocked_hosts", JSON.stringify(localBlocked().filter(x => x !== name)));
+    safeStore.set("ct_blocked_hosts", JSON.stringify(localBlocked().filter(x => x !== name)));
     if (authToken() && serverBlocked.includes(name)) {
       try { await api("/api/unblock", {method: "POST", body: {hostName: name}}); } catch {}
       serverBlocked = serverBlocked.filter(x => x !== name);
@@ -1198,9 +1219,13 @@ function ensureLeaflet() {
     const css = document.createElement("link");
     css.rel = "stylesheet";
     css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    css.integrity = "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H";
+    css.crossOrigin = "anonymous";
     document.head.appendChild(css);
     const js = document.createElement("script");
     js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.integrity = "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH";
+    js.crossOrigin = "anonymous";
     js.onload = () => resolve();
     js.onerror = () => { leafletPromise = null; reject(new Error("leaflet")); };
     document.head.appendChild(js);
@@ -1231,20 +1256,32 @@ function renderMapPins() {
   mapMarkers.forEach(m => m.remove()); mapMarkers = [];
   const hotelIcon = L.divIcon({className: "", html: '<div class="hotelPin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h20"/></svg></div>', iconSize: [34, 34]});
   const tableIcon = L.divIcon({className: "", html: '<div class="tablePin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 10h2a3 3 0 0 1 0 6h-2"/></svg></div>', iconSize: [34, 34]});
+  const popupBtn = (html, label, fn) => {
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.addEventListener("click", fn);
+    div.appendChild(document.createElement("br")); div.appendChild(b);
+    return div;
+  };
   HOTELS.forEach(h => {
-    const m = L.marker([h.lat, h.lng], {icon: hotelIcon}).addTo(map)
-      .bindPopup(`<strong>${esc(h.name)}</strong><br>${esc(h.area)}<br>
-        <button type="button" onclick="window.__hotelTable('${esc(h.name)}')">${esc(t("hereTable"))}</button>`);
+    const m = L.marker([h.lat, h.lng], {icon: hotelIcon, title: h.name + " — " + h.area, alt: h.name, keyboard: true})
+      .addTo(map)
+      .bindPopup(popupBtn(`<strong>${esc(h.name)}</strong><br>${esc(h.area)}`, t("hereTable"), () => hotelTableGo(h)));
+    const el = m.getElement(); if (el) el.setAttribute("aria-label", h.name + " — " + h.area);
     mapMarkers.push(m);
   });
   tables.forEach(x => {
     const hotel = HOTELS.find(h => h.name === venueOf(x) && h.city === x.city);
     const c = hotel ? [hotel.lat, hotel.lng] : CITY_CENTER[x.city];
     const jitter = hotel ? [0, 0] : [(x.code.charCodeAt(4) % 10 - 5) * 0.0012, (x.code.charCodeAt(5) % 10 - 5) * 0.0012];
-    const m = L.marker([c[0] + jitter[0], c[1] + jitter[1]], {icon: tableIcon}).addTo(map)
-      .bindPopup(`<strong>${esc(titleOf(x))}</strong><br>${esc(fmtRange(x))}<br>${esc(venueOf(x))}<br>${esc(x.code)} ·
-        ${seatsLeftOf(x)} ${esc(t("seatsLeft"))}<br>
-        <button type="button" onclick="window.__joinCode('${esc(x.code)}')">${esc(t("join"))}</button>`);
+    const m = L.marker([c[0] + jitter[0], c[1] + jitter[1]],
+      {icon: tableIcon, title: titleOf(x) + " — " + venueOf(x), alt: titleOf(x), keyboard: true}).addTo(map)
+      .bindPopup(popupBtn(`<strong>${esc(titleOf(x))}</strong><br>${esc(fmtRange(x))}<br>${esc(venueOf(x))}<br>${esc(x.code)} ·
+        ${seatsLeftOf(x)} ${esc(t("seatsLeft"))}${hotel ? "" : "<br>" + esc(t("mapApproxPin"))}`,
+        t("join"), () => openJoin(x)));
+    const el = m.getElement(); if (el) el.setAttribute("aria-label", titleOf(x) + " — " + venueOf(x));
     mapMarkers.push(m);
   });
   if (myPos) {
@@ -1314,6 +1351,14 @@ function updateAccountBtn() {
 }
 function applyLang() {
   document.documentElement.lang = lang === "ur" ? "ur" : lang === "en" ? "en" : "ur-Latn";
+  document.title = t("pageTitle");
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute("content", t("pageDesc"));
+  try {
+    const u = new URL(location.href);
+    if (lang === "roman") u.searchParams.delete("lang"); else u.searchParams.set("lang", lang);
+    history.replaceState(null, "", u);
+  } catch {}
   document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
   $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   $$("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
@@ -1337,10 +1382,10 @@ function applyLang() {
 
 /* ---------- account (optional) + notifications ---------- */
 function setAccount(token, user) {
-  if (token) localStorage.setItem("ct_token", token);
+  if (token) safeStore.set("ct_token", token);
   accountUser = user || null;
-  if (user) localStorage.setItem("ct_user", JSON.stringify(user));
-  else localStorage.removeItem("ct_user");
+  if (user) safeStore.set("ct_user", JSON.stringify(user));
+  else safeStore.remove("ct_user");
   updateAccountBtn();
   const hn = $("#hostName");
   if (hn && user && !hn.value) hn.value = user.displayName || "";
@@ -1395,7 +1440,7 @@ function openAccount(mode) {
       const dob = new Date(body.dob);
       const age = (Date.now() - dob.getTime()) / (365.25 * 86400000);
       if (!body.dob || age < 18) { err.textContent = t("errUnder18"); err.hidden = false; return; }
-      if (body.password.length < 8) { err.textContent = t("errWeakPassword"); err.hidden = false; return; }
+      if (body.password.length < 12) { err.textContent = t("errWeakPassword"); err.hidden = false; return; }
     }
     try {
       const {status, data} = await api(isReg ? "/api/auth/register" : "/api/auth/login",
@@ -1422,7 +1467,7 @@ async function renderProfile() {
   let me = null;
   try {
     const {status, data} = await api("/api/me");
-    if (status === 401) { setAccount("", null); localStorage.removeItem("ct_token"); renderProfile(); return; }
+    if (status === 401) { setAccount("", null); safeStore.remove("ct_token"); renderProfile(); return; }
     if (data.ok) { me = data; if (data.user) setAccount(null, data.user); }
   } catch {}
   const u = (me && me.user) || accountUser;
@@ -1534,7 +1579,7 @@ async function renderProfile() {
   });
   $("#pfLogout").addEventListener("click", async () => {
     try { await api("/api/auth/logout", {method: "POST", body: {}}); } catch {}
-    localStorage.removeItem("ct_token"); setAccount("", null);
+    safeStore.remove("ct_token"); setAccount("", null);
     serverBlocked = []; switchTab("home"); refreshNotifications(); renderTables(); renderFeatured();
   });
   $("#deleteForm").addEventListener("submit", async e => {
@@ -1544,13 +1589,13 @@ async function renderProfile() {
       const {status, data} = await api("/api/auth/delete",
         {method: "POST", body: {password: $("#delPassword").value}});
       if (data.ok) {
-        localStorage.removeItem("ct_token"); setAccount("", null);
+        safeStore.remove("ct_token"); setAccount("", null);
         toast(t("deleteAccount") + " ✓"); switchTab("home"); refreshNotifications();
       } else { const er = $("#delError"); er.textContent = errMsg(status, data.error); er.hidden = false; }
     } catch { toast(errMsg(0)); }
   });
 }
-function notifPrefOn() { return localStorage.getItem("ct_notif_pref") !== "off"; }
+function notifPrefOn() { return safeStore.get("ct_notif_pref") !== "off"; }
 function updateBell() {
   const badge = $("#bellBadge"); if (!badge) return;
   const show = notifPrefOn() && unreadCount > 0;
@@ -1617,13 +1662,24 @@ async function openNotifications() {
 }
 
 /* ---------- feedback / admin ---------- */
-function renderStars() {
+function renderStars(focusStar) {
   $("#starRow").innerHTML = [1, 2, 3, 4, 5].map(n =>
-    `<button type="button" class="starBtn" role="radio" aria-checked="${rating >= n}"
+    `<button type="button" class="starBtn" role="radio" aria-checked="${rating === n}"
+       tabindex="${(rating || 1) === n ? 0 : -1}"
        aria-label="${n}" data-star="${n}">${rating >= n ? "★" : "☆"}</button>`).join("");
-  $$("#starRow [data-star]").forEach(b => b.addEventListener("click", () => {
-    rating = Number(b.dataset.star); renderStars();
-  }));
+  $$("#starRow [data-star]").forEach(b => {
+    b.addEventListener("click", () => { rating = Number(b.dataset.star); renderStars(); });
+    b.addEventListener("keydown", e => {
+      const cur = Number(b.dataset.star);
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = Math.min(5, cur + 1);
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = Math.max(1, cur - 1);
+      else if (e.key === "Home") next = 1;
+      else if (e.key === "End") next = 5;
+      if (next !== null) { e.preventDefault(); rating = next; renderStars(next); }
+    });
+  });
+  if (focusStar) { const el = $(`#starRow [data-star="${focusStar}"]`); if (el) el.focus(); }
 }
 
 async function loadAdmin() {
@@ -1884,7 +1940,7 @@ function init() {
     });
   });
   $$(".langSwitch button").forEach(b => b.addEventListener("click", () => {
-    lang = b.dataset.lang; localStorage.setItem("ct_lang", lang); applyLang();
+    lang = b.dataset.lang; safeStore.set("ct_lang", lang); applyLang();
   }));
   $$("[data-hero-city]").forEach(b => b.addEventListener("click", () => {
     heroCity = b.dataset.heroCity;
@@ -1983,7 +2039,7 @@ function init() {
   const guestPref = $("#guestNotifPref");
   guestPref.checked = notifPrefOn();
   guestPref.addEventListener("change", () => {
-    localStorage.setItem("ct_notif_pref", guestPref.checked ? "on" : "off");
+    safeStore.set("ct_notif_pref", guestPref.checked ? "on" : "off");
     updateBell();
   });
   $("#myLocBtn").addEventListener("click", () => {

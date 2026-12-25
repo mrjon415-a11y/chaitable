@@ -3,7 +3,14 @@
    authToken yahan hai taake api() har jagah ek jaisa Authorization bheje. */
 const API = "https://chaitable-api.qazifiaz704.workers.dev";
 const SITE = "https://mrjon415-a11y.github.io/chaitable/";
-const authToken = () => localStorage.getItem("ct_token") || "";
+/* safeStore: localStorage band/quota par bhi site na rukay (audit REL-01) */
+const _memStore = new Map();
+const safeStore = {
+  get(k) { try { return localStorage.getItem(k); } catch { return _memStore.has(k) ? _memStore.get(k) : null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { _memStore.set(k, v); } },
+  remove(k) { try { localStorage.removeItem(k); } catch {} _memStore.delete(k); },
+};
+const authToken = () => safeStore.get("ct_token") || "";
 /* Token localStorage mein hai (optional account). XSS risk kam karne ke liye
    har user/server string esc() se guzarti hai; token kabhi DOM mein nahi likha jata. */
 async function api(path, opts = {}) {

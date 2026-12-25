@@ -271,3 +271,7 @@ img{max-width:100%}
 #map{display:flex;align-items:center;justify-content:center;text-align:center;
   color:var(--muted);font-weight:600;padding:12px}
 #map.leaflet-container{display:block;padding:0}
+
+/* Urdu nav legibility (audit I18N-01) */
+html[lang="ur"] .tabs [role="tab"]{font-size:.82rem;font-weight:700}
+.hotelPin,.tablePin{min-width:34px;min-height:34px;display:flex;align-items:center;justify-content:center}

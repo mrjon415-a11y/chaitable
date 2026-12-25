@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /#admin
 Sitemap: https://mrjon415-a11y.github.io/chaitable/sitemap.xml

@@ -1,6 +1,6 @@
 /* ChaiTable service worker — app shell offline, API network-first */
-const VERSION = "chaitable-v5";
-const SHELL = ["./", "index.html", "app.css?v=5", "i18n.js?v=5", "api.js?v=5", "app.js?v=5",
+const VERSION = "chaitable-v6";
+const SHELL = ["./", "index.html", "app.css?v=6", "i18n.js?v=6", "api.js?v=6", "app.js?v=6",
   "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "venues/pak-continental-hotel-restaurant.html", "venues/al-usmania-restaurant.html", "venues/biryani-house.html", "venues/niazi-hotel.html", "venues/uk-hotel.html", "venues/style-restaurant.html", "venues/kbr-khushab.html", "venues/new-al-shams-restaurant.html", "venues/khan-hotel.html",
   "venues/al-shamas-hotel-old-bus-stand.html", "venues/khan-biryani-house.html",
@@ -44,12 +44,18 @@ self.addEventListener("fetch", e => {
       (await caches.match(e.request)) || caches.match("index.html")));
     return;
   }
-  // static + CDN (Leaflet/QR): cache first, refresh in background
+  // static + CDN (Leaflet/QR/tiles): sirf allowlist hosts, cache bounded
+  const cacheable = url.origin === self.location.origin ||
+    ["unpkg.com", "cdnjs.cloudflare.com", "tile.openstreetmap.org"].includes(url.hostname);
+  if (!cacheable) return;
   e.respondWith(caches.match(e.request).then(hit => {
-    const net = fetch(e.request).then(res => {
+    const net = fetch(e.request).then(async res => {
       if (res.ok || res.type === "opaque") {
         const copy = res.clone();
-        caches.open(VERSION).then(c => c.put(e.request, copy));
+        const c = await caches.open(VERSION);
+        await c.put(e.request, copy);
+        const keys = await c.keys();
+        if (keys.length > 160) await Promise.all(keys.slice(0, keys.length - 160).map(k => c.delete(k)));
       }
       return res;
     }).catch(() => hit);

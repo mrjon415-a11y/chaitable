@@ -7,16 +7,20 @@
 <meta name="description" content="Jauharabad aur Khushab mein chai ki table join karo ya apni table banao. Login lazmi nahi, sirf code — account optional hai. Free hai, bill har koi apna, sirf public jagah.">
 <link rel="canonical" href="https://mrjon415-a11y.github.io/chaitable/">
 <meta name="theme-color" content="#14532d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://chaitable-api.qazifiaz704.workers.dev; connect-src 'self' https://chaitable-api.qazifiaz704.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ChaiTable — Jauharabad · Khushab">
 <meta property="og:description" content="Apni Table Dhundo. Apne Logon Se Milo. Login lazmi nahi, sirf code. Account optional hai.">
 <meta property="og:url" content="https://mrjon415-a11y.github.io/chaitable/">
-<meta property="og:image" content="https://mrjon415-a11y.github.io/chaitable/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mrjon415-a11y.github.io/chaitable/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"ChaiTable","url":"https://mrjon415-a11y.github.io/chaitable/","inLanguage":["ur-Latn","en","ur"],"description":"Jauharabad aur Khushab mein chai table join karo ya banao. Login lazmi nahi, sirf code."},
@@ -59,6 +63,7 @@
     <button role="tab" id="tabbtn-map" aria-controls="tab-map" aria-selected="false" tabindex="-1" data-tab="map"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span data-i18n="tabMap">Map</span></button>
     <button role="tab" id="tabbtn-mine" aria-controls="tab-mine" aria-selected="false" tabindex="-1" data-tab="mine"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span data-i18n="tabMine">Meri tables</span></button>
     <button role="tab" id="tabbtn-help" aria-controls="tab-help" aria-selected="false" tabindex="-1" data-tab="help"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg><span data-i18n="navHelp">Madad</span></button>
+    <button role="tab" id="tabbtn-profile" aria-controls="tab-profile" aria-selected="false" tabindex="-1" data-tab="profile"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i18n="profileTitle">Mera account</span></button>
   </div>
 </nav>
 
@@ -150,9 +155,9 @@
           </div>
           <div id="placeCustomWrap" hidden>
             <label for="customPlace" data-i18n="customLabel">Apni jagah (hotel, dhaba, bazaar…)</label>
-            <input id="customPlace" maxlength="90" placeholder="Ali Chai Dhaba, Bus Stand ke samne">
+            <input id="customPlace" maxlength="90" data-i18n-ph="customPlacePh" placeholder="Ali Chai Dhaba, Bus Stand ke samne">
             <label for="customLandmark" data-i18n="landmarkLabel">Pehchan / nishani (chaaho to)</label>
-            <input id="customLandmark" maxlength="90" placeholder="Neelay board wali dukaan, masjid ke samne">
+            <input id="customLandmark" maxlength="90" data-i18n-ph="customLandmarkPh" placeholder="Neelay board wali dukaan, masjid ke samne">
           </div>
           <p class="hint" data-i18n="placeSafety">Sirf public jagah likho — hotel, dhaba, bazaar, park. Ghar ka address kabhi mat likho.</p>
         </fieldset>
@@ -199,7 +204,7 @@
                 <option value="coffee" data-i18n="coffee">Coffee</option>
                 <option value="both" data-i18n="both">Chai ya coffee</option>
               </select></div>
-            <div><label for="seatsSelect" id="seatsLabel">Kul seat (3–8)</label>
+            <div><label for="seatsSelect" id="seatsLabel">Guest seat, host ke ilawa (3–8)</label>
               <select id="seatsSelect"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
             <div><label for="publicSelect" data-i18n="publicLabel">Table kis ko dikhe?</label>
               <select id="publicSelect">
@@ -347,7 +352,8 @@
       <button type="button" class="btn btnGreen" id="myLocBtn" data-i18n="myLoc">Meri location lagao</button>
       <span class="hint" data-i18n="myLocHint">Location sirf tumhare phone mein rehti hai, kahin bheji nahi jati.</span>
     </div>
-    <div id="map" role="application" aria-label="Map"></div>
+    <div id="map" role="region" aria-label="Map — Jauharabad Khushab tables aur hotel"></div>
+    <p class="hint" data-i18n="mapApproxNote">Hotel pin asal jagah ke qareeb hai; apni likhi jagah ka pin sirf area dikhata hai — exact jagah table ki tafseel mein dekho.</p>
     <h3 class="secTitle small" data-i18n="nearTitle">Qareeb wali jaghein</h3>
     <div id="nearList"></div>
   </section>
@@ -360,7 +366,7 @@
   </section>
 
   <!-- PROFILE (account, nav mein nahi) -->
-  <section id="tab-profile" aria-labelledby="profileTitle" hidden>
+  <section id="tab-profile" role="tabpanel" aria-labelledby="tabbtn-profile" hidden>
     <h2 class="secTitle" id="profileTitle" data-i18n="profileTitle">Mera account</h2>
     <div id="profileBody"></div>
   </section>
@@ -499,8 +505,8 @@
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="i18n.js?v=5" defer></script>
-<script src="api.js?v=5" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="i18n.js?v=6" defer></script>
+<script src="api.js?v=6" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
