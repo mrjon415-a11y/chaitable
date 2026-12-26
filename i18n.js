@@ -1007,3 +1007,16 @@ Object.assign(I18N.ur,{hostPresentLabel:"میں ابھی جگہ پر موجود 
  hostPresentHint:"یہ ٹک کرو تو تمہاری ٹیبل پر سب کو \"میزبان جگہ پر ہے\" دکھے گا۔ اپنی ٹیبل کی تصویر بھی لگاؤ، بھروسا بڑھے گا۔",
  hostPresentBadge:"میزبان جگہ پر ہے",
  tablePhotoLabel:"اپنی ٹیبل کی تصویر لگاؤ (چاہو تو) — اصل تصویر، بھروسا بڑھے گا"});
+
+Object.assign(I18N.roman,{heroLocate:"📍 Mera shehar khud pehchano",
+ locateFinding:"Shehar dhoond rahe hain… location ki ijazat do.",
+ locateDone:"Tumhara shehar: {city} — ab isi shehar ki tables dikhengi.",
+ locateFail:"Shehar nahi mila — upar list se khud chun lo."});
+Object.assign(I18N.en,{heroLocate:"📍 Detect my city",
+ locateFinding:"Finding your city… allow location.",
+ locateDone:"Your city: {city} — now showing this city's tables.",
+ locateFail:"City not found — pick it from the list above."});
+Object.assign(I18N.ur,{heroLocate:"📍 میرا شہر خود پہچانو",
+ locateFinding:"شہر ڈھونڈ رہے ہیں… لوکیشن کی اجازت دو۔",
+ locateDone:"تمہارا شہر: {city} — اب اسی شہر کی ٹیبلز دکھیں گی۔",
+ locateFail:"شہر نہیں ملا — اوپر فہرست سے خود چن لو۔"});

@@ -2018,7 +2018,7 @@ function init() {
   }));
   const heroSel = $("#heroCitySelect");
   if (heroSel) heroSel.addEventListener("change", () => {
-    heroCity = heroSel.value;
+    heroCity = heroSel.value; safeStore.set("ct_city", heroCity);
     const f = $("#fCity"); if (f) f.value = heroCity;
     if (heroCity !== "all") {
       const cs = $("#citySelect");
@@ -2026,6 +2026,20 @@ function init() {
     }
     renderFeatured(); renderNearby(); renderTables();
   });
+  const locateBtn = $("#heroLocate");
+  if (locateBtn) locateBtn.addEventListener("click", () => detectMyCity(true));
+  const savedCity = safeStore.get("ct_city");
+  if (savedCity && heroSel && [...heroSel.options].some(o => o.value === savedCity)) {
+    heroSel.value = savedCity; heroCity = savedCity;
+    const f2 = $("#fCity"); if (f2) f2.value = savedCity;
+    const cs2 = $("#citySelect");
+    if (cs2 && [...cs2.options].some(o => o.value === savedCity)) { cs2.value = savedCity; fillPlaceSelects(); }
+    renderFeatured(); renderNearby(); renderTables();
+  } else if (navigator.permissions && navigator.geolocation) {
+    navigator.permissions.query({name: "geolocation"}).then(p => {
+      if (p.state === "granted") detectMyCity(false);
+    }).catch(() => {});
+  }
   $("#heroExplore").addEventListener("click", () => switchTab("explore"));
   $("#heroHow").addEventListener("click", () =>
     $("#howSection").scrollIntoView({behavior: "smooth"}));
@@ -2192,6 +2206,26 @@ function init() {
     const h = HOTELS.find(x => x.slug === venueParam);
     if (h) hotelTableGo(h);
   }
+}
+function detectMyCity(ask) {
+  const status = $("#heroLocateStatus");
+  if (!navigator.geolocation) { if (status) status.textContent = t("locateFail"); return; }
+  if (status) status.textContent = t("locateFinding");
+  navigator.geolocation.getCurrentPosition(pos => {
+    const la = pos.coords.latitude, lo = pos.coords.longitude;
+    let best = null, bestKm = 1e9;
+    for (const [slug, name, cla, clo] of CITIES_PK) {
+      const dLa = (la - cla) * 111, dLo = (lo - clo) * 96;
+      const km = Math.sqrt(dLa * dLa + dLo * dLo);
+      if (km < bestKm) { bestKm = km; best = [slug, name]; }
+    }
+    if (!best) { if (status) status.textContent = t("locateFail"); return; }
+    const heroSel = $("#heroCitySelect");
+    if (heroSel) { heroSel.value = best[0]; heroSel.dispatchEvent(new Event("change")); }
+    if (status) status.textContent = t("locateDone").replace("{city}", best[1]);
+    toast(best[1]);
+  }, () => { if (status) status.textContent = t("locateFail"); },
+  {timeout: 10000, maximumAge: 600000});
 }
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-goto-tab]");

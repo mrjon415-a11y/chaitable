@@ -282,7 +282,7 @@ html[lang="ur"] .tabs [role="tab"]{font-size:.82rem;font-weight:700}
 .btnAmber{background:#C8993B;color:#2B2B2B}
 .heroNote{font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
   border-radius:8px;padding:10px 14px;margin:10px 0}
-.trust li::before{content:"✓ ";font-weight:900;color:#C8993B}
+
 .phoneRow{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px}
 .phoneMock{flex:0 0 200px;background:#2B2B2B;border-radius:28px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .phoneScreen{background:#FAF6EF;border-radius:20px;padding:18px 14px;min-height:300px;color:#2B2B2B}
@@ -295,3 +295,6 @@ html[lang="ur"] .tabs [role="tab"]{font-size:.82rem;font-weight:700}
 .linkBtn{background:none;border:0;color:#10643C;font:inherit;font-weight:800;cursor:pointer;
   text-decoration:underline;padding:6px 2px;min-height:44px}
 :focus-visible{outline:3px solid #C8993B;outline-offset:2px}
+
+.heroLocate{margin-top:10px;width:100%}
+#heroLocateStatus{color:#fff}
