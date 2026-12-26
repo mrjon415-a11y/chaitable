@@ -994,3 +994,16 @@ Object.assign(I18N.ur,{heroNote:"یہ ہوٹل کی بکنگ نہیں — دوس
  footerCreator:"بنایا: قاضی مدثر · شروعات جوہرآباد · خوشاب سے، اب پورا پاکستان · © 2026 محفل",
  privacyLink:"پرائیویسی — تمہارا نمبر کسی کو نہیں دکھتا",
  feedbackLink:"کچھ خراب لگا؟ بتاؤ"});
+
+Object.assign(I18N.roman,{hostPresentLabel:"Main abhi jagah par mojood hoon (table par betha hoon)",
+ hostPresentHint:"Ye tick karo to tumhari table par sab ko \"Host jagah par hai\" dikhega. Apni table ki photo bhi lagao, bharosa barhega.",
+ hostPresentBadge:"Host jagah par hai",
+ tablePhotoLabel:"Apni table ki photo lagao (chaaho to) — asal photo, bharosa barhega"});
+Object.assign(I18N.en,{hostPresentLabel:"I am at the place right now (sitting at the table)",
+ hostPresentHint:"Tick this and everyone sees \"Host is at the place\" on your table. Add a photo of your table too, it builds trust.",
+ hostPresentBadge:"Host is at the place",
+ tablePhotoLabel:"Add a photo of your table (optional) — a real photo builds trust"});
+Object.assign(I18N.ur,{hostPresentLabel:"میں ابھی جگہ پر موجود ہوں (ٹیبل پر بیٹھا ہوں)",
+ hostPresentHint:"یہ ٹک کرو تو تمہاری ٹیبل پر سب کو \"میزبان جگہ پر ہے\" دکھے گا۔ اپنی ٹیبل کی تصویر بھی لگاؤ، بھروسا بڑھے گا۔",
+ hostPresentBadge:"میزبان جگہ پر ہے",
+ tablePhotoLabel:"اپنی ٹیبل کی تصویر لگاؤ (چاہو تو) — اصل تصویر، بھروسا بڑھے گا"});

@@ -425,6 +425,7 @@ function tableCard(x, sample) {
         ${statusBadge(bs)}
         <span class="badge ${x.approvalMode === "approval" ? "badgePending" : "badgeOpen"}">${esc(x.approvalMode === "approval" ? t("approvalBadge") : t("instantBadge"))}</span>
         ${x.womenOnly ? `<span class="badge badgeWomen">${esc(t("womenBadge"))}</span>` : ""}
+        ${x.hostPresent ? `<span class="badge badgeOpen">● ${esc(t("hostPresentBadge"))}</span>` : ""}
         ${x.isPublic === false ? `<span class="badge badgeDemo">${esc(t("privateBadge"))}</span>` : ""}
         <span class="badge ${left > 0 ? "badgeSeat" : "badgeFull"}">${left > 0
           ? left + " " + esc(t("seatsLeft")) : esc(t("seatFull"))}</span>
@@ -680,7 +681,8 @@ function kabKahan(x) {
     ${x.venueInstructions ? `<p class="tcMeta">${esc(x.venueInstructions)}</p>` : ""}
     <p>${statusBadge(bookingStatusOf(x))}
        <span class="badge ${x.approvalMode === "approval" ? "badgePending" : "badgeOpen"}">${esc(x.approvalMode === "approval" ? t("approvalBadge") : t("instantBadge"))}</span>
-       ${x.womenOnly ? `<span class="badge badgeWomen">${esc(t("womenBadge"))}</span>` : ""}</p>
+       ${x.womenOnly ? `<span class="badge badgeWomen">${esc(t("womenBadge"))}</span>` : ""}
+        ${x.hostPresent ? `<span class="badge badgeOpen">● ${esc(t("hostPresentBadge"))}</span>` : ""}</p>
     <div class="tcBtns">
       <a class="btn btnSoft" target="_blank" rel="noopener" href="${directionsUrl(x)}">${esc(t("directions"))}</a>
       <button type="button" class="btn btnSoft" data-cal="${esc(x.code)}">${esc(t("calendar"))}</button>
@@ -1157,7 +1159,7 @@ async function submitCreate(e) {
       drink: $("#drinkSelect").value, purpose: purposeMap[category] || "dosti",
       seats: Number($("#seatsSelect").value), capacity: Number($("#seatsSelect").value),
       isPublic: $("#publicSelect").value === "public",
-      womenOnly: $("#womenOnlyInput").checked, clientId: createClientId, hostKey: deviceHostId(),
+      womenOnly: $("#womenOnlyInput").checked, hostPresent: $("#hostPresentInput").checked, clientId: createClientId, hostKey: deviceHostId(),
       ...(tablePhoto ? {imageId: tablePhoto.photoId, imageUploadToken: tablePhoto.uploadToken || ""} : {}),
     }});
     if (!data.ok) { show(errMsg(status, data.error)); return; }
