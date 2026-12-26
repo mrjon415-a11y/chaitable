@@ -2191,4 +2191,12 @@ function init() {
     if (h) hotelTableGo(h);
   }
 }
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-goto-tab]");
+  if (g) { switchTab(g.dataset.gotoTab); window.scrollTo({top: 0, behavior: "smooth"}); }
+  if (e.target.closest("[data-goto-feedback]")) {
+    switchTab("help");
+    setTimeout(() => { const f = $("#feedbackTitle"); if (f) f.scrollIntoView({behavior: "smooth"}); }, 80);
+  }
+});
 document.addEventListener("DOMContentLoaded", init);

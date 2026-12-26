@@ -20,7 +20,7 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=13">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"Mehfil","url":"https://mrjon415-a11y.github.io/chaitable/","inLanguage":["ur-Latn","en","ur"],"description":"Pure Pakistan mein chai table join karo ya banao. Login lazmi nahi, sirf code."},
@@ -72,6 +72,7 @@
   <section id="tab-home" role="tabpanel" aria-labelledby="tabbtn-home">
     <div class="hero">
       <h1 data-i18n="heroTitle">Strangers Today, Friends Tomorrow</h1>
+      <p class="heroNote" data-i18n="heroNote">Ye hotel ki booking nahi — doston ke saath chai, study ya karobar ke liye milne ki table hai.</p>
       <p data-i18n="heroSub">Pure Pakistan mein chai, study, karobar ya doston ke liye table join karo — ya apni banao. Login lazmi nahi, sirf code. Account optional hai.</p>
       <ul class="trust">
         <li data-i18n="trust1">Login lazmi nahi</li>
@@ -95,10 +96,10 @@
       <p class="hint" data-i18n="lookupHint">Table code, host code, ya apna seat code — kab aur kahan jana hai sab dikh jayega.</p>
       <div class="row">
         <input id="lookupCode" name="code" autocomplete="off" autocapitalize="characters"
-               placeholder="JBD-1234 / HOST-XXXXXX / 1234" aria-describedby="lookupHint2">
+               placeholder="Maslan: KHB-1941 / LHR-1234" aria-describedby="lookupHint2">
         <button class="btn btnGreen" type="submit" data-i18n="lookupBtn">Dekho</button>
       </div>
-      <p class="hint" id="lookupHint2" data-i18n="lookupHint2">Apna code kisi ajnabi ko mat do.</p>
+      <p class="hint" id="lookupHint2" data-i18n="lookupHint2">Maslan table code: KHB-1941 · Seat code: SEAT-XXXXXXXX · Apna code kisi ajnabi ko mat do.</p>
     </form>
 
     <h2 class="secTitle" data-i18n="featuredTitle">Khaas tables</h2>
@@ -113,6 +114,18 @@
     <h2 class="secTitle" data-i18n="categoriesTitle">Kis liye milna hai?</h2>
     <div id="categoryCards" class="catGrid"></div>
 
+    <h2 class="secTitle" data-i18n="looksTitle">Ye aisa dikhega</h2>
+    <div class="phoneRow" aria-label="Mehfil steps">
+      <div class="phoneMock"><div class="phoneScreen"><strong>Mehfil</strong>
+        <p data-i18n="mock1T">1. Table banao</p><p class="mockSmall" data-i18n="mock1">Jagah, waqt, naam — bas. Code foran milega.</p>
+        <span class="mockCode">KHB-1941</span></div></div>
+      <div class="phoneMock"><div class="phoneScreen"><strong>Mehfil</strong>
+        <p data-i18n="mock2T">2. Dost join kare</p><p class="mockSmall" data-i18n="mock2">Code WhatsApp par bhejo, dost seat pakki kare.</p>
+        <span class="mockCode">SEAT-XXXXXXXX</span></div></div>
+      <div class="phoneMock"><div class="phoneScreen"><strong>Mehfil</strong>
+        <p data-i18n="mock3T">3. Milo, chai piyo</p><p class="mockSmall" data-i18n="mock3">Waqt par public jagah milo. Bill har koi apna.</p>
+        <span class="mockCode" data-i18n="mock3C">Strangers Today, Friends Tomorrow</span></div></div>
+    </div>
     <h2 class="secTitle" data-i18n="nearbyVenues">Qareebi hotel / jaghein</h2>
     <p class="hint" data-i18n="venueStatusNote">Ye jaghein partner nahi hain — ijazat pending hai. Sirf milne ki mashhoor jaghein hain, hotel booking nahi.</p>
     <div id="nearbyVenues" class="venueGrid"></div>
@@ -486,6 +499,9 @@
   <p><img src="icon-192.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle;border-radius:8px">
      <strong>Mehfil</strong> — <span data-i18n="footerLine">Pakistan · Strangers Today, Friends Tomorrow</span></p>
   <p class="hint" data-i18n="footerNote">Free hai. Hotel partner nahi hain (ijazat pending), sirf milne ki jaghein hain. Bill har koi apna. Login lazmi nahi.</p>
+  <p class="hint" data-i18n="footerCreator">Banaya: Qazi Mudasar · Shuruaat Jauharabad · Khushab se, ab pura Pakistan · © 2026 Mehfil</p>
+  <p class="footerLinks"><button type="button" class="linkBtn" data-goto-tab="help" data-i18n="privacyLink">Privacy — tumhara number kisi ko nahi dikhta</button>
+  · <button type="button" class="linkBtn" data-goto-feedback data-i18n="feedbackLink">Kuch kharab laga? Batao</button></p>
   <p class="hint" id="iosHint" hidden data-i18n="iosHint">iPhone par app lagana hai to Share → “Add to Home Screen” dabao.</p>
 </footer>
 
@@ -499,8 +515,8 @@
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="i18n.js?v=12" defer></script>
-<script src="api.js?v=12" defer></script>
-<script src="app.js?v=12" defer></script>
+<script src="i18n.js?v=13" defer></script>
+<script src="api.js?v=13" defer></script>
+<script src="app.js?v=13" defer></script>
 </body>
 </html>

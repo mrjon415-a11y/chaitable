@@ -962,3 +962,35 @@ Object.assign(I18N.en,{khaasJagheinTitle:"Featured places — Jauharabad · Khus
  khaasJagheinHint:"Where it started: Khushab's Quetta Cafe (New Adda and Purana Adda), KBR Khushab, and a well-known Jauharabad place. Create your table here."});
 Object.assign(I18N.ur,{khaasJagheinTitle:"خاص جگہیں — جوہرآباد · خوشاب",
  khaasJagheinHint:"شروعات یہیں سے ہوئی: خوشاب کے کوئٹہ کیفے (نیا اڈا اور پرانا اڈا)، KBR خوشاب، اور جوہرآباد کی مشہور جگہ۔ یہاں اپنی ٹیبل بناؤ۔"});
+
+/* Improvement prompt applied adapted 2026-12-26 (Mehfil/Pakistan barqarar) */
+Object.assign(I18N.roman,{heroNote:"Ye hotel ki booking nahi — doston ke saath chai, study ya karobar ke liye milne ki table hai.",
+ lookupHint2:"Maslan table code: KHB-1941 · Seat code: SEAT-XXXXXXXX · Apna code kisi ajnabi ko mat do.",
+ errCode:"Ye code nahi mila — dost se dobara poochho, phir yahan likho.",
+ looksTitle:"Ye aisa dikhega",
+ mock1T:"1. Table banao", mock1:"Jagah, waqt, naam — bas. Code foran milega.",
+ mock2T:"2. Dost join kare", mock2:"Code WhatsApp par bhejo, dost seat pakki kare.",
+ mock3T:"3. Milo, chai piyo", mock3:"Waqt par public jagah milo. Bill har koi apna.",
+ footerCreator:"Banaya: Qazi Mudasar · Shuruaat Jauharabad · Khushab se, ab pura Pakistan · © 2026 Mehfil",
+ privacyLink:"Privacy — tumhara number kisi ko nahi dikhta",
+ feedbackLink:"Kuch kharab laga? Batao"});
+Object.assign(I18N.en,{heroNote:"This is not a hotel booking — it is a table to meet friends over chai, study or business.",
+ lookupHint2:"Example table code: KHB-1941 · Seat code: SEAT-XXXXXXXX · Never give your code to a stranger.",
+ errCode:"That code was not found — ask your friend again, then type it here.",
+ looksTitle:"This is how it looks",
+ mock1T:"1. Create a table", mock1:"Place, time, name — that is it. Code instantly.",
+ mock2T:"2. Friend joins", mock2:"Send the code on WhatsApp, friend confirms a seat.",
+ mock3T:"3. Meet, drink chai", mock3:"Meet at a public place on time. Everyone pays their own bill.",
+ footerCreator:"Made by Qazi Mudasar · Started in Jauharabad · Khushab, now all Pakistan · © 2026 Mehfil",
+ privacyLink:"Privacy — your number is never shown to anyone",
+ feedbackLink:"Something broken? Tell us"});
+Object.assign(I18N.ur,{heroNote:"یہ ہوٹل کی بکنگ نہیں — دوستوں کے ساتھ چائے، پڑھائی یا کاروبار کے لیے ملنے کی ٹیبل ہے۔",
+ lookupHint2:"مثلاً ٹیبل کوڈ: KHB-1941 · سیٹ کوڈ: SEAT-XXXXXXXX · اپنا کوڈ کسی اجنبی کو مت دو۔",
+ errCode:"یہ کوڈ نہیں ملا — دوست سے دوبارہ پوچھو، پھر یہاں لکھو۔",
+ looksTitle:"یہ ایسا دکھے گا",
+ mock1T:"1. ٹیبل بناؤ", mock1:"جگہ، وقت، نام — بس۔ کوڈ فوراً ملے گا۔",
+ mock2T:"2. دوست شامل ہو", mock2:"کوڈ واٹس ایپ پر بھیجو، دوست سیٹ پکی کرے۔",
+ mock3T:"3. ملو، چائے پیو", mock3:"وقت پر عوامی جگہ ملو۔ بل ہر کوئی اپنا۔",
+ footerCreator:"بنایا: قاضی مدثر · شروعات جوہرآباد · خوشاب سے، اب پورا پاکستان · © 2026 محفل",
+ privacyLink:"پرائیویسی — تمہارا نمبر کسی کو نہیں دکھتا",
+ feedbackLink:"کچھ خراب لگا؟ بتاؤ"});
