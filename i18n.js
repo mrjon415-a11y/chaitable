@@ -1020,3 +1020,10 @@ Object.assign(I18N.ur,{heroLocate:"📍 میرا شہر خود پہچانو",
  locateFinding:"شہر ڈھونڈ رہے ہیں… لوکیشن کی اجازت دو۔",
  locateDone:"تمہارا شہر: {city} — اب اسی شہر کی ٹیبلز دکھیں گی۔",
  locateFail:"شہر نہیں ملا — اوپر فہرست سے خود چن لو۔"});
+
+Object.assign(I18N.roman,{hotelMapHint:"Map par pin dabao ya neeche se hotel chuno — jo pasand aaye wahi select ho jayega.",
+ hotelPicked:"Chuna hua hotel: {hotel}"});
+Object.assign(I18N.en,{hotelMapHint:"Tap a pin on the map or pick a hotel below — whichever you like gets selected.",
+ hotelPicked:"Selected hotel: {hotel}"});
+Object.assign(I18N.ur,{hotelMapHint:"نقشے پر پن دباؤ یا نیچے سے ہوٹل چنو — جو پسند آئے وہی منتخب ہو جائے گا۔",
+ hotelPicked:"چنا ہوا ہوٹل: {hotel}"});

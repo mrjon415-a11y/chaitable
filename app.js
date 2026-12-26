@@ -1049,6 +1049,53 @@ function fillPlaceSelects() {
   const areas = AREAS[city] || ["Main Bazaar","Station Road","Bus Stand","Cantt / Civil Lines","University Road","Model Town","Old City","New City"];
   $("#areaSelect").innerHTML = areas.map(a => `<option>${esc(a)}</option>`).join("");
   const cc = $("#customCityWrap"); if (cc) cc.hidden = !($("#citySelect") && $("#citySelect").value === "other");
+  renderHotelChips();
+  if (placeTab === "hotel") renderHotelMap();
+}
+let hotelMap = null, hotelMapMarkers = [];
+function renderHotelChips() {
+  const wrap = $("#hotelChips"); if (!wrap) return;
+  const city = currentCity();
+  const hotels = HOTELS.filter(h => h.city === city);
+  const sel = $("#hotelSelect") ? $("#hotelSelect").value : "";
+  wrap.innerHTML = hotels.map(h =>
+    `<button type="button" class="chip" data-hotel-chip="${esc(h.name)}" aria-pressed="${h.name === sel}">${esc(h.name)}</button>`).join("");
+  wrap.querySelectorAll("[data-hotel-chip]").forEach(b => b.addEventListener("click", () => pickHotel(b.dataset.hotelChip, true)));
+  const picked = $("#hotelPicked");
+  if (picked) picked.textContent = sel ? t("hotelPicked").replace("{hotel}", sel) : "";
+}
+function pickHotel(name, announce) {
+  const sel = $("#hotelSelect"); if (!sel) return;
+  if ([...sel.options].some(o => o.value === name)) sel.value = name;
+  renderHotelChips();
+  if (announce) toast(name);
+}
+async function renderHotelMap() {
+  const el = $("#hotelMap"); if (!el) return;
+  try { await ensureLeaflet(); } catch { el.textContent = t("mapLoadFail"); return; }
+  const city = currentCity();
+  const hotels = HOTELS.filter(h => h.city === city);
+  const center = hotels.length ? [hotels[0].lat, hotels[0].lng]
+    : (CITY_CENTER[city] || [30.375, 69.345]);
+  if (!hotelMap) {
+    hotelMap = L.map("hotelMap").setView(center, 13);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {attribution: "© OpenStreetMap", maxZoom: 18}).addTo(hotelMap);
+  }
+  hotelMapMarkers.forEach(m => m.remove()); hotelMapMarkers = [];
+  const icon = L.divIcon({className: "", html: '<div class="hotelPin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h20"/></svg></div>', iconSize: [34, 34]});
+  const pts = [];
+  hotels.forEach(h => {
+    const m = L.marker([h.lat, h.lng], {icon, title: h.name + " — " + h.area, alt: h.name, keyboard: true})
+      .addTo(hotelMap)
+      .bindPopup(`<strong>${esc(h.name)}</strong><br>${esc(h.area)}`)
+      .on("click", () => pickHotel(h.name, true));
+    const mel = m.getElement(); if (mel) mel.setAttribute("aria-label", h.name + " — " + h.area);
+    hotelMapMarkers.push(m); pts.push([h.lat, h.lng]);
+  });
+  if (pts.length > 1) hotelMap.fitBounds(pts, {padding: [30, 30]});
+  else hotelMap.setView(center, hotels.length ? 14 : 12);
+  setTimeout(() => hotelMap && hotelMap.invalidateSize(), 200);
 }
 function setPlaceTab(tab) {
   placeTab = tab;
@@ -1056,6 +1103,7 @@ function setPlaceTab(tab) {
   $("#placeHotelWrap").hidden = tab !== "hotel";
   $("#placeAreaWrap").hidden = tab !== "area";
   $("#placeCustomWrap").hidden = tab !== "custom";
+  if (tab === "hotel") renderHotelMap();
 }
 function setDateTime(d) {
   const pad = n => String(n).padStart(2, "0");
@@ -2040,6 +2088,8 @@ function init() {
       if (p.state === "granted") detectMyCity(false);
     }).catch(() => {});
   }
+  const hs = $("#hotelSelect");
+  if (hs) hs.addEventListener("change", () => renderHotelChips());
   $("#heroExplore").addEventListener("click", () => switchTab("explore"));
   $("#heroHow").addEventListener("click", () =>
     $("#howSection").scrollIntoView({behavior: "smooth"}));
